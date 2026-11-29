@@ -118,6 +118,12 @@ class StorageService: ObservableObject {
         didSet { scheduleSave() }
     }
 
+    /// Issue #33: in the ticker modes, keep the menu bar item as wide as its
+    /// widest slide. Off by default: long names would reserve a lot of space.
+    @Published var tickerFixedWidth: Bool = false {
+        didSet { scheduleSave() }
+    }
+
     /// Unlocks short positions (negative quantity) and per-holding leverage in
     /// the add/edit holding sheets. Off by default to keep the common long-only
     /// flow simple.
@@ -325,6 +331,7 @@ class StorageService: ObservableObject {
         valueDecimals = -1
         menuBarHidePercent = false
         tickerShowName = false
+        tickerFixedWidth = false
         advancedPositions = false
         taxRate = 0
         weightBasis = "cost"

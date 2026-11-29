@@ -198,6 +198,9 @@ struct SettingsWideView: View {
                              selection: $storageService.watchlistSort, width: 180)
                 }
                 .searchAnchor("tickerOrder")
+                SettingDivider()
+                SettingToggle("Fixed width", isOn: $storageService.tickerFixedWidth)
+                    .searchAnchor("tickerFixedWidth")
             }
             SettingDivider()
             SettingRow("Gain color", caption: "Applies across the whole app — menu bar, watchlist and portfolios") {

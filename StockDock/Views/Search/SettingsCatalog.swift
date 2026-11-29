@@ -31,6 +31,7 @@ enum SettingsCatalog {
         Entry(key: "menuBarDisplay", title: "Display", group: "menubar", keywords: ["menu bar", "status bar", "barra", "ticker", "show"]),
         Entry(key: "tickerName", title: "Show name instead of symbol", group: "menubar", keywords: ["ticker", "name"]),
         Entry(key: "tickerOrder", title: "Ticker order", group: "menubar", keywords: ["ticker", "order", "sort", "ordine"]),
+        Entry(key: "tickerFixedWidth", title: "Fixed width", group: "menubar", keywords: ["ticker", "menu bar", "width", "larghezza"]),
         Entry(key: "hidePercent", title: "Hide percentage change", group: "menubar", keywords: ["percent", "%", "percentuale"]),
         Entry(key: "systemColor", title: "Use system color in the menu bar", group: "menubar", keywords: ["color", "colour", "colore", "wallpaper"]),
         Entry(key: "percentDecimals", title: "Percentage decimals", group: "menubar", keywords: ["decimals", "decimali", "digits", "precision"]),
@@ -52,8 +53,9 @@ enum SettingsCatalog {
         switch key {
         case "allHours" where !storage.showExtendedHours:
             return "extendedHours"
-        case "tickerName", "tickerOrder" where storage.menuBarDisplay != "ticker" && storage.menuBarDisplay != "tickerPortfolio":
-            return "menuBarDisplay"
+        case "tickerName", "tickerOrder", "tickerFixedWidth":
+            let cycles = storage.menuBarDisplay == "ticker" || storage.menuBarDisplay == "tickerPortfolio"
+            return cycles ? key : "menuBarDisplay"
         default:
             return key
         }

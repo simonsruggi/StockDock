@@ -133,6 +133,7 @@
 "Show name instead of symbol" = "Mostrar el nombre en lugar del símbolo";
 "Shows the readable name in the ticker (e.g. \"S&P 500\" instead of \"^GSPC\")." = "Muestra el nombre legible en el ticker (p. ej. «S&P 500» en lugar de «^GSPC»).";
 "Ticker order" = "Orden del ticker";
+"Fixed width" = "Ancho fijo";
 "As added" = "Según se añaden";
 "By type (stocks, ETFs, indices…)" = "Por tipo (acciones, ETF, índices…)";
 "Alphabetical" = "Alfabético";

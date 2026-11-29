@@ -133,6 +133,7 @@
 "Show name instead of symbol" = "显示名称而非代码";
 "Shows the readable name in the ticker (e.g. \"S&P 500\" instead of \"^GSPC\")." = "在滚动行情中显示可读名称（例如 \"S&P 500\" 而非 \"^GSPC\"）。";
 "Ticker order" = "滚动行情顺序";
+"Fixed width" = "固定宽度";
 "As added" = "按添加顺序";
 "By type (stocks, ETFs, indices…)" = "按类型（股票、ETF、指数…）";
 "Alphabetical" = "按字母顺序";

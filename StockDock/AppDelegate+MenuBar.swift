@@ -64,6 +64,8 @@ extension AppDelegate {
 
     func updateMenuBarTitle() {
         let displayMode = storageService.menuBarDisplay
+        let font = FontRegistration.monospacedDigitsFont(size: menuBarFontSize, weight: .medium)
+        var slides: [String]?
 
         if displayMode == "ticker" || displayMode == "tickerPortfolio" {
             if tickerTimer == nil { startTickerTimer() }
@@ -73,6 +75,7 @@ extension AppDelegate {
 
         // Icon only
         if displayMode == "icon" {
+            updateStatusItemWidth(slides: nil, font: font)
             statusItem?.button?.attributedTitle = NSAttributedString(string: "")
             statusItem?.button?.title = ""
             statusItem?.button?.image = NSImage(systemSymbolName: "chart.line.uptrend.xyaxis", accessibilityDescription: "StockDock")
@@ -174,6 +177,9 @@ extension AppDelegate {
             } else {
                 let symbol = symbols[tickerIndex % symbols.count]
                 (title, color) = watchlistSlide(symbol: symbol, upColor: upColor, downColor: downColor)
+                if storageService.tickerFixedWidth {
+                    slides = symbols.map { watchlistSlide(symbol: $0, upColor: upColor, downColor: downColor).title }
+                }
             }
 
         case "tickerPortfolio":
@@ -188,14 +194,19 @@ extension AppDelegate {
                 color = .secondaryLabelColor
             } else {
                 let index = tickerIndex % slideCount
+                let recapSign = totalPnlPct >= 0 ? "+" : ""
+                let recap = " \(StorageService.formatAmount(totalValue, symbol: currSymbol, decimals: storageService.amountDecimals)) \(recapSign)\(String(format: "%.\(storageService.percentDecimals)f", totalPnlPct))%"
                 if index < symbols.count {
                     // Watchlist slide (same rendering as the "ticker" mode)
                     (title, color) = watchlistSlide(symbol: symbols[index], upColor: upColor, downColor: downColor)
                 } else {
                     // Portfolio recap slide
-                    let sign = totalPnlPct >= 0 ? "+" : ""
-                    title = " \(StorageService.formatAmount(totalValue, symbol: currSymbol, decimals: storageService.amountDecimals)) \(sign)\(String(format: "%.\(storageService.percentDecimals)f", totalPnlPct))%"
+                    title = recap
                     color = totalPnl >= 0 ? upColor : downColor
+                }
+                if storageService.tickerFixedWidth {
+                    slides = symbols.map { watchlistSlide(symbol: $0, upColor: upColor, downColor: downColor).title }
+                        + (hasPortfolio ? [recap] : [])
                 }
             }
 
@@ -209,8 +220,9 @@ extension AppDelegate {
 
         let attrs: [NSAttributedString.Key: Any] = [
             .foregroundColor: color,
-            .font: FontRegistration.monospacedDigitsFont(size: menuBarFontSize, weight: .medium)
+            .font: font
         ]
         statusItem?.button?.attributedTitle = NSAttributedString(string: title, attributes: attrs)
+        updateStatusItemWidth(slides: slides, font: font)
     }
 }

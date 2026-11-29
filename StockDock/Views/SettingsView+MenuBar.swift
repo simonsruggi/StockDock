@@ -33,6 +33,8 @@ extension SettingsView {
                              selection: $storageService.watchlistSort, width: 160)
                 }
                 .searchAnchor("tickerOrder")
+                SettingDivider()
+                SettingToggle("Fixed width", isOn: $storageService.tickerFixedWidth).searchAnchor("tickerFixedWidth")
             }
             SettingDivider()
             SettingToggle("Hide percentage change", isOn: $storageService.menuBarHidePercent).searchAnchor("hidePercent")
