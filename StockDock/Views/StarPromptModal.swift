@@ -47,7 +47,6 @@ struct StarPromptModal: View {
                         .padding(.vertical, 8)
                         .contentShape(Rectangle())
                 }
-                .keyboardShortcut(.cancelAction)
             }
             .buttonStyle(.plain)
         }

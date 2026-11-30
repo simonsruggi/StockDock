@@ -8,7 +8,10 @@ final class StarPrompt: ObservableObject {
     static let shared = StarPrompt()
     static let repoURL = URL(string: "https://github.com/simonsruggi/StockDock")!
 
-    @Published private(set) var isVisible = false
+    @Published private(set) var isVisible = false {
+        didSet { if isVisible != oldValue { watchEscape(isVisible) } }
+    }
+    private var escapeMonitor: Any?
 
     private enum Key {
         static let daysUsed = "starPrompt.daysUsed"
@@ -61,6 +64,21 @@ final class StarPrompt: ObservableObject {
         defaults.set(true, forKey: Key.done)
         isVisible = false
         NSWorkspace.shared.open(Self.repoURL)
+    }
+
+    /// Esc closes the request. Read before the popover's views get it: the
+    /// focused one (search field, list) keeps the key, so a cancel button never
+    /// sees it.
+    private func watchEscape(_ on: Bool) {
+        if let escapeMonitor { NSEvent.removeMonitor(escapeMonitor) }
+        escapeMonitor = nil
+        guard on else { return }
+        escapeMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            let escape: UInt16 = 53
+            guard event.keyCode == escape, event.window?.className == "_NSPopoverWindow" else { return event }
+            self?.dismiss()
+            return nil
+        }
     }
 
     private func countDay(_ now: Date) {

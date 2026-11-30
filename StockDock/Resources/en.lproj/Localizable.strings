@@ -296,3 +296,32 @@
 "StockDock is built by one person.\nIs it useful to you?" = "StockDock is built by one person.\nIs it useful to you?";
 "Star on GitHub" = "Star on GitHub";
 "Not now" = "Not now";
+
+/* Keys the other languages already had */
+"About & Data" = "About & Data";
+"Add to watchlist" = "Add to watchlist";
+"All alerts" = "All alerts";
+"Auto" = "Auto";
+"Clear" = "Clear";
+"Colors" = "Colors";
+"Disable all" = "Disable all";
+"Go to" = "Go to";
+"Hide percentage change" = "Hide percentage change";
+"Menu Bar" = "Menu Bar";
+"Navigate" = "Navigate";
+"Numbers" = "Numbers";
+"Open" = "Open";
+"Open StockDock window" = "Open StockDock window";
+"Percentage decimals" = "Percentage decimals";
+"Portfolios and watchlist are not affected" = "Portfolios and watchlist are not affected";
+"Positions & Market" = "Positions & Market";
+"Re-arm all" = "Re-arm all";
+"Refresh prices" = "Refresh prices";
+"Search stocks, portfolios, settings  ⌘K" = "Search stocks, portfolios, settings  ⌘K";
+"Search stocks, portfolios, settings…" = "Search stocks, portfolios, settings…";
+"Show News tab" = "Show News tab";
+"Star" = "Star";
+"Support StockDock" = "Support StockDock";
+"Theme" = "Theme";
+"Use system color in the menu bar" = "Use system color in the menu bar";
+"Value decimals" = "Value decimals";

@@ -8,6 +8,7 @@ struct ContentView: View {
     @State var selectedTab: Tab = .watchlist
     @StateObject var search = UniversalSearchModel(surface: .popover)
     @ObservedObject var router = SearchRouter.shared
+    @ObservedObject private var starPrompt = StarPrompt.shared
     @FocusState var searchFocused: Bool
     @State private var showSearch = false
     @State private var addHoldingPortfolioId: UUID?
@@ -26,6 +27,9 @@ struct ContentView: View {
             }
         }
         .frame(width: 380, height: 520)
+        // Nothing behind the request takes keys: the search field, focused when
+        // the popover opens, would otherwise keep Esc and whatever is typed.
+        .disabled(starPrompt.isVisible)
         .overlay { StarPromptModal().environment(\.locale, Locale(identifier: storageService.appLanguage)) }
         .preferredColorScheme(storageService.appearanceMode.colorScheme)
         .onAppear {

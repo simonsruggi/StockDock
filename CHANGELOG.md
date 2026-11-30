@@ -4,6 +4,15 @@ Every released version of StockDock. Updates are delivered through Sparkle
 (auto-update) and Homebrew; each version is also a
 [GitHub release](https://github.com/simonsruggi/StockDock/releases).
 
+## 1.13.6 — 2026-11-30
+
+*Tired of the menu bar moving while the ticker runs? Now it can stay still*
+
+- **Fixed-width ticker.** A new option in the menu bar settings reserves room for the widest item, so the icons next to StockDock stay put while the ticker cycles. Off by default. Requested by [@koehntopp](https://github.com/koehntopp) ([#33](https://github.com/simonsruggi/StockDock/issues/33))
+- **Search in your language.** The desktop window's ⌘K search showed its headings in the macOS language instead of the one chosen in Settings. The window's sheets and alerts now follow that choice too
+- **Search opens the right ticker setting.** Searching for "Show name instead of symbol" opens its own row in the ticker modes
+- **A request, twice at most.** After a week of use, StockDock may ask if you want to star it on GitHub. It asks at most twice, 60 days apart, and never again once you click Star. The count stays on your Mac
+
 ## 1.13.5 — 2026-11-21
 
 *Find anything, fast*
