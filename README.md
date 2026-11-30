@@ -33,13 +33,19 @@ brew install simonsruggi/tap/stockdock
 
 > ⭐️ **Using StockDock?** It's free and there's no tracking, so a GitHub star is the only way I know anyone's out there. If the app is useful to you, please [star the repo](https://github.com/simonsruggi/StockDock) — it takes a second and genuinely helps. And if you'd like to fuel development, you can [**❤️ sponsor me**](https://github.com/sponsors/simonsruggi) — every feature stays free for everyone.
 
-## 🆕 New in 1.9.0 — a full desktop app
+<div align="center">
+<img src="screenshots/demo.gif" alt="StockDock: the menu bar popover with watchlist and portfolios, ⌘K search and the desktop window" width="800">
+</div>
 
-StockDock lives in your menu bar, but now it also opens into a complete desktop window. Click **Open** in the popover for your watchlist, portfolios, live charts, and news in one spacious view — everything stays in sync with the menu bar.
+## Ask Claude about your portfolio
 
-<img src="screenshots/desktop.png" alt="StockDock desktop window — portfolio overview with value chart, P&L, allocation and movers" width="100%">
+StockDock is also an [MCP server](https://modelcontextprotocol.io). Connect it to Claude Code with one command:
 
-Also new: separate **Price** and **After-hours** columns in the watchlist (each sortable), **news search** by headline or ticker, add-to-portfolio straight from a stock's detail, sharper **forex / sub-dollar** price precision, and adjustable decimal places for percentages and values.
+```bash
+claude mcp add stockdock -- /Applications/StockDock.app/Contents/MacOS/StockDock --mcp
+```
+
+Then ask *"How is my portfolio doing today?"*. It works with Claude Desktop, Cursor and other MCP clients too, and it can only read your data. [Setup, tools and privacy](#use-it-with-claude-and-other-ai-assistants-mcp)
 
 ## Why StockDock?
 
@@ -67,10 +73,6 @@ Stocks, ETFs, indices (S&P 500, NASDAQ…), crypto, and forex — anything with 
 
 ### The popover — watchlist, portfolios & settings
 
-<div align="center">
-<img src="screenshots/demo.gif" alt="StockDock menu bar popover cycling through the watchlist, portfolio P&L and settings" width="440">
-</div>
-
 | Watchlist | Portfolios | Settings |
 |---|---|---|
 | ![Watchlist](screenshots/watchlist.png) | ![Portfolios](screenshots/portfolio.png) | ![Settings](screenshots/settings.png) |
@@ -80,6 +82,7 @@ Stocks, ETFs, indices (S&P 500, NASDAQ…), crypto, and forex — anything with 
 - **Menu Bar P&L** — See your portfolio performance at a glance, always visible
 - **Desktop Window** — Open a full app window from the menu bar: watchlist, portfolios, live charts, and news, all in sync
 - **Watchlist** — Track any stock by symbol, name, or ISIN with live prices and daily change, with separate Price and after-hours columns you can sort
+- **Search Everything** — Press ⌘K to find stocks, positions, portfolios, settings and actions, or add a new symbol
 - **News Search** — Filter market news by headline, ticker, or publisher
 - **52-Week Range** — A range bar in the watchlist showing where the price sits between its yearly low and high
 - **Portfolios** — Create multiple portfolios with holdings, average cost, purchase date, and P&L
