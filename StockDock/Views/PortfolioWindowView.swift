@@ -18,9 +18,7 @@ struct PortfolioWindowView: View {
     enum Nav: Hashable {
         case home, watchlist, portfoliosAll, settings
         case portfolio(UUID)
-        #if YEAR_REVIEW
         case yearReview
-        #endif
     }
 
     /// Scope passed to the portfolio overview.
@@ -34,9 +32,7 @@ struct PortfolioWindowView: View {
     @StateObject var paletteModel = UniversalSearchModel(surface: .window)
     @State var showPalette = false
     @ObservedObject var router = SearchRouter.shared
-    #if YEAR_REVIEW
     @ObservedObject private var reviewSwitch = YearReviewSwitch.shared
-    #endif
 
     /// Dev affordance: SD_OPEN_TAB=home|watchlist|settings preselects a tab so
     /// each pane can be screenshotted deterministically.
@@ -45,9 +41,7 @@ struct PortfolioWindowView: View {
         case "home": return .home
         case "watchlist": return .watchlist
         case "settings": return .settings
-        #if YEAR_REVIEW
         case "review": return .yearReview
-        #endif
         default: return .portfoliosAll
         }
     }
@@ -151,9 +145,11 @@ struct PortfolioWindowView: View {
         .animation(.easeOut(duration: 0.15), value: showPalette)
         .onAppear {
             paletteModel.attach(storage: storageService, stocks: stockService)
+            showRequestedReview()
             // Dev affordance: SD_SEARCH=<text> opens the palette with that search typed.
             if let q = ProcessInfo.processInfo.environment["SD_SEARCH"] { paletteModel.query = q; showPalette = true }
         }
+        .onChange(of: router.yearReviewRequested) { _, _ in showRequestedReview() }
         .onChange(of: router.request) { _, request in
             guard let request, request.surface == .window else { return }
             handleSearch(request.target)
@@ -208,12 +204,10 @@ struct PortfolioWindowView: View {
                     }
                     NavRow(icon: "list.bullet", title: "Watchlist", helpText: "Your tracked symbols  ⌘2",
                            selected: selection == .watchlist, namespace: navNamespace) { selection = .watchlist }
-                    #if YEAR_REVIEW
                     if reviewSwitch.isEnabled {
                         NavRow(icon: "sparkles", title: "Your \(String(YearReviewModel.reviewYear()))",
                                selected: selection == .yearReview, namespace: navNamespace) { selection = .yearReview }
                     }
-                    #endif
 
                     portfoliosHeader
                     NavRow(icon: "square.grid.2x2", title: "All Portfolios",
@@ -383,12 +377,10 @@ struct PortfolioWindowView: View {
             NavigationStack { PortfolioOverviewView(scope: .all) }
         case .portfolio(let id):
             NavigationStack { PortfolioOverviewView(scope: .portfolio(id)) }
-        #if YEAR_REVIEW
         case .yearReview:
             // Switched off remotely while open: back to the portfolios.
             if reviewSwitch.isEnabled { YearReviewView() }
             else { Color.clear.onAppear { selection = .portfoliosAll } }
-        #endif
         }
     }
 

@@ -103,9 +103,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             syncAllHoursFeed()
         }
 
-        #if YEAR_REVIEW
         YearReviewSwitch.shared.start()
-        #endif
 
         // REST polling at low frequency for exchange rates and as WSS fallback
         scheduleRESTPolling()

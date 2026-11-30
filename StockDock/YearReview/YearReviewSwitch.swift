@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import Foundation
 
 /// Shows or hides "Your 2026" without a release: `yearReview.enabled` in
@@ -50,4 +49,3 @@ final class YearReviewSwitch: ObservableObject {
         if isEnabled != config.yearReview.enabled { isEnabled = config.yearReview.enabled }
     }
 }
-#endif

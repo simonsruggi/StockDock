@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import SwiftUI
 
 /// What both cards share: background, brand row, title and footer.
@@ -37,4 +36,3 @@ struct YearReviewFrame<Content: View>: View {
         }
     }
 }
-#endif

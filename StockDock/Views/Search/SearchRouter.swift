@@ -26,6 +26,8 @@ final class SearchRouter: ObservableObject {
     @Published var detailSymbol: String?
     /// Popover portfolios: open the new-portfolio prompt.
     @Published var newPortfolioRequested = false
+    /// Desktop window: show the year in review.
+    @Published var yearReviewRequested = false
 
     private init() {}
 

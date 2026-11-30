@@ -144,6 +144,11 @@ struct ContentView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 8)
 
+            YearReviewBanner {
+                router.yearReviewRequested = true
+                openWindowAction()
+            }
+
             Divider()
 
             // Content — replaced by the results while a search is typed.

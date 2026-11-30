@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import SwiftUI
 
 struct PortfolioReviewCard: View {
@@ -76,4 +75,3 @@ struct PortfolioReviewCard: View {
         date.formatted(format.locale(YearReviewStyle.locale))
     }
 }
-#endif

@@ -329,3 +329,20 @@
 "StockDock is built by one person.\nIs it useful to you?" = "StockDock wird von einer einzigen Person entwickelt.\nFindest du es nützlich?";
 "Star on GitHub" = "Stern auf GitHub geben";
 "Not now" = "Nicht jetzt";
+
+/* Year in review */
+"Your 2026" = "Dein 2026";
+"Hide symbols" = "Symbole ausblenden";
+"Share" = "Teilen";
+"Copy image" = "Bild kopieren";
+"Copied" = "Kopiert";
+"Save image…" = "Bild sichern…";
+"Positions to check" = "Zu prüfende Positionen";
+"Continue without them" = "Ohne diese Positionen fortfahren";
+"No purchase date" = "Kein Kaufdatum";
+"No purchase price" = "Kein Kaufpreis";
+"Price doesn't match that day's market" = "Preis passt nicht zum Markt an diesem Tag";
+"No price history" = "Kein Kursverlauf";
+"Nothing to review yet" = "Noch nichts zu zeigen";
+"Couldn't load the price history" = "Kursverlauf konnte nicht geladen werden";
+"Try again" = "Erneut versuchen";

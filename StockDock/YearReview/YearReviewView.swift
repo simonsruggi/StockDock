@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import SwiftUI
 
 struct YearReviewView: View {
@@ -35,7 +34,9 @@ struct YearReviewView: View {
 
     var body: some View {
         PageScaffold("Your \(String(YearReviewModel.reviewYear()))") {
-            SegmentedRangePicker(options: YearReviewModel.Source.allCases, label: \.rawValue, selection: $source)
+            SegmentedRangePicker(options: YearReviewModel.Source.allCases,
+                                 label: { SearchIndex.localized($0.rawValue, storageService.appLanguage) },
+                                 selection: $source)
         } content: {
             ScrollView {
                 content
@@ -109,4 +110,3 @@ struct YearReviewView: View {
         }
     }
 }
-#endif

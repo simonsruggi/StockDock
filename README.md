@@ -82,6 +82,7 @@ Stocks, ETFs, indices (S&P 500, NASDAQ…), crypto, and forex — anything with 
 - **Menu Bar P&L** — See your portfolio performance at a glance, always visible
 - **Desktop Window** — Open a full app window from the menu bar: watchlist, portfolios, live charts, and news, all in sync
 - **Watchlist** — Track any stock by symbol, name, or ISIN with live prices and daily change, with separate Price and after-hours columns you can sort
+- **Your 2026** — Your year in the market against the S&P 500, as an image to share: percentages only, never amounts
 - **Search Everything** — Press ⌘K to find stocks, positions, portfolios, settings and actions, or add a new symbol
 - **News Search** — Filter market news by headline, ticker, or publisher
 - **52-Week Range** — A range bar in the watchlist showing where the price sits between its yearly low and high
@@ -273,7 +274,7 @@ StockDock checks for updates automatically on launch via [Sparkle](https://spark
 - REST polling every 5 min as fallback for exchange rates
 - All data is stored locally in `~/Library/Application Support/StockDock/data.json` (watchlist, portfolios, alerts, portfolio notifications, webhook, and preferences)
 - Optional overnight & weekend prices from the public Hyperliquid API (trade.xyz perpetuals), only when you turn it on
-- No data is sent anywhere — the app only talks to Yahoo Finance APIs, Hyperliquid if enabled, and your own Discord/Slack webhook, if you enable it
+- The app only talks to Yahoo Finance APIs, GitHub (updates, plus a small public file that says whether to show the year in review), Hyperliquid if enabled, and your own Discord/Slack webhook, if you enable it. Your holdings and amounts are not sent to us, Yahoo, GitHub or Hyperliquid
 - No account required, no API keys needed
 
 ## FAQ

@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import SwiftUI
 
 /// Fixed colors: the card is an image people post, so it can't depend on the
@@ -30,4 +29,3 @@ enum YearReviewStyle {
         abs(value).formatted(.number.precision(.fractionLength(1)).locale(locale))
     }
 }
-#endif

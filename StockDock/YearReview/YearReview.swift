@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import Foundation
 
 /// A year of the portfolio (or of the watchlist), in percentages only: no
@@ -53,4 +52,3 @@ struct WatchlistYearReview {
 enum YearReviewIssue {
     case missingDate, missingPrice, priceFarFromMarket, noHistory
 }
-#endif

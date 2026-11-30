@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import Foundation
 
 /// Loads the histories the review needs and runs the calculation once, on
@@ -112,4 +111,3 @@ final class YearReviewModel: ObservableObject {
         return name
     }
 }
-#endif

@@ -38,6 +38,13 @@ extension PortfolioWindowView {
         }
     }
 
+    /// Asked for from the popover, whether the window was already open or not.
+    func showRequestedReview() {
+        guard router.yearReviewRequested else { return }
+        router.yearReviewRequested = false
+        selection = .yearReview
+    }
+
     /// The desktop shows alerts and portfolio notifications only when there are some.
     private func windowKey(for key: String) -> String {
         switch key {

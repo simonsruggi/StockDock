@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import Foundation
 
 /// Time-weighted return: each day's gain is divided by what was invested that
@@ -173,4 +172,3 @@ enum YearReviewCalculator {
         }
     }
 }
-#endif

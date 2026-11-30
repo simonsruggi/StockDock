@@ -325,3 +325,20 @@
 "Theme" = "Theme";
 "Use system color in the menu bar" = "Use system color in the menu bar";
 "Value decimals" = "Value decimals";
+
+/* Year in review */
+"Your 2026" = "Your 2026";
+"Hide symbols" = "Hide symbols";
+"Share" = "Share";
+"Copy image" = "Copy image";
+"Copied" = "Copied";
+"Save image…" = "Save image…";
+"Positions to check" = "Positions to check";
+"Continue without them" = "Continue without them";
+"No purchase date" = "No purchase date";
+"No purchase price" = "No purchase price";
+"Price doesn't match that day's market" = "Price doesn't match that day's market";
+"No price history" = "No price history";
+"Nothing to review yet" = "Nothing to review yet";
+"Couldn't load the price history" = "Couldn't load the price history";
+"Try again" = "Try again";

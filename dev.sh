@@ -10,15 +10,12 @@ PLIST="StockDock/Info.plist"
 DEV_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")"
 DEV_BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST")"
 
-# YEAR_REVIEW compiles in "Your 2026" (StockDock/YearReview), a preview that only
-# exists in dev builds: release builds don't define it.
 echo "Building..."
 xcodebuild -scheme StockDock -configuration Release \
     -destination 'platform=macOS' \
     -derivedDataPath .build/xcode \
     ARCHS="$(uname -m)" \
     ONLY_ACTIVE_ARCH=YES \
-    OTHER_SWIFT_FLAGS='$(inherited) -D YEAR_REVIEW' \
     build 2>&1 | tail -3
 
 PRODUCTS=".build/xcode/Build/Products/Release"

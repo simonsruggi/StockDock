@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import AppKit
 import CoreTransferable
 import SwiftUI
@@ -42,4 +41,3 @@ enum YearReviewExport {
         }
     }
 }
-#endif

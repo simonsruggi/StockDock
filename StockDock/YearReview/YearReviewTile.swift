@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import SwiftUI
 
 struct YearReviewTile: View {
@@ -29,4 +28,3 @@ struct YearReviewTile: View {
         .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(YearReviewStyle.tile))
     }
 }
-#endif

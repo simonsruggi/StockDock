@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import SwiftUI
 
 /// The portfolio against the S&P 500 over the same days and on the same scale.
@@ -39,4 +38,3 @@ struct YearReviewCurve: View {
         }
     }
 }
-#endif

@@ -329,3 +329,20 @@
 "StockDock is built by one person.\nIs it useful to you?" = "StockDock 由一位开发者独立打造。\n它对你有帮助吗？";
 "Star on GitHub" = "在 GitHub 上加星";
 "Not now" = "以后再说";
+
+/* Year in review */
+"Your 2026" = "你的 2026";
+"Hide symbols" = "隐藏代码";
+"Share" = "分享";
+"Copy image" = "拷贝图片";
+"Copied" = "已拷贝";
+"Save image…" = "保存图片…";
+"Positions to check" = "需要检查的持仓";
+"Continue without them" = "不包含这些持仓并继续";
+"No purchase date" = "缺少买入日期";
+"No purchase price" = "缺少买入价格";
+"Price doesn't match that day's market" = "价格与当日市场价不符";
+"No price history" = "没有价格历史";
+"Nothing to review yet" = "暂无可显示的内容";
+"Couldn't load the price history" = "无法加载价格历史";
+"Try again" = "重试";

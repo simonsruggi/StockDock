@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import SwiftUI
 
 /// Hide symbols, then copy, save or share the card. Nothing leaves the Mac
@@ -16,6 +15,8 @@ struct YearReviewActions: View {
                 Text("Hide symbols").font(DS.bodyStrong).foregroundStyle(DS.ink)
                 Spacer()
                 DSToggle(isOn: $hidesStocks)
+                    .accessibilityLabel(Text("Hide symbols"))
+                    .accessibilityAddTraits(hidesStocks ? .isSelected : [])
             }
             Divider().overlay(DS.hairline)
             if let png {
@@ -54,4 +55,3 @@ struct YearReviewActions: View {
         .contentShape(Capsule())
     }
 }
-#endif

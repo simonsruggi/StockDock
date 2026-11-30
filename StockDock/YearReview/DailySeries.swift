@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import Foundation
 
 /// A calendar day as yyyymmdd: it sorts as a number and doesn't move with time zones.
@@ -57,4 +56,3 @@ struct DailySeries {
         return low > 0 ? closes[low - 1] : nil
     }
 }
-#endif

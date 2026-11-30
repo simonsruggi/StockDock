@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import SwiftUI
 
 /// Positions to check before the year can be measured: a wrong number on a
@@ -56,4 +55,3 @@ struct YearReviewProblems: View {
         }
     }
 }
-#endif

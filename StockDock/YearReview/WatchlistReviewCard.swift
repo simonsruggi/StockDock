@@ -1,4 +1,3 @@
-#if YEAR_REVIEW
 import SwiftUI
 
 struct WatchlistReviewCard: View {
@@ -26,4 +25,3 @@ struct WatchlistReviewCard: View {
         }
     }
 }
-#endif
