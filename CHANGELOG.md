@@ -12,7 +12,7 @@ Every released version of StockDock. Updates are delivered through Sparkle
 - **Made to share, amounts never shown.** Copy, save or share it as an image. It only has percentages, and you can hide the symbols. It is made on your Mac, and nothing is posted unless you share it
 - **Your watchlist too.** See how many of your symbols beat the S&P 500 this year
 - **Numbers you can trust.** Buying more during the year doesn't count as a gain. If a purchase date is missing or a price looks wrong, StockDock asks you to fix the position or leave it out. The review covers the positions you still hold, without dividends
-- **Available for a limited time.** StockDock checks a small public file on GitHub, where it already looks for updates, to know whether to show the review. The request contains nothing about you
+- **Available for a limited time.** StockDock asks stockdockapp.com whether to show the review. The request contains nothing about your portfolio
 
 ## 1.13.6 — 2026-11-30
 

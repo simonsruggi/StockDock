@@ -274,7 +274,7 @@ StockDock checks for updates automatically on launch via [Sparkle](https://spark
 - REST polling every 5 min as fallback for exchange rates
 - All data is stored locally in `~/Library/Application Support/StockDock/data.json` (watchlist, portfolios, alerts, portfolio notifications, webhook, and preferences)
 - Optional overnight & weekend prices from the public Hyperliquid API (trade.xyz perpetuals), only when you turn it on
-- The app only talks to Yahoo Finance APIs, GitHub (updates, plus a small public file that says whether to show the year in review), Hyperliquid if enabled, and your own Discord/Slack webhook, if you enable it. Your holdings and amounts are not sent to us, Yahoo, GitHub or Hyperliquid
+- The app only talks to Yahoo Finance APIs, GitHub (updates), stockdockapp.com (only to ask whether to show the year in review), Hyperliquid if enabled, and your own Discord/Slack webhook, if you enable it. Your holdings and amounts are not sent to us, Yahoo, GitHub or Hyperliquid
 - No account required, no API keys needed
 
 ## FAQ
