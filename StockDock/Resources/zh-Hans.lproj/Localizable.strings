@@ -324,3 +324,8 @@
 "All alerts" = "所有提醒";
 "Disable all" = "全部停用";
 "Re-arm all" = "全部重新启用";
+
+/* Star request */
+"StockDock is built by one person.\nIs it useful to you?" = "StockDock 由一位开发者独立打造。\n它对你有帮助吗？";
+"Star on GitHub" = "在 GitHub 上加星";
+"Not now" = "以后再说";

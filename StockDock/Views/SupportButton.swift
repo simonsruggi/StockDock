@@ -13,7 +13,8 @@ struct SupportButton: View {
 
     var body: some View {
         Button {
-            if let u = URL(string: url) { NSWorkspace.shared.open(u) }
+            if url == StarPrompt.repoURL.absoluteString { StarPrompt.shared.openRepo() }
+            else if let u = URL(string: url) { NSWorkspace.shared.open(u) }
         } label: {
             Group {
                 if compact {

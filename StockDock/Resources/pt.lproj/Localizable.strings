@@ -324,3 +324,8 @@
 "All alerts" = "Todos os alertas";
 "Disable all" = "Desativar todos";
 "Re-arm all" = "Reativar todos";
+
+/* Star request */
+"StockDock is built by one person.\nIs it useful to you?" = "O StockDock é desenvolvido por uma só pessoa.\nÉ útil para você?";
+"Star on GitHub" = "Dar uma estrela no GitHub";
+"Not now" = "Agora não";

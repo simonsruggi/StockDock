@@ -15,10 +15,12 @@ extension SettingsView {
             SettingDivider()
             SettingRow("Support StockDock") {
                 HStack(spacing: 6) {
-                    supportButton("Sponsor", icon: "heart.fill", color: Color(red: 0.86, green: 0.30, blue: 0.46),
-                                  url: "https://github.com/sponsors/simonsruggi")
-                    supportButton("Star", icon: "star.fill", color: Color(red: 0.92, green: 0.70, blue: 0.15),
-                                  url: "https://github.com/simonsruggi/StockDock")
+                    supportButton("Sponsor", icon: "heart.fill", color: Color(red: 0.86, green: 0.30, blue: 0.46)) {
+                        if let link = URL(string: "https://github.com/sponsors/simonsruggi") { NSWorkspace.shared.open(link) }
+                    }
+                    supportButton("Star", icon: "star.fill", color: Color(red: 0.92, green: 0.70, blue: 0.15)) {
+                        StarPrompt.shared.openRepo()
+                    }
                 }
                 .fixedSize()
             }
@@ -31,10 +33,8 @@ extension SettingsView {
         }
     }
 
-    private func supportButton(_ title: String, icon: String, color: Color, url: String) -> some View {
-        Button {
-            if let link = URL(string: url) { NSWorkspace.shared.open(link) }
-        } label: {
+    private func supportButton(_ title: String, icon: String, color: Color, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
             HStack(spacing: 4) {
                 Image(systemName: icon).font(.system(size: 9))
                 Text(LocalizedStringKey(title)).font(.inter(11.5, weight: .semibold, relativeTo: .caption)).lineLimit(1)

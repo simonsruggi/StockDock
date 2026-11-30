@@ -291,3 +291,8 @@
 "Not set" = "Not set";
 "Set date" = "Set date";
 "Clear date" = "Clear date";
+
+/* Star request */
+"StockDock is built by one person.\nIs it useful to you?" = "StockDock is built by one person.\nIs it useful to you?";
+"Star on GitHub" = "Star on GitHub";
+"Not now" = "Not now";

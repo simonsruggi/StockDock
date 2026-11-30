@@ -103,6 +103,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             syncAllHoursFeed()
         }
 
+        #if YEAR_REVIEW
+        YearReviewSwitch.shared.start()
+        #endif
+
         // REST polling at low frequency for exchange rates and as WSS fallback
         scheduleRESTPolling()
 
@@ -235,6 +239,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                     .environment(\.openWindowAction, { [weak self] in self?.showPortfolioWindow() })
                 popover.contentViewController = NSHostingController(rootView: contentView)
             }
+            StarPrompt.shared.popoverOpened(hasArmedAlerts: storageService.alerts.contains(where: \.isEnabled))
             let rect = NSRect(x: 0, y: 0, width: button.bounds.width, height: 0)
             popover.show(relativeTo: rect, of: button, preferredEdge: .minY)
             NSApp.activate(ignoringOtherApps: true)
@@ -287,6 +292,7 @@ extension AppDelegate: NSWindowDelegate {
 
 extension AppDelegate: NSPopoverDelegate {
     func popoverDidClose(_ notification: Notification) {
+        StarPrompt.shared.dismiss()
         if let monitor = eventMonitor {
             NSEvent.removeMonitor(monitor)
             eventMonitor = nil

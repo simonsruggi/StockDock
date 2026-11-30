@@ -26,6 +26,7 @@ struct ContentView: View {
             }
         }
         .frame(width: 380, height: 520)
+        .overlay { StarPromptModal().environment(\.locale, Locale(identifier: storageService.appLanguage)) }
         .preferredColorScheme(storageService.appearanceMode.colorScheme)
         .onAppear {
             selectedTab = Tab.resolve(stored: ProcessInfo.processInfo.environment["SD_OPEN_POPOVER"] ?? storageService.lastSelectedTab,

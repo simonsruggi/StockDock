@@ -18,6 +18,9 @@ struct PortfolioWindowView: View {
     enum Nav: Hashable {
         case home, watchlist, portfoliosAll, settings
         case portfolio(UUID)
+        #if YEAR_REVIEW
+        case yearReview
+        #endif
     }
 
     /// Scope passed to the portfolio overview.
@@ -31,6 +34,9 @@ struct PortfolioWindowView: View {
     @StateObject var paletteModel = UniversalSearchModel(surface: .window)
     @State var showPalette = false
     @ObservedObject var router = SearchRouter.shared
+    #if YEAR_REVIEW
+    @ObservedObject private var reviewSwitch = YearReviewSwitch.shared
+    #endif
 
     /// Dev affordance: SD_OPEN_TAB=home|watchlist|settings preselects a tab so
     /// each pane can be screenshotted deterministically.
@@ -39,6 +45,9 @@ struct PortfolioWindowView: View {
         case "home": return .home
         case "watchlist": return .watchlist
         case "settings": return .settings
+        #if YEAR_REVIEW
+        case "review": return .yearReview
+        #endif
         default: return .portfoliosAll
         }
     }
@@ -80,7 +89,6 @@ struct PortfolioWindowView: View {
         .onChange(of: storageService.showNewsTab) { _, showNews in
             if !showNews, selection == .home { selection = .watchlist }
         }
-        .environment(\.locale, Locale(identifier: storageService.appLanguage))
         .environment(\.addHoldingAction, AddHoldingAction { addHoldingPortfolioId = $0 })
         .environment(\.editHoldingAction, EditHoldingAction { editHolding = EditTarget(portfolioId: $0, holding: $1) })
         .environment(\.portfolioActions, PortfolioActions(
@@ -150,6 +158,8 @@ struct PortfolioWindowView: View {
             guard let request, request.surface == .window else { return }
             handleSearch(request.target)
         }
+        // Last, so the search palette, sheets and alerts above get the app language too.
+        .environment(\.locale, Locale(identifier: storageService.appLanguage))
     }
 
     /// Invisible buttons that give the window native keyboard shortcuts:
@@ -182,7 +192,7 @@ struct PortfolioWindowView: View {
             HStack(spacing: 6) {
                 Spacer()
                 SupportButton(icon: "star", title: "Star", hoverTint: DS.gold,
-                              url: "https://github.com/simonsruggi/StockDock", compact: true)
+                              url: StarPrompt.repoURL.absoluteString, compact: true)
                 SupportButton(icon: "heart", title: "Sponsor", hoverTint: Color(red: 0.86, green: 0.30, blue: 0.46),
                               url: "https://github.com/sponsors/simonsruggi", compact: true)
             }
@@ -198,6 +208,12 @@ struct PortfolioWindowView: View {
                     }
                     NavRow(icon: "list.bullet", title: "Watchlist", helpText: "Your tracked symbols  ⌘2",
                            selected: selection == .watchlist, namespace: navNamespace) { selection = .watchlist }
+                    #if YEAR_REVIEW
+                    if reviewSwitch.isEnabled {
+                        NavRow(icon: "sparkles", title: "Your \(String(YearReviewModel.reviewYear()))",
+                               selected: selection == .yearReview, namespace: navNamespace) { selection = .yearReview }
+                    }
+                    #endif
 
                     portfoliosHeader
                     NavRow(icon: "square.grid.2x2", title: "All Portfolios",
@@ -367,6 +383,12 @@ struct PortfolioWindowView: View {
             NavigationStack { PortfolioOverviewView(scope: .all) }
         case .portfolio(let id):
             NavigationStack { PortfolioOverviewView(scope: .portfolio(id)) }
+        #if YEAR_REVIEW
+        case .yearReview:
+            // Switched off remotely while open: back to the portfolios.
+            if reviewSwitch.isEnabled { YearReviewView() }
+            else { Color.clear.onAppear { selection = .portfoliosAll } }
+        #endif
         }
     }
 

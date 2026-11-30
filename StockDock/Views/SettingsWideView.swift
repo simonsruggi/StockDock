@@ -388,7 +388,7 @@ struct SettingsWideView: View {
                     .buttonStyle(.plain)
 
                     Button {
-                        if let url = URL(string: "https://github.com/simonsruggi/StockDock") { NSWorkspace.shared.open(url) }
+                        StarPrompt.shared.openRepo()
                     } label: {
                         HStack(spacing: 5) {
                             Image(systemName: "star.fill").font(.system(size: 9))

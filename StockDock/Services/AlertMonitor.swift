@@ -46,6 +46,7 @@ final class AlertMonitor {
                 sentiment: sentiment
             )
             storage.markAlertTriggered(id: alert.id)
+            StarPrompt.shared.registerUsefulMoment()
         }
     }
 
