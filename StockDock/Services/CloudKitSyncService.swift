@@ -17,7 +17,10 @@ protocol CloudKitSyncStore: AnyObject {
     func applyRemote(saved: [CKRecord], deleted: [CKRecord.ID])
     /// Another device deleted the zone to replace iCloud with its own data:
     /// drop the synced data here and fetch the new copy from scratch.
-    func cloudZoneWasReset()
+    func cloudZoneWasReset() async
+    /// A save failed: forget that the cloud has this record so the next local
+    /// change (or launch) sends it again.
+    func markUnsynced(_ id: CKRecord.ID)
 }
 
 /// Record-level iCloud sync via CKSyncEngine on the user's PRIVATE database.
@@ -51,6 +54,7 @@ final class CloudKitSyncService {
         self.stateURL = stateDirectory.appendingPathComponent("cksync.state")
         self.systemFieldsURL = stateDirectory.appendingPathComponent("cksync.sysfields")
         loadSystemFields()
+        loadPollToken()
     }
 
     /// Start syncing. Safe to call once; creates the zone on first run.
@@ -63,6 +67,7 @@ final class CloudKitSyncService {
             delegate: self
         )
         config.automaticallySync = true
+        startedFresh = state == nil
         engine = CKSyncEngine(config)
         // Ensure our custom zone exists (idempotent; the engine will create it
         // when it sends the first change if we enqueue a zone save).
@@ -103,8 +108,10 @@ final class CloudKitSyncService {
         retired = true
         engine = nil
         systemFields.removeAll()
+        pollToken = nil
         try? FileManager.default.removeItem(at: stateURL)
         try? FileManager.default.removeItem(at: systemFieldsURL)
+        try? FileManager.default.removeItem(at: pollTokenURL)
     }
 
     /// Fetch remote changes now. Without push notifications this is how a
@@ -112,11 +119,76 @@ final class CloudKitSyncService {
     func fetchNow() async {
         guard let engine else { return }
         try? await engine.fetchChanges()
+        await pollZone()
+    }
+
+    // MARK: - Direct zone poll
+    //
+    // The engine only fetches when a push says the database changed (or when
+    // the app comes forward); its fetchChanges() is a no-op otherwise. Pushes
+    // are not guaranteed (Mac menu bar app, notifications off, flaky network),
+    // so the zone is also read directly with a change token of our own.
+
+    private var pollToken: CKServerChangeToken?
+    private var pollTokenURL: URL { stateURL.deletingLastPathComponent().appendingPathComponent("cksync.polltoken") }
+
+    private func loadPollToken() {
+        guard let data = try? Data(contentsOf: pollTokenURL) else { return }
+        pollToken = try? NSKeyedUnarchiver.unarchivedObject(ofClass: CKServerChangeToken.self, from: data)
+    }
+
+    private func persistPollToken() {
+        guard !retired else { return }
+        if let token = pollToken,
+           let data = try? NSKeyedArchiver.archivedData(withRootObject: token, requiringSecureCoding: true) {
+            try? data.write(to: pollTokenURL, options: .atomic)
+            Self.excludeFromBackup(pollTokenURL)
+        } else {
+            try? FileManager.default.removeItem(at: pollTokenURL)
+        }
+    }
+
+    private func pollZone() async {
+        guard engine != nil, !retired else { return }
+        do {
+            var more = true
+            while more, !retired {
+                let r = try await database.recordZoneChanges(inZoneWith: zoneID, since: pollToken)
+                var saved: [CKRecord] = []
+                for case .success(let mod) in r.modificationResultsByID.values {
+                    saved.append(mod.record)
+                    rememberSystemFields(mod.record)
+                }
+                let deleted = r.deletions.map { $0.recordID }
+                deleted.forEach { forgetSystemFields($0) }
+                guard !retired else { return }
+                store?.applyRemote(saved: saved, deleted: deleted)
+                pollToken = r.changeToken
+                persistPollToken()
+                more = r.moreComing
+            }
+        } catch let error as CKError where error.code == .changeTokenExpired {
+            await handleExpiredPollToken()
+        } catch let error as CKError where error.code == .zoneNotFound || error.code == .userDeletedZone {
+            // The zone was there before and someone else removed it.
+            let own = (ignoreZoneDeletionUntil ?? .distantPast) > Date()
+            guard pollToken != nil, !own, !startedFresh else { return }
+            pollToken = nil
+            persistPollToken()
+            let store = self.store
+            Task.detached { await store?.cloudZoneWasReset() }
+        } catch {
+            log.error("poll failed: \(error.localizedDescription, privacy: .public)")
+        }
     }
 
     /// Set right after this device deleted the zone on purpose, so its own
     /// deletion coming back from the server is not taken for another device's.
     var ignoreZoneDeletionUntil: Date?
+
+    /// An engine with no saved state fetches the database from the start and
+    /// can report a zone deleted long ago: that is not another device's reset.
+    private var startedFresh = false
 
     // MARK: - One-off checks before enabling
 
@@ -152,6 +224,46 @@ final class CloudKitSyncService {
         } catch let error as CKError where error.code == .zoneNotFound || error.code == .userDeletedZone {
             return
         }
+    }
+
+    /// The token stops working when the zone is deleted and created again
+    /// (another device replaced the cloud copy) or, rarely, when it is simply
+    /// too old. Records keep their creation date for life, so if none of the
+    /// records this device knew is still there with the same one, the zone
+    /// was replaced; otherwise the full copy is merged as usual.
+    private func handleExpiredPollToken() async {
+        var known: [String: Date] = [:]
+        for id in systemFields.keys {
+            if let created = baseRecord(for: id)?.creationDate { known[id.recordName] = created }
+        }
+        var all: [CKRecord] = []
+        var token: CKServerChangeToken?
+        do {
+            var more = true
+            while more {
+                let r = try await database.recordZoneChanges(inZoneWith: zoneID, since: token)
+                for case .success(let mod) in r.modificationResultsByID.values { all.append(mod.record) }
+                token = r.changeToken
+                more = r.moreComing
+            }
+        } catch {
+            log.error("full read failed: \(error.localizedDescription, privacy: .public)")
+            return
+        }
+        guard !retired else { return }
+        let stillThere = all.contains { known[$0.recordID.recordName] == $0.creationDate }
+        let own = (ignoreZoneDeletionUntil ?? .distantPast) > Date()
+        if !known.isEmpty, !stillThere, !own {
+            pollToken = nil
+            persistPollToken()
+            let store = self.store
+            Task.detached { await store?.cloudZoneWasReset() }
+            return
+        }
+        all.forEach { rememberSystemFields($0) }
+        store?.applyRemote(saved: all, deleted: [])
+        pollToken = token
+        persistPollToken()
     }
 
     // MARK: - State persistence
@@ -262,18 +374,25 @@ extension CloudKitSyncService: CKSyncEngineDelegate {
                     engine?.state.add(pendingDatabaseChanges: [.saveZone(CKRecordZone(zoneID: zoneID))])
                     engine?.state.add(pendingRecordZoneChanges: [.saveRecord(rec.recordID)])
                 default:
-                    log.error("save failed \(rec.recordID.recordName): \(failed.error.localizedDescription)")
+                    store?.markUnsynced(rec.recordID)
+                    log.error("save failed \(rec.recordID.recordName, privacy: .public): \(failed.error.localizedDescription, privacy: .public)")
                 }
             }
 
         case .fetchedDatabaseChanges(let e):
             let ownDeletion = (ignoreZoneDeletionUntil ?? .distantPast) > Date()
-            if !ownDeletion, e.deletions.contains(where: { $0.zoneID == zoneID }) {
-                store?.cloudZoneWasReset()
+            if !ownDeletion, !startedFresh, e.deletions.contains(where: { $0.zoneID == zoneID }) {
+                // Handled outside this callback: CloudKit traps if the engine is
+                // called back into from inside its own delegate call.
+                let store = self.store
+                Task.detached { await store?.cloudZoneWasReset() }
             }
 
-        case .sentDatabaseChanges, .willFetchChanges,
-             .didFetchChanges, .willSendChanges, .didSendChanges, .willFetchRecordZoneChanges,
+        case .didFetchChanges:
+            // From here on the engine is in step with the server.
+            startedFresh = false
+
+        case .sentDatabaseChanges, .willFetchChanges, .willSendChanges, .didSendChanges, .willFetchRecordZoneChanges,
              .didFetchRecordZoneChanges:
             break
 

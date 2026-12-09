@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 
 extension StorageService {
@@ -76,7 +77,10 @@ extension StorageService {
                                           stateDirectory: fileURL.deletingLastPathComponent())
         cloudKit = service
         cloudSyncOn = true
+        // CKSyncEngine only fetches when a push tells it the database changed.
+        NSApplication.shared.registerForRemoteNotifications()
         service.start()
+        loadSyncedSignatures()
         pushCloudDiff()
         // No push notifications in a Developer ID build: the menu bar app stays
         // open for days, so it asks iCloud for changes once a minute.

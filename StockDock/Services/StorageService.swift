@@ -301,8 +301,9 @@ class StorageService: ObservableObject {
         Bundle.main.object(forInfoDictionaryKey: "StockDockICloudContainer") as? String
 
     var cloudKit: CloudKitSyncService?
+    var dataFileURL: URL { fileURL }
     /// recordName → content hash of what CloudKit last knew, for diffing.
-    var lastSyncedRecordHashes: [String: Int] = [:]
+    var lastSyncedRecordHashes: [String: String] = [:]
     /// True while applying a remote change, so the save doesn't re-upload it.
     var applyingRemote = false
     var cloudPollTask: Task<Void, Never>?

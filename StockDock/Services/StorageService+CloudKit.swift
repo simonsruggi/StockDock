@@ -114,6 +114,7 @@ extension StorageService: CloudKitSyncStore {
             lastSyncedRecordHashes[n] = sigs[n]
         }
         for id in deleted { lastSyncedRecordHashes[id.recordName] = nil }
+        saveSyncedSignatures()
 
         performSave()              // persist merged state locally (cloud push skipped)
         applyingRemote = false
@@ -165,7 +166,13 @@ extension StorageService: CloudKitSyncStore {
                                   leverage: r["leverage"] as? Double,
                                   costRate: r["costRate"] as? Double,
                                   costRateCurrency: r["costRateCurrency"] as? String)
-            // Move/insert under its portfolio; remove any stale copy elsewhere.
+            // Update in place when it is already in that portfolio (keeps the
+            // user's order); otherwise move it there from wherever it was.
+            if let pIdx = portfolios.firstIndex(where: { $0.id == pid }),
+               let hIdx = portfolios[pIdx].holdings.firstIndex(where: { $0.id == uuid }) {
+                portfolios[pIdx].holdings[hIdx] = holding
+                return
+            }
             for i in portfolios.indices { portfolios[i].holdings.removeAll { $0.id == uuid } }
             if let pIdx = portfolios.firstIndex(where: { $0.id == pid }) {
                 portfolios[pIdx].holdings.append(holding)
@@ -198,23 +205,30 @@ extension StorageService: CloudKitSyncStore {
 
     // MARK: - Diff & push
 
-    /// A stable content signature per record, so we upload only what changed.
-    func currentRecordSignatures() -> [String: Int] {
-        var sigs: [String: Int] = [:]
+    /// The content of each record as text, so we upload only what changed.
+    /// Plain strings rather than hashValue: Swift seeds hashes per launch, and
+    /// these are saved to disk to survive restarts.
+    func currentRecordSignatures() -> [String: String] {
+        var sigs: [String: String] = [:]
         sigs[settingsName] = [preferredCurrency, stockPriceCurrency, appearanceRaw, watchlistSort,
                               gainColorHex, lossColorHex, discordWebhookURL,
                               "\(showExtendedHours)\(showNewsTab)\(advancedPositions)\(showCompanyName)\(showDayRange)\(show52WeekBar)\(showAbsoluteChange)\(discordEnabled)",
-                              "\(percentDecimals)\(valueDecimals)"].joined(separator: "|").hashValue
+                              "\(percentDecimals)\(valueDecimals)"].joined(separator: "|")
         for (i, s) in watchlist.enumerated() {
-            sigs[watchlistName(s)] = "\(s)|\(i)|\(symbolType[s] ?? "")".hashValue
+            sigs[watchlistName(s)] = "\(s)|\(i)|\(symbolType[s] ?? "")"
         }
         for p in portfolios {
-            sigs[portfolioName(p.id)] = "\(p.name)".hashValue
+            sigs[portfolioName(p.id)] = p.name
             for h in p.holdings {
-                sigs[holdingName(h.id)] = "\(p.id)|\(h.symbol)|\(h.quantity)|\(h.avgPrice)|\(h.purchaseDate?.timeIntervalSince1970 ?? 0)|\(h.leverage ?? 0)|\(h.costRate ?? 0)|\(h.costRateCurrency ?? "")".hashValue
+                sigs[holdingName(h.id)] = "\(p.id)|\(h.symbol)|\(h.quantity)|\(h.avgPrice)|\(h.purchaseDate?.timeIntervalSince1970 ?? 0)|\(h.leverage ?? 0)|\(h.costRate ?? 0)|\(h.costRateCurrency ?? "")"
             }
         }
         return sigs
+    }
+
+    func markUnsynced(_ id: CKRecord.ID) {
+        lastSyncedRecordHashes[id.recordName] = nil
+        saveSyncedSignatures()
     }
 
     /// Compare current model to what CloudKit last knew and enqueue the delta.
@@ -230,7 +244,31 @@ extension StorageService: CloudKitSyncStore {
             .filter { current[$0] == nil }
             .map { CKRecord.ID(recordName: $0, zoneID: zone) }
         lastSyncedRecordHashes = current
+        saveSyncedSignatures()
         ck.enqueue(save: saves, delete: deletes)
+    }
+
+    private var syncedSignaturesURL: URL {
+        dataFileURL.deletingLastPathComponent().appendingPathComponent("cksync.signatures")
+    }
+
+    func saveSyncedSignatures() {
+        if lastSyncedRecordHashes.isEmpty {
+            try? FileManager.default.removeItem(at: syncedSignaturesURL)
+            return
+        }
+        guard let data = try? JSONEncoder().encode(lastSyncedRecordHashes) else { return }
+        try? data.write(to: syncedSignaturesURL, options: .atomic)
+        var url = syncedSignaturesURL
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? url.setResourceValues(values)
+    }
+
+    func loadSyncedSignatures() {
+        guard let data = try? Data(contentsOf: syncedSignaturesURL),
+              let saved = try? JSONDecoder().decode([String: String].self, from: data) else { return }
+        lastSyncedRecordHashes = saved
     }
 }
 #endif

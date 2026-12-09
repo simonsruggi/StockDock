@@ -51,6 +51,7 @@ extension StorageService {
         cloudKit?.resetLocalState()
         cloudKit = nil
         lastSyncedRecordHashes = [:]
+        saveSyncedSignatures()
 
         switch choice {
         case .useThisDevice:
@@ -61,6 +62,7 @@ extension StorageService {
             startCloudKit(containerID: containerID)
             cloudKit?.ignoreZoneDeletionUntil = Date().addingTimeInterval(120)
         case .useCloud:
+            backupBeforeCloudReplace()
             clearSyncedData()
             UserDefaults.standard.set(true, forKey: Self.cloudSyncDefaultsKey)
             startCloudKit(containerID: containerID)
@@ -74,6 +76,7 @@ extension StorageService {
         cloudKit?.resetLocalState()
         cloudKit = nil
         lastSyncedRecordHashes = [:]
+        saveSyncedSignatures()
         cloudSyncOn = false
     }
 
@@ -81,6 +84,15 @@ extension StorageService {
     /// and on a timer where the app stays open).
     func fetchCloudChanges() async {
         await cloudKit?.fetchNow()
+    }
+
+    /// Copy of the data file kept next to it before the iCloud copy replaces
+    /// this device's watchlist and portfolios.
+    func backupBeforeCloudReplace() {
+        let src = dataFileURL
+        let dst = src.deletingLastPathComponent().appendingPathComponent("data.before-icloud.json")
+        try? FileManager.default.removeItem(at: dst)
+        try? FileManager.default.copyItem(at: src, to: dst)
     }
 
     /// Watchlist and portfolios are what the cloud copy replaces; settings
@@ -98,14 +110,27 @@ extension StorageService {
 
 @available(iOS 17.0, macOS 14.0, *)
 extension StorageService {
-    func cloudZoneWasReset() {
-        guard let containerID = Self.iCloudContainerIdentifier else { return }
+    /// Another device deleted the zone, normally to replace iCloud with its own
+    /// copy. Local data is only replaced once that copy is actually there;
+    /// otherwise sync turns off here and nothing on this device is lost.
+    func cloudZoneWasReset() async {
+        guard let containerID = Self.iCloudContainerIdentifier, cloudSyncOn else { return }
         cloudKit?.resetLocalState()
         cloudKit = nil
         lastSyncedRecordHashes = [:]
-        clearSyncedData()
-        startCloudKit(containerID: containerID)
-        Task { await cloudKit?.fetchNow() }
+        saveSyncedSignatures()
+        for attempt in 0..<12 {
+            if attempt > 0 { try? await Task.sleep(nanoseconds: 5_000_000_000) }
+            guard cloudSyncOn else { return }
+            if (try? await CloudKitSyncService.cloudHasRecords(containerID: containerID)) == true {
+                backupBeforeCloudReplace()
+                clearSyncedData()
+                startCloudKit(containerID: containerID)
+                await cloudKit?.fetchNow()
+                return
+            }
+        }
+        disableCloudSync()
     }
 }
 #endif
