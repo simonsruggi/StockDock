@@ -43,7 +43,8 @@ final class CloudPromptPresenter {
         guard Bundle.main.bundleIdentifier != nil else { return }
         let content = UNMutableNotificationContent()
         content.title = t("New data from iCloud")
-        content.body = t("Open StockDock to choose whether to sync it.")
+        let changes = storage.cloudChangeSummary().lines(t)
+        content.body = (changes.prefix(3) + [t("Open StockDock to choose whether to sync it.")]).joined(separator: "\n")
         let request = UNNotificationRequest(identifier: Self.notificationID, content: content, trigger: nil)
         UNUserNotificationCenter.current().add(request)
     }
@@ -61,6 +62,8 @@ final class CloudPromptPresenter {
         case .replaced:
             alert.informativeText = t("Another device replaced the data in iCloud. Do you want to use it on this Mac?")
         }
+        let changes = storage.cloudChangeSummary().lines(t)
+        if !changes.isEmpty { alert.informativeText += "\n\n" + changes.joined(separator: "\n") }
         alert.informativeText += "\n\n" + t("If you answer No, this Mac keeps its data and sends it to your other devices.")
         alert.addButton(withTitle: t("Yes, sync"))
         alert.addButton(withTitle: t("No, keep mine"))

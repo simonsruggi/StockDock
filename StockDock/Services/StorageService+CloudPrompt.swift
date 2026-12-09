@@ -63,18 +63,23 @@ extension StorageService {
             let remote = "\(pid)|\(symbol)|\(qty)|\(avg)|\(date)|\(r["leverage"] as? Double ?? 0)|\(r["costRate"] as? Double ?? 0)|\(r["costRateCurrency"] as? String ?? "")"
             return local[name].map { $0.uppercased() != remote.uppercased() } ?? true
         case RT.settings:
-            func b(_ key: String, _ current: Bool) -> Bool { boolField(r, key) ?? current }
-            func str(_ key: String, _ current: String) -> String { r[key] as? String ?? current }
-            let remote = [str("preferredCurrency", preferredCurrency), str("stockPriceCurrency", stockPriceCurrency),
-                          str("appearanceRaw", appearanceRaw), str("watchlistSort", watchlistSort),
-                          str("gainColorHex", gainColorHex), str("lossColorHex", lossColorHex),
-                          str("discordWebhookURL", discordWebhookURL),
-                          "\(b("showExtendedHours", showExtendedHours))\(b("showNewsTab", showNewsTab))\(b("advancedPositions", advancedPositions))\(b("showCompanyName", showCompanyName))\(b("showDayRange", showDayRange))\(b("show52WeekBar", show52WeekBar))\(b("showAbsoluteChange", showAbsoluteChange))\(b("discordEnabled", discordEnabled))",
-                          "\(intField(r, "percentDecimals") ?? percentDecimals)\(intField(r, "valueDecimals") ?? valueDecimals)"].joined(separator: "|")
-            return local[name] != remote
+            return settingsDiffer(r)
         default:
             return false
         }
+    }
+
+    /// True if the iCloud settings differ from the ones on this device.
+    func settingsDiffer(_ r: CKRecord) -> Bool {
+        func b(_ key: String, _ current: Bool) -> Bool { boolField(r, key) ?? current }
+        func str(_ key: String, _ current: String) -> String { r[key] as? String ?? current }
+        let remote = [str("preferredCurrency", preferredCurrency), str("stockPriceCurrency", stockPriceCurrency),
+                      str("appearanceRaw", appearanceRaw), str("watchlistSort", watchlistSort),
+                      str("gainColorHex", gainColorHex), str("lossColorHex", lossColorHex),
+                      str("discordWebhookURL", discordWebhookURL),
+                      "\(b("showExtendedHours", showExtendedHours))\(b("showNewsTab", showNewsTab))\(b("advancedPositions", advancedPositions))\(b("showCompanyName", showCompanyName))\(b("showDayRange", showDayRange))\(b("show52WeekBar", show52WeekBar))\(b("showAbsoluteChange", showAbsoluteChange))\(b("discordEnabled", discordEnabled))",
+                      "\(intField(r, "percentDecimals") ?? percentDecimals)\(intField(r, "valueDecimals") ?? valueDecimals)"].joined(separator: "|")
+        return currentRecordSignatures()[settingsName] != remote
     }
 
     func refreshCloudPrompt() {
@@ -87,6 +92,7 @@ extension StorageService {
         pendingRemoteSaved = [:]
         pendingRemoteDeleted = []
         pendingZoneReplace = false
+        pendingReplaceSummary = nil
         refreshCloudPrompt()
     }
 

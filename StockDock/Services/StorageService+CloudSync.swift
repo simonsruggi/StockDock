@@ -130,6 +130,8 @@ extension StorageService {
                     await cloudKit?.fetchNow()
                 } else {
                     // Ask first: replacing would drop what is on this device.
+                    let cloud = (try? await CloudKitSyncService.allRecords(containerID: containerID)) ?? []
+                    pendingReplaceSummary = cloud.isEmpty ? nil : replaceSummary(cloud: cloud)
                     pendingZoneReplace = true
                     refreshCloudPrompt()
                 }

@@ -366,3 +366,14 @@
 "Yes, sync" = "Sì, sincronizza";
 "No, keep mine" = "No, tieni i miei";
 "Open StockDock to choose whether to sync it." = "Apri StockDock per scegliere se sincronizzarli.";
+
+/* iCloud: what is about to change */
+"Added to watchlist: %@" = "Aggiunti alla watchlist: %@";
+"Removed from watchlist: %@" = "Tolti dalla watchlist: %@";
+"New portfolios: %@" = "Portafogli nuovi: %@";
+"Removed portfolios: %@" = "Portafogli tolti: %@";
+"Renamed portfolios: %@" = "Portafogli rinominati: %@";
+"New positions: %@" = "Posizioni nuove: %@";
+"Removed positions: %@" = "Posizioni tolte: %@";
+"Changed positions: %@" = "Posizioni modificate: %@";
+"Settings changed" = "Impostazioni cambiate";
