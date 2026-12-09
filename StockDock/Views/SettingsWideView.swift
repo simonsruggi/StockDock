@@ -362,6 +362,8 @@ struct SettingsWideView: View {
                 ICloudSyncRow()
                 SettingDivider()
             }
+            IPhoneBetaRow()
+            SettingDivider()
             SettingRow("Updates") {
                 Button("Check for Updates…") {
                     NSApp.setActivationPolicy(.regular)

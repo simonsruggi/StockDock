@@ -8,6 +8,8 @@ extension SettingsView {
                 ICloudSyncRow()
                 SettingDivider()
             }
+            IPhoneBetaRow()
+            SettingDivider()
             SettingRow("Updates") {
                 SettingLinkButton("Check for Updates…", enabled: updaterViewModel.canCheckForUpdates) {
                     NSApp.setActivationPolicy(.regular)
