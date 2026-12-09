@@ -264,6 +264,12 @@ Click the gear icon tab to configure:
 
 Best/Worst are based on daily change % from your watchlist.
 
+## iPhone (beta) and iCloud sync
+
+**StockDock for iPhone** is in public beta: watchlist, portfolios with live P&L, price alerts and news, free and open source like the Mac app. **[Join it on TestFlight](https://testflight.apple.com/join/VAgGY34F)**, or open the link from **Settings → About** in the Mac app.
+
+Since 1.14.0 the two can stay in sync through **your own private iCloud** (Apple's CloudKit): turn on **Sync with iCloud** in Settings → About on the Mac and in Settings on the iPhone. It's off unless you turn it on. If both sides already have data, StockDock asks which copy to keep. Watchlist, portfolios, holdings and settings sync; price alerts stay on each device. Nothing passes through a server of ours.
+
 ## Updates
 
 StockDock checks for updates automatically on launch via [Sparkle](https://sparkle-project.org/). You can also check manually from **Settings → Check for Updates**. No action needed — updates install seamlessly in the background.
@@ -276,6 +282,7 @@ StockDock checks for updates automatically on launch via [Sparkle](https://spark
 - Optional overnight & weekend prices from the public Hyperliquid API (trade.xyz perpetuals), only when you turn it on
 - The app only talks to Yahoo Finance APIs, GitHub (updates), stockdockapp.com (only to ask whether to show the year in review), Hyperliquid if enabled, and your own Discord/Slack webhook, if you enable it. Your holdings and amounts are not sent to us, Yahoo, GitHub or Hyperliquid
 - No account required, no API keys needed
+- Optional iCloud sync with the iPhone app, off by default: when on, watchlist, portfolios, holdings and settings (webhook included) go to your private iCloud database, never to a server of ours
 
 ## FAQ
 
@@ -313,6 +320,15 @@ StockDock is **free and open source, and it will always stay that way** — no p
 If you find it useful, the best (and free) thing you can do is **[⭐️ star the repo](https://github.com/simonsruggi/StockDock)** — it's quick and it's the only signal I get that the app is worth maintaining.
 
 And if you'd like to go a step further, you can **[💛 sponsor me on GitHub](https://github.com/sponsors/simonsruggi)** or **[☕️ buy me a coffee](https://buymeacoffee.com/simonsruggi)**. It's completely optional and changes nothing about the app — every feature stays free for everyone — but it helps me keep building and maintaining StockDock and my other open-source projects. Thank you! 🙏
+
+### Partners
+
+The people who have donated to StockDock — thank you:
+
+- [@berndinberlin](https://github.com/berndinberlin) (GitHub Sponsors)
+- Douglas P Thiel (Buy Me a Coffee)
+
+They're also on [stockdockapp.com](https://stockdockapp.com/#partners).
 
 ## More open source Mac apps
 
