@@ -6,25 +6,25 @@
         <description>StockDock update feed</description>
         <language>en</language>
         <item>
-            <title>Version 1.14.0</title>
-            <pubDate>Wed, 09 Dec 2026 14:24:21 +0100</pubDate>
-            <sparkle:version>63</sparkle:version>
-            <sparkle:shortVersionString>1.14.0</sparkle:shortVersionString>
+            <title>Version 1.14.1</title>
+            <pubDate>Wed, 09 Dec 2026 16:06:22 +0100</pubDate>
+            <sparkle:version>64</sparkle:version>
+            <sparkle:shortVersionString>1.14.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description><![CDATA[
-<h2>StockDock is now on iPhone too, and stays in sync with your Mac</h2>
+<h2>Safer iCloud sync, and updates that install on their own</h2>
 <ul>
-    <li><strong>StockDock for iPhone, in public beta.</strong> Watchlist, portfolios with live P&amp;L, price alerts and news, free and open source like the Mac app. <a href="https://testflight.apple.com/join/VAgGY34F">Join the beta on TestFlight</a>, or open it from Settings → About.</li>
-    <li><strong>Sync with iCloud, if you want it.</strong> Turn it on in Settings → About, on the Mac and on the iPhone: your watchlist, portfolios and settings stay the same on both. It's off unless you turn it on.</li>
-    <li><strong>Nothing gets overwritten by surprise.</strong> If iCloud and this Mac both already have data, StockDock asks which copy to keep.</li>
-    <li><strong>Your data stays yours.</strong> Sync uses your own private iCloud through Apple's CloudKit. It never passes through a server of ours, and price alerts stay on each device.</li>
+    <li><strong>You decide what comes in from iCloud.</strong> When another device sends changes, StockDock asks whether to sync them. Say no and this Mac keeps its data and sends it to your other devices.</li>
+    <li><strong>Your data is never cleared to make room.</strong> If another device replaces the iCloud copy, StockDock asks first and keeps a backup of what was on this Mac.</li>
+    <li><strong>Changes from your iPhone arrive within a minute</strong>, even when StockDock has been open for days.</li>
+    <li><strong>Updates install by themselves.</strong> StockDock lives in the menu bar and rarely quits, so updates used to wait for a restart. Now they install as soon as you're not using the app.</li>
 </ul>
 <p>StockDock is free and has no tracking. If it's useful to you, <a href="https://github.com/simonsruggi/StockDock">a star on GitHub</a> helps other people find it.</p>
             ]]></description>
-            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.0/StockDock.zip"
+            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.1/StockDock.zip"
                        type="application/octet-stream"
-                       sparkle:edSignature="Ch98HDZxSGw1VCvNRrREQHcGfBO9LHzwGWFiY/Obib1CMVNpuh2NRqxH5vHnTZYuDrx4Nt1S37WkNc8CiPjGAg=="
-                       length="11840216"/>
+                       sparkle:edSignature="7obWx82/s0xv52JgQInvSusztTs2CJINATB/uiT7HJBmkc4X1sRtx+p3p1qL+he5QT1cSqXRtx1D86Ajks0HDQ=="
+                       length="11930149"/>
         </item>
     </channel>
 </rss>
