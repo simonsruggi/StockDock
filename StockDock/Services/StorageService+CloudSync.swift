@@ -54,9 +54,9 @@ extension StorageService {
 
         switch choice {
         case .useThisDevice:
-            if probe == .bothHaveData {
-                try await CloudKitSyncService.deleteZone(containerID: containerID)
-            }
+            // Also when the cloud counts as empty: it may still hold a lone
+            // Settings record that would win the first upload's conflict.
+            try await CloudKitSyncService.deleteZone(containerID: containerID)
             UserDefaults.standard.set(true, forKey: Self.cloudSyncDefaultsKey)
             startCloudKit(containerID: containerID)
             cloudKit?.ignoreZoneDeletionUntil = Date().addingTimeInterval(120)
