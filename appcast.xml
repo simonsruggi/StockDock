@@ -6,26 +6,25 @@
         <description>StockDock update feed</description>
         <language>en</language>
         <item>
-            <title>Version 1.13.7</title>
-            <pubDate>Mon, 30 Nov 2026 14:13:36 +0100</pubDate>
-            <sparkle:version>62</sparkle:version>
-            <sparkle:shortVersionString>1.13.7</sparkle:shortVersionString>
+            <title>Version 1.14.0</title>
+            <pubDate>Wed, 09 Dec 2026 14:24:21 +0100</pubDate>
+            <sparkle:version>63</sparkle:version>
+            <sparkle:shortVersionString>1.14.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description><![CDATA[
-<h2>How did your year in the market go? Now it fits in one picture</h2>
+<h2>StockDock is now on iPhone too, and stays in sync with your Mac</h2>
 <ul>
-    <li><strong>Your 2026.</strong> Your portfolio's return this year against the S&amp;P 500 over the same days and in your currency, with your best and worst performers, best day and toughest month. Open it from the popover or from the window's sidebar.</li>
-    <li><strong>Made to share, amounts never shown.</strong> Copy, save or share it as an image. It only has percentages, and you can hide the symbols. It is made on your Mac, and nothing is posted unless you share it.</li>
-    <li><strong>Your watchlist too.</strong> See how many of your symbols beat the S&amp;P 500 this year.</li>
-    <li><strong>Numbers you can trust.</strong> Buying more during the year doesn't count as a gain. If a purchase date is missing or a price looks wrong, StockDock asks you to fix the position or leave it out. The review covers the positions you still hold, without dividends.</li>
-    <li><strong>Available for a limited time.</strong> StockDock asks stockdockapp.com whether to show the review. The request contains nothing about your portfolio.</li>
+    <li><strong>StockDock for iPhone, in public beta.</strong> Watchlist, portfolios with live P&amp;L, price alerts and news, free and open source like the Mac app. <a href="https://testflight.apple.com/join/VAgGY34F">Join the beta on TestFlight</a>, or open it from Settings → About.</li>
+    <li><strong>Sync with iCloud, if you want it.</strong> Turn it on in Settings → About, on the Mac and on the iPhone: your watchlist, portfolios and settings stay the same on both. It's off unless you turn it on.</li>
+    <li><strong>Nothing gets overwritten by surprise.</strong> If iCloud and this Mac both already have data, StockDock asks which copy to keep.</li>
+    <li><strong>Your data stays yours.</strong> Sync uses your own private iCloud through Apple's CloudKit. It never passes through a server of ours, and price alerts stay on each device.</li>
 </ul>
 <p>StockDock is free and has no tracking. If it's useful to you, <a href="https://github.com/simonsruggi/StockDock">a star on GitHub</a> helps other people find it.</p>
             ]]></description>
-            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.13.7/StockDock.zip"
+            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.0/StockDock.zip"
                        type="application/octet-stream"
-                       sparkle:edSignature="hqbdn7BCVmIuWHJ6CIgjwKxKkrkki45S0Mr6RMhpNd/6zB6HZSKJXFJBnOmh+v0bg88BVRJ9/+81JeVdC/fdDw=="
-                       length="11757925"/>
+                       sparkle:edSignature="Ch98HDZxSGw1VCvNRrREQHcGfBO9LHzwGWFiY/Obib1CMVNpuh2NRqxH5vHnTZYuDrx4Nt1S37WkNc8CiPjGAg=="
+                       length="11840216"/>
         </item>
     </channel>
 </rss>
