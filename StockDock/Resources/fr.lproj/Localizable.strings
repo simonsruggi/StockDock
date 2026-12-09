@@ -346,3 +346,15 @@
 "Nothing to review yet" = "Rien à afficher pour l'instant";
 "Couldn't load the price history" = "Impossible de charger l'historique des prix";
 "Try again" = "Réessayer";
+
+/* iCloud sync and iPhone beta */
+"Sync with iCloud" = "Synchroniser avec iCloud";
+"Watchlist, portfolios and settings stay in sync with StockDock on your iPhone" = "La liste de suivi, les portefeuilles et les réglages restent synchronisés avec StockDock sur votre iPhone";
+"Everything stays on this Mac" = "Tout reste sur ce Mac";
+"Sign in to iCloud in System Settings, then try again." = "Connectez-vous à iCloud dans les Réglages Système, puis réessayez.";
+"iCloud already has StockDock data" = "iCloud contient déjà des données StockDock";
+"Choose which copy to keep. The other one is replaced." = "Choisissez la copie à conserver. L'autre sera remplacée.";
+"Use the data in iCloud" = "Utiliser les données d'iCloud";
+"Use the data on this Mac" = "Utiliser les données de ce Mac";
+"StockDock for iPhone (beta)" = "StockDock pour iPhone (bêta)";
+"Join on TestFlight" = "Rejoindre sur TestFlight";

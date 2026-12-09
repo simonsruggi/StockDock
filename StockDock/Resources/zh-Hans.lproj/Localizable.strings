@@ -346,3 +346,15 @@
 "Nothing to review yet" = "暂无可显示的内容";
 "Couldn't load the price history" = "无法加载价格历史";
 "Try again" = "重试";
+
+/* iCloud sync and iPhone beta */
+"Sync with iCloud" = "通过 iCloud 同步";
+"Watchlist, portfolios and settings stay in sync with StockDock on your iPhone" = "自选列表、投资组合和设置与 iPhone 上的 StockDock 保持同步";
+"Everything stays on this Mac" = "所有数据都保留在这台 Mac 上";
+"Sign in to iCloud in System Settings, then try again." = "请在“系统设置”中登录 iCloud，然后重试。";
+"iCloud already has StockDock data" = "iCloud 中已有 StockDock 数据";
+"Choose which copy to keep. The other one is replaced." = "请选择要保留的副本，另一份将被替换。";
+"Use the data in iCloud" = "使用 iCloud 中的数据";
+"Use the data on this Mac" = "使用这台 Mac 上的数据";
+"StockDock for iPhone (beta)" = "iPhone 版 StockDock（测试版）";
+"Join on TestFlight" = "通过 TestFlight 加入";
