@@ -41,7 +41,7 @@ enum SettingsCatalog {
         Entry(key: "webhook", title: "Mirror to a Discord/Slack webhook", group: "notifications", keywords: ["discord", "slack", "webhook", "notifications", "notifiche"]),
         Entry(key: "priceAlerts", title: "Price alerts", group: "notifications", keywords: ["alert", "avvisi", "allarmi", "notifications"]),
         Entry(key: "portfolioNotifications", title: "Portfolio notifications", group: "notifications", keywords: ["notifications", "notifiche", "alert"]),
-        Entry(key: "iphone", title: "StockDock for iPhone (beta)", group: "about", keywords: ["iphone", "ios", "testflight", "beta", "mobile"]),
+        Entry(key: "iphone", title: "iPhone app", group: "about", keywords: ["iphone", "ios", "testflight", "beta", "mobile"]),
         Entry(key: "icloud", title: "Sync with iCloud", group: "about", keywords: ["icloud", "sync", "sincronizza", "iphone", "cloudkit"]),
         Entry(key: "updates", title: "Updates", group: "about", keywords: ["update", "aggiornamenti", "version", "sparkle"]),
         Entry(key: "support", title: "Support StockDock", group: "about", keywords: ["sponsor", "star", "github", "donate"]),
