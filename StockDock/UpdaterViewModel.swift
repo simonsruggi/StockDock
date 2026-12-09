@@ -16,7 +16,7 @@ final class UpdaterViewModel: ObservableObject {
     init() {
         // Never in MCP mode: a background server must not check for updates or show Sparkle's window.
         if Bundle.main.infoDictionary?["SUFeedURL"] != nil, !MCPServer.requested {
-            let c = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: sparkleDelegate, userDriverDelegate: nil)
+            let c = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: sparkleDelegate, userDriverDelegate: sparkleDelegate)
             self.controller = c
         } else {
             self.controller = nil

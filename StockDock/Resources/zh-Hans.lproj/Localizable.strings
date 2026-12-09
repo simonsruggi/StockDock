@@ -358,3 +358,11 @@
 "Use the data on this Mac" = "使用这台 Mac 上的数据";
 "StockDock for iPhone (beta)" = "iPhone 版 StockDock（测试版）";
 "Join on TestFlight" = "通过 TestFlight 加入";
+"New data from iCloud" = "来自 iCloud 的新数据";
+"A change made on another device has arrived. Do you want to sync it?" = "收到一项在其他设备上所做的更改。要同步吗？";
+"%d changes made on another device have arrived. Do you want to sync them?" = "收到 %d 项在其他设备上所做的更改。要同步吗？";
+"Another device replaced the data in iCloud. Do you want to use it on this Mac?" = "另一台设备替换了 iCloud 中的数据。要在这台 Mac 上使用吗？";
+"If you answer No, this Mac keeps its data and sends it to your other devices." = "如果选择“否”，这台 Mac 会保留自己的数据并发送到你的其他设备。";
+"Yes, sync" = "是，同步";
+"No, keep mine" = "否，保留我的";
+"Open StockDock to choose whether to sync it." = "打开 StockDock 选择是否同步。";

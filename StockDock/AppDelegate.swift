@@ -29,6 +29,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var tickBatchTimer: Timer?
     var tickerTimer: Timer?
     private var storageServiceObserver: AnyCancellable?
+    private var cloudPromptPresenter: CloudPromptPresenter?
     private var symbolsObserver: AnyCancellable?
     private var allHoursObserver: AnyCancellable?
     private var allHoursPriceObserver: AnyCancellable?
@@ -62,6 +63,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        cloudPromptPresenter = CloudPromptPresenter(storage: storageService)
         AppDelegate.shared = self
         FontRegistration.registerFonts()
 

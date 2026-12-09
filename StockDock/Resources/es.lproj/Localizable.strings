@@ -358,3 +358,11 @@
 "Use the data on this Mac" = "Usar los datos de este Mac";
 "StockDock for iPhone (beta)" = "StockDock para iPhone (beta)";
 "Join on TestFlight" = "Unirse en TestFlight";
+"New data from iCloud" = "Nuevos datos de iCloud";
+"A change made on another device has arrived. Do you want to sync it?" = "Ha llegado un cambio hecho en otro dispositivo. ¿Quieres sincronizarlo?";
+"%d changes made on another device have arrived. Do you want to sync them?" = "Han llegado %d cambios hechos en otro dispositivo. ¿Quieres sincronizarlos?";
+"Another device replaced the data in iCloud. Do you want to use it on this Mac?" = "Otro dispositivo ha reemplazado los datos en iCloud. ¿Quieres usarlos en este Mac?";
+"If you answer No, this Mac keeps its data and sends it to your other devices." = "Si respondes No, este Mac conserva sus datos y los envía a tus otros dispositivos.";
+"Yes, sync" = "Sí, sincronizar";
+"No, keep mine" = "No, conservar los míos";
+"Open StockDock to choose whether to sync it." = "Abre StockDock para elegir si sincronizarlos.";

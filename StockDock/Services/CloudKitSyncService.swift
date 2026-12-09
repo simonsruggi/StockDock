@@ -171,8 +171,7 @@ final class CloudKitSyncService {
             await handleExpiredPollToken()
         } catch let error as CKError where error.code == .zoneNotFound || error.code == .userDeletedZone {
             // The zone was there before and someone else removed it.
-            let own = (ignoreZoneDeletionUntil ?? .distantPast) > Date()
-            guard pollToken != nil, !own, !startedFresh else { return }
+            guard pollToken != nil, !startedFresh else { return }
             pollToken = nil
             persistPollToken()
             let store = self.store
@@ -181,10 +180,6 @@ final class CloudKitSyncService {
             log.error("poll failed: \(error.localizedDescription, privacy: .public)")
         }
     }
-
-    /// Set right after this device deleted the zone on purpose, so its own
-    /// deletion coming back from the server is not taken for another device's.
-    var ignoreZoneDeletionUntil: Date?
 
     /// An engine with no saved state fetches the database from the start and
     /// can report a zone deleted long ago: that is not another device's reset.
@@ -252,8 +247,7 @@ final class CloudKitSyncService {
         }
         guard !retired else { return }
         let stillThere = all.contains { known[$0.recordID.recordName] == $0.creationDate }
-        let own = (ignoreZoneDeletionUntil ?? .distantPast) > Date()
-        if !known.isEmpty, !stillThere, !own {
+        if !known.isEmpty, !stillThere {
             pollToken = nil
             persistPollToken()
             let store = self.store
@@ -380,8 +374,7 @@ extension CloudKitSyncService: CKSyncEngineDelegate {
             }
 
         case .fetchedDatabaseChanges(let e):
-            let ownDeletion = (ignoreZoneDeletionUntil ?? .distantPast) > Date()
-            if !ownDeletion, !startedFresh, e.deletions.contains(where: { $0.zoneID == zoneID }) {
+            if !startedFresh, e.deletions.contains(where: { $0.zoneID == zoneID }) {
                 // Handled outside this callback: CloudKit traps if the engine is
                 // called back into from inside its own delegate call.
                 let store = self.store

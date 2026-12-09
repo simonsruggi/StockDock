@@ -52,6 +52,7 @@ extension StorageService {
         cloudKit = nil
         lastSyncedRecordHashes = [:]
         saveSyncedSignatures()
+        clearPendingRemote()
 
         switch choice {
         case .useThisDevice:
@@ -60,7 +61,6 @@ extension StorageService {
             try await CloudKitSyncService.deleteZone(containerID: containerID)
             UserDefaults.standard.set(true, forKey: Self.cloudSyncDefaultsKey)
             startCloudKit(containerID: containerID)
-            cloudKit?.ignoreZoneDeletionUntil = Date().addingTimeInterval(120)
         case .useCloud:
             backupBeforeCloudReplace()
             clearSyncedData()
@@ -77,6 +77,7 @@ extension StorageService {
         cloudKit = nil
         lastSyncedRecordHashes = [:]
         saveSyncedSignatures()
+        clearPendingRemote()
         cloudSyncOn = false
     }
 
@@ -97,7 +98,7 @@ extension StorageService {
 
     /// Watchlist and portfolios are what the cloud copy replaces; settings
     /// come down with it and simply overwrite the local ones.
-    private func clearSyncedData() {
+    func clearSyncedData() {
         applyingRemote = true
         isLoading = true
         watchlist = []
@@ -123,10 +124,15 @@ extension StorageService {
             if attempt > 0 { try? await Task.sleep(nanoseconds: 5_000_000_000) }
             guard cloudSyncOn else { return }
             if (try? await CloudKitSyncService.cloudHasRecords(containerID: containerID)) == true {
-                backupBeforeCloudReplace()
-                clearSyncedData()
-                startCloudKit(containerID: containerID)
-                await cloudKit?.fetchNow()
+                if watchlist.isEmpty && portfolios.isEmpty {
+                    clearSyncedData()
+                    startCloudKit(containerID: containerID)
+                    await cloudKit?.fetchNow()
+                } else {
+                    // Ask first: replacing would drop what is on this device.
+                    pendingZoneReplace = true
+                    refreshCloudPrompt()
+                }
                 return
             }
         }

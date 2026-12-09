@@ -4,17 +4,17 @@ import Foundation
 
 // Record types & id encoding. Each entity is its own record so edits to
 // different entities merge across devices instead of clobbering a whole blob.
-private enum RT {
+enum RT {
     static let portfolio = "Portfolio"
     static let holding = "Holding"
     static let watchlist = "WatchlistItem"
     static let settings = "Settings"
 }
 
-private func portfolioName(_ id: UUID) -> String { "P:\(id.uuidString)" }
-private func holdingName(_ id: UUID) -> String { "H:\(id.uuidString)" }
-private func watchlistName(_ symbol: String) -> String { "W:\(symbol)" }
-private let settingsName = "S:settings"
+func portfolioName(_ id: UUID) -> String { "P:\(id.uuidString)" }
+func holdingName(_ id: UUID) -> String { "H:\(id.uuidString)" }
+func watchlistName(_ symbol: String) -> String { "W:\(symbol)" }
+let settingsName = "S:settings"
 
 @available(iOS 17.0, macOS 14.0, *)
 extension StorageService: CloudKitSyncStore {
@@ -25,7 +25,7 @@ extension StorageService: CloudKitSyncStore {
         currentRecordSignatures().keys.map { CKRecord.ID(recordName: $0, zoneID: ckZoneID()) }
     }
 
-    private func ckZoneID() -> CKRecordZone.ID {
+    func ckZoneID() -> CKRecordZone.ID {
         CKRecordZone.ID(zoneName: CloudKitSyncService.zoneName, ownerName: CKCurrentUserDefaultName)
     }
 
@@ -99,6 +99,11 @@ extension StorageService: CloudKitSyncStore {
     // MARK: - Apply remote changes into the model
 
     func applyRemote(saved: [CKRecord], deleted: [CKRecord.ID]) {
+        let now = holdRemoteChanges(saved: saved, deleted: deleted)
+        applyRemoteNow(saved: now.saved, deleted: now.deleted)
+    }
+
+    func applyRemoteNow(saved: [CKRecord], deleted: [CKRecord.ID]) {
         guard !saved.isEmpty || !deleted.isEmpty else { return }
         applyingRemote = true
         isLoading = true
@@ -196,10 +201,10 @@ extension StorageService: CloudKitSyncStore {
         }
     }
 
-    private func boolField(_ r: CKRecord, _ key: String) -> Bool? {
+    func boolField(_ r: CKRecord, _ key: String) -> Bool? {
         (r[key] as? Int64).map { $0 != 0 }
     }
-    private func intField(_ r: CKRecord, _ key: String) -> Int? {
+    func intField(_ r: CKRecord, _ key: String) -> Int? {
         (r[key] as? Int64).map(Int.init)
     }
 

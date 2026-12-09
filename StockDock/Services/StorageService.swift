@@ -1,3 +1,6 @@
+#if canImport(CloudKit)
+import CloudKit
+#endif
 import Foundation
 
 @MainActor
@@ -309,6 +312,14 @@ class StorageService: ObservableObject {
     var cloudPollTask: Task<Void, Never>?
     /// iCloud sync is on for this Mac. Kept in UserDefaults, never synced.
     @Published var cloudSyncOn = false
+    #if canImport(CloudKit)
+    /// Changes from other devices waiting for the user's yes or no.
+    var pendingRemoteSaved: [String: CKRecord] = [:]
+    var pendingRemoteDeleted: Set<String> = []
+    /// Another device replaced the iCloud copy; waiting for the user.
+    var pendingZoneReplace = false
+    #endif
+    @Published var cloudPrompt: CloudPrompt?
 
     private init() {
         guard let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
