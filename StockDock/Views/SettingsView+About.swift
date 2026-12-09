@@ -4,6 +4,10 @@ import SwiftUI
 extension SettingsView {
     var aboutGroup: some View {
         SettingsGroup(title: "About & Data", icon: "info.circle", isExpanded: $groupAbout) {
+            if StorageService.iCloudContainerIdentifier != nil {
+                ICloudSyncRow()
+                SettingDivider()
+            }
             SettingRow("Updates") {
                 SettingLinkButton("Check for Updates…", enabled: updaterViewModel.canCheckForUpdates) {
                     NSApp.setActivationPolicy(.regular)

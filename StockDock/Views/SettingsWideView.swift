@@ -358,6 +358,10 @@ struct SettingsWideView: View {
 
     private var aboutCard: some View {
         SettingsCard(title: "About") {
+            if StorageService.iCloudContainerIdentifier != nil {
+                ICloudSyncRow()
+                SettingDivider()
+            }
             SettingRow("Updates") {
                 Button("Check for Updates…") {
                     NSApp.setActivationPolicy(.regular)

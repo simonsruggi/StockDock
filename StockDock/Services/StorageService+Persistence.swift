@@ -53,13 +53,40 @@ extension StorageService {
         }
     }
 
-    private func performSave() {
+    func performSave() {
         let data = AppData(watchlist: watchlist, portfolios: portfolios, preferredCurrency: preferredCurrency, stockPriceCurrency: stockPriceCurrency, showExtendedHours: showExtendedHours, menuBarDisplay: menuBarDisplay, isinMap: isinMap, fontSizeLevel: fontSizeLevel, fontFamily: fontFamily, alerts: alerts, showCompanyName: showCompanyName, showDayRange: showDayRange, show52WeekBar: show52WeekBar, showAbsoluteChange: showAbsoluteChange, portfolioNotifications: portfolioNotifications, portfolioSnapshots: portfolioSnapshots, discordWebhookURL: discordWebhookURL, discordEnabled: discordEnabled, gainColorHex: gainColorHex, lossColorHex: lossColorHex, menuBarUseSystemColor: menuBarUseSystemColor, percentTwoDecimals: nil, percentDecimals: percentDecimals, valueDecimals: valueDecimals, menuBarHidePercent: menuBarHidePercent, tickerShowName: tickerShowName, tickerFixedWidth: tickerFixedWidth, watchlistSort: watchlistSort, symbolType: symbolType, symbolAlias: symbolAlias, appLanguage: appLanguage, advancedPositions: advancedPositions, appearanceRaw: appearanceRaw, showNewsTab: showNewsTab, lastSymbolChartRange: lastSymbolChartRange, lastPortfolioChartRange: lastPortfolioChartRange, taxRate: taxRate, showAllHoursPrices: showAllHoursPrices, weightBasis: weightBasis)
         do {
             let encoded = try JSONEncoder().encode(data)
             try encoded.write(to: fileURL, options: .atomic)
         } catch {
             // Error saving is non-fatal; data will be retried on next change
+        }
+        // Mirror the change set to CloudKit, unless it came from CloudKit.
+        if !applyingRemote { pushCloudDiff() }
+    }
+
+    func activateCloudIfConfigured() {
+        guard let containerID = Self.iCloudContainerIdentifier,
+              UserDefaults.standard.bool(forKey: Self.cloudSyncDefaultsKey) else { return }
+        startCloudKit(containerID: containerID)
+    }
+
+    func startCloudKit(containerID: String) {
+        let service = CloudKitSyncService(containerID: containerID, store: self,
+                                          stateDirectory: fileURL.deletingLastPathComponent())
+        cloudKit = service
+        cloudSyncOn = true
+        service.start()
+        pushCloudDiff()
+        // No push notifications in a Developer ID build: the menu bar app stays
+        // open for days, so it asks iCloud for changes once a minute.
+        if cloudPollTask == nil {
+            cloudPollTask = Task { [weak self] in
+                while !Task.isCancelled {
+                    try? await Task.sleep(nanoseconds: 60_000_000_000)
+                    await self?.fetchCloudChanges()
+                }
+            }
         }
     }
 

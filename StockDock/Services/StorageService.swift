@@ -295,6 +295,20 @@ class StorageService: ObservableObject {
     var isLoading = false
     var saveTask: Task<Void, Never>?
 
+    /// Shared with StockDock for iPhone. Nil in builds without the iCloud
+    /// entitlement (`swift run`), where sync must stay off.
+    static let iCloudContainerIdentifier: String? =
+        Bundle.main.object(forInfoDictionaryKey: "StockDockICloudContainer") as? String
+
+    var cloudKit: CloudKitSyncService?
+    /// recordName → content hash of what CloudKit last knew, for diffing.
+    var lastSyncedRecordHashes: [String: Int] = [:]
+    /// True while applying a remote change, so the save doesn't re-upload it.
+    var applyingRemote = false
+    var cloudPollTask: Task<Void, Never>?
+    /// iCloud sync is on for this Mac. Kept in UserDefaults, never synced.
+    @Published var cloudSyncOn = false
+
     private init() {
         guard let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
             let fallback = FileManager.default.temporaryDirectory
@@ -312,6 +326,7 @@ class StorageService: ObservableObject {
         isLoading = true
         load()
         isLoading = false
+        activateCloudIfConfigured()
     }
 
     func resetToDefaults() {

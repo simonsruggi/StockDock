@@ -1,0 +1,111 @@
+#if canImport(CloudKit)
+import CloudKit
+import Foundation
+
+/// What enabling iCloud sync would find, so the UI can ask before anything
+/// is overwritten.
+enum CloudSyncProbe {
+    /// Not signed into iCloud (or iCloud Drive/CloudKit restricted).
+    case accountUnavailable
+    /// Nothing in iCloud yet: this device's data goes up.
+    case cloudEmpty
+    /// This device has no watchlist or portfolios: the iCloud copy comes down.
+    case deviceEmpty
+    /// Both have data: the user picks which copy to keep.
+    case bothHaveData
+}
+
+/// Which copy wins when both this device and iCloud already have data.
+enum CloudSyncStart {
+    case useCloud
+    case useThisDevice
+}
+
+extension StorageService {
+    static let cloudSyncDefaultsKey = "iCloudSyncEnabled"
+
+    private var deviceHasData: Bool { !watchlist.isEmpty || !portfolios.isEmpty }
+
+    /// Looks at iCloud and this device without changing either.
+    func probeCloudSync() async -> CloudSyncProbe {
+        guard let containerID = Self.iCloudContainerIdentifier,
+              await CloudKitSyncService.accountAvailable(containerID: containerID) else {
+            return .accountUnavailable
+        }
+        let cloudHasData = (try? await CloudKitSyncService.cloudHasRecords(containerID: containerID)) ?? false
+        if !cloudHasData { return .cloudEmpty }
+        return deviceHasData ? .bothHaveData : .deviceEmpty
+    }
+
+    /// Turns sync on. `start` decides which copy wins when both have data;
+    /// for `.cloudEmpty` and `.deviceEmpty` the answer is implied.
+    func enableCloudSync(_ probe: CloudSyncProbe, start: CloudSyncStart? = nil) async throws {
+        guard let containerID = Self.iCloudContainerIdentifier, probe != .accountUnavailable else { return }
+        let choice: CloudSyncStart
+        switch probe {
+        case .cloudEmpty: choice = .useThisDevice
+        case .deviceEmpty: choice = .useCloud
+        default: choice = start ?? .useCloud
+        }
+
+        cloudKit?.resetLocalState()
+        cloudKit = nil
+        lastSyncedRecordHashes = [:]
+
+        switch choice {
+        case .useThisDevice:
+            if probe == .bothHaveData {
+                try await CloudKitSyncService.deleteZone(containerID: containerID)
+            }
+            UserDefaults.standard.set(true, forKey: Self.cloudSyncDefaultsKey)
+            startCloudKit(containerID: containerID)
+            cloudKit?.ignoreZoneDeletionUntil = Date().addingTimeInterval(120)
+        case .useCloud:
+            clearSyncedData()
+            UserDefaults.standard.set(true, forKey: Self.cloudSyncDefaultsKey)
+            startCloudKit(containerID: containerID)
+            await cloudKit?.fetchNow()
+        }
+    }
+
+    /// Turns sync off. The data stays on this device; iCloud keeps its copy.
+    func disableCloudSync() {
+        UserDefaults.standard.set(false, forKey: Self.cloudSyncDefaultsKey)
+        cloudKit?.resetLocalState()
+        cloudKit = nil
+        lastSyncedRecordHashes = [:]
+        cloudSyncOn = false
+    }
+
+    /// Pull changes made on other devices (call when the app comes forward,
+    /// and on a timer where the app stays open).
+    func fetchCloudChanges() async {
+        await cloudKit?.fetchNow()
+    }
+
+    /// Watchlist and portfolios are what the cloud copy replaces; settings
+    /// come down with it and simply overwrite the local ones.
+    private func clearSyncedData() {
+        applyingRemote = true
+        isLoading = true
+        watchlist = []
+        portfolios = []
+        isLoading = false
+        performSave()
+        applyingRemote = false
+    }
+}
+
+@available(iOS 17.0, macOS 14.0, *)
+extension StorageService {
+    func cloudZoneWasReset() {
+        guard let containerID = Self.iCloudContainerIdentifier else { return }
+        cloudKit?.resetLocalState()
+        cloudKit = nil
+        lastSyncedRecordHashes = [:]
+        clearSyncedData()
+        startCloudKit(containerID: containerID)
+        Task { await cloudKit?.fetchNow() }
+    }
+}
+#endif
