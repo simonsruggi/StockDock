@@ -8,6 +8,8 @@
 
 No account. No API keys. No subscription. No tracking. Just your watchlist and portfolio, always one click away in the menu bar.
 
+📱 **Also on iPhone:** [StockDock for iOS](https://github.com/simonsruggi/StockDock-iOS) is a separate, open-source app, in public beta on [TestFlight](https://testflight.apple.com/join/VAgGY34F). The two stay in sync through iCloud if you want.
+
 <br>
 
 [![Latest Release](https://img.shields.io/github/v/release/simonsruggi/StockDock?label=download&logo=apple&color=black)](https://github.com/simonsruggi/StockDock/releases/latest)
@@ -25,7 +27,7 @@ No account. No API keys. No subscription. No tracking. Just your watchlist and p
 brew install simonsruggi/tap/stockdock
 ```
 
-**[🌐 Website](https://stockdockapp.com)** · **[⬇️ Download](https://github.com/simonsruggi/StockDock/releases/latest)** · **[✨ Features](#features)** · **[📸 Screenshots](#screenshots)** · **[❤️ Sponsor](https://github.com/sponsors/simonsruggi)** · **[☕️ Coffee](https://buymeacoffee.com/simonsruggi)** · **[🐛 Report a bug](https://github.com/simonsruggi/StockDock/issues)** · **[📝 Changelog](CHANGELOG.md)**
+**[🌐 Website](https://stockdockapp.com)** · **[⬇️ Download](https://github.com/simonsruggi/StockDock/releases/latest)** · **[📱 iPhone app](https://github.com/simonsruggi/StockDock-iOS)** · **[✨ Features](#features)** · **[📸 Screenshots](#screenshots)** · **[❤️ Sponsor](https://github.com/sponsors/simonsruggi)** · **[☕️ Coffee](https://buymeacoffee.com/simonsruggi)** · **[🐛 Report a bug](https://github.com/simonsruggi/StockDock/issues)** · **[📝 Changelog](CHANGELOG.md)**
 
 </div>
 
@@ -266,9 +268,9 @@ Best/Worst are based on daily change % from your watchlist.
 
 ## iPhone (beta) and iCloud sync
 
-**StockDock for iPhone** is in public beta: watchlist, portfolios with live P&L, price alerts and news, free and open source like the Mac app. **[Join it on TestFlight](https://testflight.apple.com/join/VAgGY34F)**, or open the link from **Settings → About** in the Mac app.
+**StockDock for iPhone** is a separate app with its own repository, **[simonsruggi/StockDock-iOS](https://github.com/simonsruggi/StockDock-iOS)**: watchlist, portfolios with live P&L, price alerts and news, free and open source like the Mac app. It's in public beta: **[join it on TestFlight](https://testflight.apple.com/join/VAgGY34F)**, or open the link from **Settings → About** in the Mac app.
 
-Since 1.14.0 the two can stay in sync through **your own private iCloud** (Apple's CloudKit): turn on **Sync with iCloud** in Settings → About on the Mac and in Settings on the iPhone. It's off unless you turn it on. If both sides already have data, StockDock asks which copy to keep. Watchlist, portfolios, holdings and settings sync; price alerts stay on each device. Nothing passes through a server of ours.
+Since 1.14.0 the two can stay in sync through **your own private iCloud** (Apple's CloudKit): turn on **Sync with iCloud** in Settings → About on the Mac and in Settings on the iPhone. It's off unless you turn it on. If both sides already have data, StockDock asks which copy to keep, and when changes arrive from the other device it asks before applying them (1.14.1). Watchlist, portfolios, holdings and settings sync; price alerts stay on each device. Nothing passes through a server of ours.
 
 ## Updates
 
