@@ -381,7 +381,7 @@ struct SettingsWideView: View {
                        caption: "If you'd like to support me, become a sponsor — or simply star the repo. Both help, and every feature stays free.") {
                 HStack(spacing: 8) {
                     Button {
-                        if let url = URL(string: "https://github.com/sponsors/simonsruggi") { NSWorkspace.shared.open(url) }
+                        SponsorChoice.show()
                     } label: {
                         HStack(spacing: 5) {
                             Image(systemName: "heart.fill").font(.system(size: 9))
@@ -390,19 +390,6 @@ struct SettingsWideView: View {
                         .foregroundStyle(.white)
                         .padding(.horizontal, 12).padding(.vertical, 5)
                         .background(Capsule().fill(Color(red: 0.86, green: 0.30, blue: 0.46)))
-                    }
-                    .buttonStyle(.plain)
-
-                    Button {
-                        if let url = URL(string: "https://buymeacoffee.com/simonsruggi") { NSWorkspace.shared.open(url) }
-                    } label: {
-                        HStack(spacing: 5) {
-                            Image(systemName: "cup.and.saucer.fill").font(.system(size: 9))
-                            Text("Coffee").font(.inter(11.5, weight: .semibold, relativeTo: .caption)).lineLimit(1)
-                        }
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 12).padding(.vertical, 5)
-                        .background(Capsule().fill(Color(red: 0.55, green: 0.36, blue: 0.22)))
                     }
                     .buttonStyle(.plain)
 

@@ -14,6 +14,7 @@ struct SupportButton: View {
     var body: some View {
         Button {
             if url == StarPrompt.repoURL.absoluteString { StarPrompt.shared.openRepo() }
+            else if url == SponsorChoice.githubURL.absoluteString { SponsorChoice.show() }
             else if let u = URL(string: url) { NSWorkspace.shared.open(u) }
         } label: {
             Group {
