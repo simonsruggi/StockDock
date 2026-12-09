@@ -231,7 +231,6 @@
 "Session" = "Sessione";
 "Settings" = "Impostazioni";
 "SHORT" = "SHORT";
-"Short positions & leverage" = "Posizioni short e leva";
 "Sponsor" = "Sponsor";
 "Stock price currency" = "Valuta del prezzo del titolo";
 "StockDock is free and open source" = "StockDock è gratuito e open source";
@@ -377,3 +376,17 @@
 "Removed positions: %@" = "Posizioni tolte: %@";
 "Changed positions: %@" = "Posizioni modificate: %@";
 "Settings changed" = "Impostazioni cambiate";
+"Settings changed: %@" = "Impostazioni cambiate: %@";
+"On" = "attivo";
+"Off" = "spento";
+"Light" = "chiaro";
+"Dark" = "scuro";
+"System" = "come il sistema";
+"None" = "nessuno";
+"Set" = "impostato";
+"Another one" = "un altro";
+"Discord alerts" = "Avvisi Discord";
+"Discord webhook" = "Webhook Discord";
+"Watchlist order" = "Ordine della watchlist";
+"Manual" = "manuale";
+"Short positions & leverage" = "Posizioni short e leva";
