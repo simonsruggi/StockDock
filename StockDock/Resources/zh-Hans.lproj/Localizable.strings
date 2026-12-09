@@ -356,8 +356,8 @@
 "Choose which copy to keep. The other one is replaced." = "请选择要保留的副本，另一份将被替换。";
 "Use the data in iCloud" = "使用 iCloud 中的数据";
 "Use the data on this Mac" = "使用这台 Mac 上的数据";
-"StockDock for iPhone (beta)" = "iPhone 版 StockDock（测试版）";
-"Join on TestFlight" = "通过 TestFlight 加入";
+"iPhone app" = "iPhone 版";
+"Join the beta" = "参加测试";
 "New data from iCloud" = "来自 iCloud 的新数据";
 "A change made on another device has arrived. Do you want to sync it?" = "收到一项在其他设备上所做的更改。要同步吗？";
 "%d changes made on another device have arrived. Do you want to sync them?" = "收到 %d 项在其他设备上所做的更改。要同步吗？";

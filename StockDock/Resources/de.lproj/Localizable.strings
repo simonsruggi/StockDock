@@ -356,8 +356,8 @@
 "Choose which copy to keep. The other one is replaced." = "Wähle, welche Kopie du behalten möchtest. Die andere wird ersetzt.";
 "Use the data in iCloud" = "Daten aus iCloud verwenden";
 "Use the data on this Mac" = "Daten dieses Macs verwenden";
-"StockDock for iPhone (beta)" = "StockDock für iPhone (Beta)";
-"Join on TestFlight" = "Über TestFlight teilnehmen";
+"iPhone app" = "iPhone-App";
+"Join the beta" = "Beta testen";
 "New data from iCloud" = "Neue Daten aus iCloud";
 "A change made on another device has arrived. Do you want to sync it?" = "Eine Änderung von einem anderen Gerät ist angekommen. Möchtest du sie synchronisieren?";
 "%d changes made on another device have arrived. Do you want to sync them?" = "%d Änderungen von einem anderen Gerät sind angekommen. Möchtest du sie synchronisieren?";
