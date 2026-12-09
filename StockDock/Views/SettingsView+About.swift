@@ -24,6 +24,9 @@ extension SettingsView {
                     supportButton("Sponsor", icon: "heart.fill", color: Color(red: 0.86, green: 0.30, blue: 0.46)) {
                         if let link = URL(string: "https://github.com/sponsors/simonsruggi") { NSWorkspace.shared.open(link) }
                     }
+                    supportButton("Coffee", icon: "cup.and.saucer.fill", color: Color(red: 0.55, green: 0.36, blue: 0.22)) {
+                        if let link = URL(string: "https://buymeacoffee.com/simonsruggi") { NSWorkspace.shared.open(link) }
+                    }
                     supportButton("Star", icon: "star.fill", color: Color(red: 0.92, green: 0.70, blue: 0.15)) {
                         StarPrompt.shared.openRepo()
                     }

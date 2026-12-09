@@ -394,6 +394,19 @@ struct SettingsWideView: View {
                     .buttonStyle(.plain)
 
                     Button {
+                        if let url = URL(string: "https://buymeacoffee.com/simonsruggi") { NSWorkspace.shared.open(url) }
+                    } label: {
+                        HStack(spacing: 5) {
+                            Image(systemName: "cup.and.saucer.fill").font(.system(size: 9))
+                            Text("Coffee").font(.inter(11.5, weight: .semibold, relativeTo: .caption)).lineLimit(1)
+                        }
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 12).padding(.vertical, 5)
+                        .background(Capsule().fill(Color(red: 0.55, green: 0.36, blue: 0.22)))
+                    }
+                    .buttonStyle(.plain)
+
+                    Button {
                         StarPrompt.shared.openRepo()
                     } label: {
                         HStack(spacing: 5) {

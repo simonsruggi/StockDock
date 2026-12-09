@@ -191,6 +191,8 @@ struct PortfolioWindowView: View {
                               url: StarPrompt.repoURL.absoluteString, compact: true)
                 SupportButton(icon: "heart", title: "Sponsor", hoverTint: Color(red: 0.86, green: 0.30, blue: 0.46),
                               url: "https://github.com/sponsors/simonsruggi", compact: true)
+                SupportButton(icon: "cup.and.saucer", title: "Coffee", hoverTint: Color(red: 0.55, green: 0.36, blue: 0.22),
+                              url: "https://buymeacoffee.com/simonsruggi", compact: true)
             }
             .padding(.top, 12).padding(.trailing, 12).padding(.bottom, 2)
             brand
