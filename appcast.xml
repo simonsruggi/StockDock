@@ -6,23 +6,25 @@
         <description>StockDock update feed</description>
         <language>en</language>
         <item>
-            <title>Version 1.14.2</title>
-            <pubDate>Wed, 09 Dec 2026 17:00:41 +0100</pubDate>
-            <sparkle:version>65</sparkle:version>
-            <sparkle:shortVersionString>1.14.2</sparkle:shortVersionString>
+            <title>Version 1.14.3</title>
+            <pubDate>Thu, 10 Dec 2026 18:31:56 +0100</pubDate>
+            <sparkle:version>66</sparkle:version>
+            <sparkle:shortVersionString>1.14.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description><![CDATA[
-<h2>Small touches</h2>
+<h2>See what iCloud would change before you sync</h2>
 <ul>
-    <li><strong>Sponsor, your way.</strong> The Sponsor button now lets you choose between GitHub Sponsors and Buy Me a Coffee.</li>
-    <li><strong>StockDock for iPhone.</strong> A clearer row in Settings takes you straight to the iPhone beta.</li>
+    <li><strong>Know what's coming in.</strong> When another device sends changes, StockDock now lists them before asking: symbols added to or removed from the watchlist, new, renamed or removed portfolios, and positions that were added, changed or removed.</li>
+    <li><strong>Settings too, with old and new value.</strong> If the other device changed a setting, such as the currency, the appearance or the watchlist order, you see what it is now and what it would become.</li>
+    <li><strong>In your language.</strong> The iCloud question is now translated into every language StockDock speaks.</li>
 </ul>
+<p>StockDock for iPhone is now available in the same languages as the Mac app, and you can <a href="https://stockdockapp.com/beta">join the beta on TestFlight</a>.</p>
 <p>StockDock is free and has no tracking. If it's useful to you, <a href="https://github.com/simonsruggi/StockDock">a star on GitHub</a> helps other people find it.</p>
             ]]></description>
-            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.2/StockDock.zip"
+            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.3/StockDock.zip"
                        type="application/octet-stream"
-                       sparkle:edSignature="3DZCaDJo2ZPNT+SAJ4mATq37u+a6qwB+7hkmuikt+GxUWlMGasqwQ9oZ7tPoioRBwGGFBzuCmQjtMAiML4BcAw=="
-                       length="11938322"/>
+                       sparkle:edSignature="jOMMzrqKuvaVkwzmHs61v2Yx3lGxztSydoEl0Rhw6TXeGPfQQsE+O9gGlJnUtQtzlIKaH8wd2lxHhh7H9IdcBA=="
+                       length="12011187"/>
         </item>
     </channel>
 </rss>
