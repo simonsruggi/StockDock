@@ -366,3 +366,27 @@
 "Yes, sync" = "Oui, synchroniser";
 "No, keep mine" = "Non, garder les miennes";
 "Open StockDock to choose whether to sync it." = "Ouvrez StockDock pour choisir de les synchroniser ou non.";
+
+/* iCloud changes prompt */
+"Added to watchlist: %@" = "Ajoutés à la liste de suivi : %@";
+"Removed from watchlist: %@" = "Retirés de la liste de suivi : %@";
+"New portfolios: %@" = "Nouveaux portefeuilles : %@";
+"Removed portfolios: %@" = "Portefeuilles retirés : %@";
+"Renamed portfolios: %@" = "Portefeuilles renommés : %@";
+"New positions: %@" = "Nouvelles positions : %@";
+"Changed positions: %@" = "Positions modifiées : %@";
+"Removed positions: %@" = "Positions retirées : %@";
+"Settings changed" = "Réglages modifiés";
+"Settings changed: %@" = "Réglages modifiés : %@";
+"Watchlist order" = "Ordre de la liste de suivi";
+"Discord alerts" = "Alertes Discord";
+"Discord webhook" = "Webhook Discord";
+"On" = "activé";
+"Off" = "désactivé";
+"None" = "aucun";
+"Set" = "configuré";
+"Another one" = "un autre";
+"Dark" = "sombre";
+"Light" = "clair";
+"System" = "comme le système";
+"Manual" = "manuel";

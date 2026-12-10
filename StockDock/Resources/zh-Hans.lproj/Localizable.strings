@@ -366,3 +366,27 @@
 "Yes, sync" = "是，同步";
 "No, keep mine" = "否，保留我的";
 "Open StockDock to choose whether to sync it." = "打开 StockDock 选择是否同步。";
+
+/* iCloud changes prompt */
+"Added to watchlist: %@" = "已添加到自选股：%@";
+"Removed from watchlist: %@" = "已从自选股移除：%@";
+"New portfolios: %@" = "新投资组合：%@";
+"Removed portfolios: %@" = "已移除的投资组合：%@";
+"Renamed portfolios: %@" = "已重命名的投资组合：%@";
+"New positions: %@" = "新持仓：%@";
+"Changed positions: %@" = "已更改的持仓：%@";
+"Removed positions: %@" = "已移除的持仓：%@";
+"Settings changed" = "设置已更改";
+"Settings changed: %@" = "设置已更改：%@";
+"Watchlist order" = "自选股排序";
+"Discord alerts" = "Discord 提醒";
+"Discord webhook" = "Discord Webhook";
+"On" = "开";
+"Off" = "关";
+"None" = "无";
+"Set" = "已设置";
+"Another one" = "另一个";
+"Dark" = "深色";
+"Light" = "浅色";
+"System" = "跟随系统";
+"Manual" = "手动";

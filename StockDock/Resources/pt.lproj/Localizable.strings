@@ -229,7 +229,7 @@
 "Reset Settings" = "Redefinir configurações";
 "Reset to Defaults…" = "Redefinir para os padrões…";
 "Session" = "Sessão";
-"Settings" = "Configurações";
+"Settings" = "Definições";
 "SHORT" = "SHORT";
 "Short positions & leverage" = "Posições vendidas e alavancagem";
 "Sponsor" = "Patrocinar";
@@ -260,7 +260,7 @@
 
 /* Import selection / delete all portfolios */
 "Import Portfolios" = "Importar carteiras";
-"Portfolios in file" = "Carteiras no arquivo";
+"Portfolios in file" = "Carteiras no ficheiro";
 "Select all" = "Selecionar tudo";
 "Current portfolios" = "Carteiras atuais";
 "Keep them" = "Mantê-las";
@@ -366,3 +366,27 @@
 "Yes, sync" = "Sim, sincronizar";
 "No, keep mine" = "Não, manter os meus";
 "Open StockDock to choose whether to sync it." = "Abra o StockDock para escolher se quer sincronizá-los.";
+
+/* iCloud changes prompt */
+"Added to watchlist: %@" = "Adicionados à lista de observação: %@";
+"Removed from watchlist: %@" = "Removidos da lista de observação: %@";
+"New portfolios: %@" = "Carteiras novas: %@";
+"Removed portfolios: %@" = "Carteiras removidas: %@";
+"Renamed portfolios: %@" = "Carteiras renomeadas: %@";
+"New positions: %@" = "Posições novas: %@";
+"Changed positions: %@" = "Posições alteradas: %@";
+"Removed positions: %@" = "Posições removidas: %@";
+"Settings changed" = "Definições alteradas";
+"Settings changed: %@" = "Definições alteradas: %@";
+"Watchlist order" = "Ordem da lista de observação";
+"Discord alerts" = "Alertas do Discord";
+"Discord webhook" = "Webhook do Discord";
+"On" = "ativado";
+"Off" = "desativado";
+"None" = "nenhum";
+"Set" = "configurado";
+"Another one" = "outro";
+"Dark" = "escuro";
+"Light" = "claro";
+"System" = "como o sistema";
+"Manual" = "manual";
