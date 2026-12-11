@@ -6,25 +6,25 @@
         <description>StockDock update feed</description>
         <language>en</language>
         <item>
-            <title>Version 1.14.3</title>
-            <pubDate>Thu, 10 Dec 2026 18:31:56 +0100</pubDate>
-            <sparkle:version>66</sparkle:version>
-            <sparkle:shortVersionString>1.14.3</sparkle:shortVersionString>
+            <title>Version 1.14.4</title>
+            <pubDate>Fri, 11 Dec 2026 11:30:45 +0100</pubDate>
+            <sparkle:version>67</sparkle:version>
+            <sparkle:shortVersionString>1.14.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description><![CDATA[
-<h2>See what iCloud would change before you sync</h2>
+<h2>Commissions on every position</h2>
 <ul>
-    <li><strong>Know what's coming in.</strong> When another device sends changes, StockDock now lists them before asking: symbols added to or removed from the watchlist, new, renamed or removed portfolios, and positions that were added, changed or removed.</li>
-    <li><strong>Settings too, with old and new value.</strong> If the other device changed a setting, such as the currency, the appearance or the watchlist order, you see what it is now and what it would become.</li>
-    <li><strong>In your language.</strong> The iCloud question is now translated into every language StockDock speaks.</li>
+    <li><strong>Add what you paid to buy.</strong> Each position now has a Commissions field, in the stock's currency. They are added to the cost, so profit and loss are net of them.</li>
+    <li><strong>Synced with your iPhone.</strong> Commissions travel over iCloud with the rest of the position.</li>
+    <li><strong>How much, not just how much percent.</strong> The price chart now shows the change over the selected period as an amount as well as a percentage.</li>
 </ul>
-<p>StockDock for iPhone is now available in the same languages as the Mac app, and you can <a href="https://stockdockapp.com/beta">join the beta on TestFlight</a>.</p>
+<p>Thanks to everyone who asked for commissions on GitHub. You can <a href="https://stockdockapp.com/beta">join the iPhone beta on TestFlight</a>.</p>
 <p>StockDock is free and has no tracking. If it's useful to you, <a href="https://github.com/simonsruggi/StockDock">a star on GitHub</a> helps other people find it.</p>
             ]]></description>
-            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.3/StockDock.zip"
+            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.4/StockDock.zip"
                        type="application/octet-stream"
-                       sparkle:edSignature="jOMMzrqKuvaVkwzmHs61v2Yx3lGxztSydoEl0Rhw6TXeGPfQQsE+O9gGlJnUtQtzlIKaH8wd2lxHhh7H9IdcBA=="
-                       length="12011187"/>
+                       sparkle:edSignature="RNPfG1F/H/8rVoUytgbqZWCilJLyfNEhZ7G6+zv7wzxBzE8qdEAVcDaO2Q9frGDisbra/qc+cM1w9AEGYwkGAA=="
+                       length="12031804"/>
         </item>
     </channel>
 </rss>
