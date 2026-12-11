@@ -18,9 +18,12 @@ struct Holding: Identifiable, Codable {
     /// single day whose rate gives back what was paid.
     var costRate: Double?
     var costRateCurrency: String?
+    /// Commissions paid on this position, in the stock's currency like
+    /// `avgPrice`. Added to the cost, so P&L is net of them.
+    var fees: Double?
 
     init(id: UUID = UUID(), symbol: String, quantity: Double, avgPrice: Double, purchaseDate: Date? = nil, leverage: Double? = nil,
-         costRate: Double? = nil, costRateCurrency: String? = nil) {
+         costRate: Double? = nil, costRateCurrency: String? = nil, fees: Double? = nil) {
         self.id = id
         self.symbol = symbol
         self.quantity = quantity
@@ -29,6 +32,7 @@ struct Holding: Identifiable, Codable {
         self.leverage = leverage
         self.costRate = costRate
         self.costRateCurrency = costRateCurrency
+        self.fees = fees
     }
 
     /// The booked cost rate, when it converts into `currency`.
@@ -49,11 +53,14 @@ struct Holding: Identifiable, Codable {
     /// Cost basis in the stock's own currency, signed and leverage-adjusted.
     /// Negative for shorts. Multiply by an FX rate for the preferred currency.
     var costBasisLocal: Double {
-        avgPrice * quantity * effectiveLeverage
+        avgPrice * quantity * effectiveLeverage + feesLocal
     }
 
+    /// Commissions in the stock's currency; never negative.
+    var feesLocal: Double { max(fees ?? 0, 0) }
+
     func pnl(currentPrice: Double) -> Double {
-        (currentPrice - avgPrice) * quantity * effectiveLeverage
+        (currentPrice - avgPrice) * quantity * effectiveLeverage - feesLocal
     }
 
     func dailyPnl(priceChange: Double) -> Double {
@@ -76,6 +83,8 @@ struct Holding: Identifiable, Codable {
         // the sign for negative quantities. Leverage scales P&L and exposure
         // equally, so it cancels out of the per-position percentage.
         let direction: Double = quantity < 0 ? -1 : 1
+        let exposure = avgPrice * abs(quantity) * effectiveLeverage
+        if feesLocal > 0, exposure > 0 { return pnl(currentPrice: currentPrice) / exposure * 100 }
         return ((currentPrice - avgPrice) / avgPrice) * 100 * direction
     }
 

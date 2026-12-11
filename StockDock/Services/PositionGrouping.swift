@@ -34,9 +34,11 @@ enum PositionGrouping {
         let quantity = items.reduce(0) { $0 + $1.holding.quantity }
         let exposure = items.reduce(0) { $0 + abs($1.holding.quantity) * $1.holding.effectiveLeverage }
         let paid = items.reduce(0) { $0 + $1.holding.avgPrice * abs($1.holding.quantity) * $1.holding.effectiveLeverage }
+        let fees = items.reduce(0) { $0 + $1.holding.feesLocal }
         let holding = Holding(id: first.holding.id, symbol: first.symbol, quantity: quantity,
                               avgPrice: exposure > 0 ? paid / exposure : 0,
-                              purchaseDate: items.compactMap(\.holding.purchaseDate).min())
+                              purchaseDate: items.compactMap(\.holding.purchaseDate).min(),
+                              fees: fees > 0 ? fees : nil)
         return ValuedHolding(id: first.id, portfolioId: first.portfolioId, holding: holding, quote: first.quote,
                              value: items.reduce(0) { $0 + $1.value },
                              cost: items.reduce(0) { $0 + $1.cost },

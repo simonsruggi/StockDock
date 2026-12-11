@@ -390,3 +390,6 @@
 "Watchlist order" = "Ordine della watchlist";
 "Manual" = "manuale";
 "Short positions & leverage" = "Posizioni short e leva";
+
+"Commissions" = "Commissioni";
+"Included in the cost, so P&L is net of them" = "Incluse nel costo: il guadagno o la perdita è al netto";

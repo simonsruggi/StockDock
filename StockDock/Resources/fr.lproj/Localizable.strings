@@ -390,3 +390,6 @@
 "Light" = "clair";
 "System" = "comme le système";
 "Manual" = "manuel";
+
+"Commissions" = "Commissions";
+"Included in the cost, so P&L is net of them" = "Incluses dans le coût : le gain ou la perte est net";

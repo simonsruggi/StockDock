@@ -390,3 +390,6 @@
 "Light" = "hell";
 "System" = "wie das System";
 "Manual" = "manuell";
+
+"Commissions" = "Provisionen";
+"Included in the cost, so P&L is net of them" = "Im Einstand enthalten, G&V ist also netto";

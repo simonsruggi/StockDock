@@ -20,6 +20,7 @@ struct HoldingFormSheet: View {
     @State private var quantityText = ""
     @State private var avgPriceText = ""
     @State private var leverageText = ""
+    @State private var feesText = ""
     @State private var isShort = false
     @State private var purchaseDate: Date?
 
@@ -82,6 +83,11 @@ struct HoldingFormSheet: View {
                     FieldBlock("Leverage") { DSTextField(placeholder: "1×", text: $leverageText, mono: true) }
                         .frame(width: 90)
                 }
+            }
+
+            FieldBlock(HoldingFees.label(currency: symbol.flatMap { stockService.quotes[$0]?.currency },
+                                         language: storageService.appLanguage)) {
+                DSTextField(placeholder: "0.00", text: $feesText, mono: true)
             }
 
             FieldBlock("Purchase date") {
@@ -196,6 +202,7 @@ struct HoldingFormSheet: View {
             leverageText = (h.leverage.map { $0 != 1 ? String(format: "%g", $0) : "" }) ?? ""
             isShort = h.quantity < 0
             purchaseDate = h.purchaseDate
+            feesText = HoldingFees.text(h.fees)
         } else if let sym = fixedSymbol, let q = stockService.quotes[sym] {
             avgPriceText = String(format: "%.2f", q.price)
         }
@@ -217,9 +224,9 @@ struct HoldingFormSheet: View {
         }()
         if let h = editingHolding {
             storageService.updateHolding(in: portfolioId, holdingId: h.id, quantity: signedQty, avgPrice: price,
-                                         purchaseDate: purchaseDate, leverage: leverage)
+                                         purchaseDate: purchaseDate, leverage: leverage, fees: HoldingFees.parse(feesText))
         } else {
-            storageService.addHolding(to: portfolioId, symbol: sym, quantity: signedQty, avgPrice: price, purchaseDate: purchaseDate, leverage: leverage)
+            storageService.addHolding(to: portfolioId, symbol: sym, quantity: signedQty, avgPrice: price, purchaseDate: purchaseDate, leverage: leverage, fees: HoldingFees.parse(feesText))
         }
         Task { await stockService.refreshAll(storageService: storageService) }
         onDismiss()

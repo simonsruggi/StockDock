@@ -13,6 +13,7 @@ struct EditHoldingView: View {
     @State private var leverageText: String
     @State private var isShort: Bool
     @State private var purchaseDate: Date?
+    @State private var feesText: String
 
     init(portfolioId: UUID, holding: Holding, isPresented: Binding<(portfolioId: UUID, holding: Holding)?>) {
         self.portfolioId = portfolioId
@@ -24,6 +25,7 @@ struct EditHoldingView: View {
         _leverageText = State(initialValue: (holding.leverage.map { $0 != 1 ? String(format: "%g", $0) : "" }) ?? "")
         _isShort = State(initialValue: holding.quantity < 0)
         _purchaseDate = State(initialValue: holding.purchaseDate)
+        _feesText = State(initialValue: HoldingFees.text(holding.fees))
     }
 
     /// #24: names the currency the stored avg price is in, so it is never
@@ -107,6 +109,16 @@ struct EditHoldingView: View {
                     .padding(.horizontal)
             }
 
+            VStack(alignment: .leading) {
+                Text(HoldingFees.label(currency: stockService.quotes[holding.symbol]?.currency,
+                                       language: storageService.appLanguage))
+                    .font(.inter(10, relativeTo: .caption))
+                    .foregroundColor(.secondary)
+                TextField("0.00", text: $feesText)
+                    .textFieldStyle(.roundedBorder)
+            }
+            .padding(.horizontal)
+
             PurchaseDateField(date: $purchaseDate)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal)
@@ -161,7 +173,7 @@ struct EditHoldingView: View {
             return l
         }()
         storageService.updateHolding(in: portfolioId, holdingId: holding.id, quantity: signedQty, avgPrice: price,
-                                     purchaseDate: purchaseDate, leverage: leverage)
+                                     purchaseDate: purchaseDate, leverage: leverage, fees: HoldingFees.parse(feesText))
         Task {
             await stockService.refreshAll(storageService: storageService)
         }

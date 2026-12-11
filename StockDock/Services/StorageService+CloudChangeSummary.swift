@@ -115,11 +115,11 @@ extension StorageService {
             guard let symbol = r["symbol"] as? String, let qty = r["quantity"] as? Double,
                   let avg = r["avgPrice"] as? Double else { continue }
             let pname = (r["portfolioID"] as? String).flatMap { cloudPortfolioNames[$0] } ?? "Portfolio"
-            cloudHoldings["\(symbol) (\(pname))"] = "\(qty)|\(avg)"
+            cloudHoldings["\(symbol) (\(pname))"] = "\(qty)|\(avg)|\(r["fees"] as? Double ?? 0)"
         }
         var localHoldings: [String: String] = [:]
         for p in portfolios {
-            for h in p.holdings { localHoldings["\(h.symbol) (\(p.name))"] = "\(h.quantity)|\(h.avgPrice)" }
+            for h in p.holdings { localHoldings["\(h.symbol) (\(p.name))"] = "\(h.quantity)|\(h.avgPrice)|\(h.fees ?? 0)" }
         }
         s.addedHoldings = cloudHoldings.keys.filter { localHoldings[$0] == nil }.sorted()
         s.removedHoldings = localHoldings.keys.filter { cloudHoldings[$0] == nil }.sorted()

@@ -28,6 +28,8 @@ struct HoldingValues {
                               avgPrice: exposure > 0 ? paid / exposure : 0,
                               purchaseDate: lots.compactMap(\.purchaseDate).min())
         holding.leverage = first.leverage
+        let fees = lots.reduce(0) { $0 + $1.feesLocal }
+        holding.fees = fees > 0 ? fees : nil
         return holding
     }
 

@@ -71,9 +71,9 @@ extension StorageService {
         portfolioSnapshots = [:]
     }
 
-    func addHolding(to portfolioId: UUID, symbol: String, quantity: Double, avgPrice: Double, purchaseDate: Date? = nil, leverage: Double? = nil) {
+    func addHolding(to portfolioId: UUID, symbol: String, quantity: Double, avgPrice: Double, purchaseDate: Date? = nil, leverage: Double? = nil, fees: Double? = nil) {
         guard let index = portfolios.firstIndex(where: { $0.id == portfolioId }) else { return }
-        let holding = Holding(symbol: symbol, quantity: quantity, avgPrice: avgPrice, purchaseDate: purchaseDate, leverage: leverage)
+        let holding = Holding(symbol: symbol, quantity: quantity, avgPrice: avgPrice, purchaseDate: purchaseDate, leverage: leverage, fees: fees)
         portfolios[index].holdings.append(holding)
     }
 
@@ -82,7 +82,7 @@ extension StorageService {
         portfolios[pIndex].holdings.removeAll { $0.id == holdingId }
     }
 
-    func updateHolding(in portfolioId: UUID, holdingId: UUID, quantity: Double, avgPrice: Double, purchaseDate: Date? = nil, leverage: Double? = nil) {
+    func updateHolding(in portfolioId: UUID, holdingId: UUID, quantity: Double, avgPrice: Double, purchaseDate: Date? = nil, leverage: Double? = nil, fees: Double? = nil) {
         guard let pIndex = portfolios.firstIndex(where: { $0.id == portfolioId }),
               let hIndex = portfolios[pIndex].holdings.firstIndex(where: { $0.id == holdingId })
         else { return }
@@ -96,5 +96,6 @@ extension StorageService {
         portfolios[pIndex].holdings[hIndex].avgPrice = avgPrice
         portfolios[pIndex].holdings[hIndex].purchaseDate = purchaseDate
         portfolios[pIndex].holdings[hIndex].leverage = leverage
+        portfolios[pIndex].holdings[hIndex].fees = fees
     }
 }

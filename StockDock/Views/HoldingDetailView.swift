@@ -113,6 +113,10 @@ struct HoldingDetailView: View {
         HStack(spacing: 12) {
             StatTile(label: "Position", value: "\(StorageService.formatQuantity(holding.quantity)) sh", help: "Shares you hold")
             StatTile(label: "Avg price", value: StorageService.formatAmount(holding.avgPrice, symbol: priceSymbol), help: "Your average purchase price")
+            if holding.feesLocal > 0 {
+                StatTile(label: "Commissions", value: StorageService.formatAmount(holding.feesLocal, symbol: priceSymbol),
+                         help: "Included in the cost, so P&L is net of them")
+            }
             StatTile(label: "Value", value: StorageService.formatAmount(value, symbol: currencySymbol), help: "Current market value of this position")
             StatTile(label: "P&L",
                      value: StorageService.formatAmount(pnl, symbol: currencySymbol, signed: true),

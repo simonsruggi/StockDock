@@ -61,6 +61,7 @@ extension StorageService {
                   let qty = r["quantity"] as? Double, let avg = r["avgPrice"] as? Double else { return false }
             let date = (r["purchaseDate"] as? Date)?.timeIntervalSince1970 ?? 0
             let remote = "\(pid)|\(symbol)|\(qty)|\(avg)|\(date)|\(r["leverage"] as? Double ?? 0)|\(r["costRate"] as? Double ?? 0)|\(r["costRateCurrency"] as? String ?? "")"
+                + ((r["fees"] as? Double).map { "|\($0)" } ?? "")
             return local[name].map { $0.uppercased() != remote.uppercased() } ?? true
         case RT.settings:
             return settingsDiffer(r)

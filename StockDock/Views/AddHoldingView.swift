@@ -13,6 +13,7 @@ struct AddHoldingView: View {
     @State private var leverageText = ""
     @State private var isShort = false
     @State private var purchaseDate: Date?
+    @State private var feesText = ""
     @State private var searchResults: [SearchResult] = []
     @State private var selectedSymbol: String?
     @State private var searchTask: Task<Void, Never>?
@@ -157,6 +158,16 @@ struct AddHoldingView: View {
                     .padding(.horizontal)
             }
 
+            VStack(alignment: .leading) {
+                Text(HoldingFees.label(currency: selectedSymbol.flatMap { stockService.quotes[$0]?.currency },
+                                       language: storageService.appLanguage))
+                    .font(.inter(10, relativeTo: .caption))
+                    .foregroundColor(.secondary)
+                TextField("0.00", text: $feesText)
+                    .textFieldStyle(.roundedBorder)
+            }
+            .padding(.horizontal)
+
             PurchaseDateField(date: $purchaseDate)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal)
@@ -185,7 +196,7 @@ struct AddHoldingView: View {
         // (Advanced only) decides the sign.
         let signedQty = (advanced && isShort) ? -abs(qty) : abs(qty)
         let leverage = parsedLeverage()
-        storageService.addHolding(to: portfolioId, symbol: sym, quantity: signedQty, avgPrice: price, purchaseDate: purchaseDate, leverage: leverage)
+        storageService.addHolding(to: portfolioId, symbol: sym, quantity: signedQty, avgPrice: price, purchaseDate: purchaseDate, leverage: leverage, fees: HoldingFees.parse(feesText))
         Task {
             await stockService.refreshAll(storageService: storageService)
         }

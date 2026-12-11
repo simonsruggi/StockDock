@@ -386,3 +386,6 @@
 "Light" = "Light";
 "System" = "System";
 "Manual" = "Manual";
+
+"Commissions" = "Commissions";
+"Included in the cost, so P&L is net of them" = "Included in the cost, so P&L is net of them";

@@ -390,3 +390,6 @@
 "Light" = "浅色";
 "System" = "跟随系统";
 "Manual" = "手动";
+
+"Commissions" = "佣金";
+"Included in the cost, so P&L is net of them" = "已计入成本，盈亏为扣除后的净额";

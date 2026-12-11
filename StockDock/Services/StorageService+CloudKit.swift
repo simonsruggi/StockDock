@@ -66,6 +66,7 @@ extension StorageService: CloudKitSyncStore {
             if let l = h.leverage { r["leverage"] = l as CKRecordValue } else { r["leverage"] = nil }
             if let c = h.costRate { r["costRate"] = c as CKRecordValue } else { r["costRate"] = nil }
             if let c = h.costRateCurrency { r["costRateCurrency"] = c as CKRecordValue } else { r["costRateCurrency"] = nil }
+            if let f = h.fees { r["fees"] = f as CKRecordValue } else if r["fees"] != nil { r["fees"] = nil }
             return r
         }
         return nil
@@ -170,7 +171,8 @@ extension StorageService: CloudKitSyncStore {
                                   purchaseDate: r["purchaseDate"] as? Date,
                                   leverage: r["leverage"] as? Double,
                                   costRate: r["costRate"] as? Double,
-                                  costRateCurrency: r["costRateCurrency"] as? String)
+                                  costRateCurrency: r["costRateCurrency"] as? String,
+                                  fees: r["fees"] as? Double)
             // Update in place when it is already in that portfolio (keeps the
             // user's order); otherwise move it there from wherever it was.
             if let pIdx = portfolios.firstIndex(where: { $0.id == pid }),
@@ -225,7 +227,7 @@ extension StorageService: CloudKitSyncStore {
         for p in portfolios {
             sigs[portfolioName(p.id)] = p.name
             for h in p.holdings {
-                sigs[holdingName(h.id)] = "\(p.id)|\(h.symbol)|\(h.quantity)|\(h.avgPrice)|\(h.purchaseDate?.timeIntervalSince1970 ?? 0)|\(h.leverage ?? 0)|\(h.costRate ?? 0)|\(h.costRateCurrency ?? "")"
+                sigs[holdingName(h.id)] = "\(p.id)|\(h.symbol)|\(h.quantity)|\(h.avgPrice)|\(h.purchaseDate?.timeIntervalSince1970 ?? 0)|\(h.leverage ?? 0)|\(h.costRate ?? 0)|\(h.costRateCurrency ?? "")" + (h.fees.map { "|\($0)" } ?? "")
             }
         }
         return sigs

@@ -58,6 +58,11 @@ struct PriceChartCard: View {
                         ChangePill(value: period,
                                    text: String(format: "%+.\(storageService.percentDecimals)f%% · ", period) + chartRange.rawValue)
                             .help("Change over the selected range, to the live price")
+                        if let first = points.first?.close {
+                            Text(StorageService.formatAmount(livePrice - first, symbol: priceSymbol, signed: true))
+                                .font(DS.caption.monospacedDigit())
+                                .foregroundStyle(DS.pnlColor(livePrice - first))
+                        }
                     }
                 }
             }
