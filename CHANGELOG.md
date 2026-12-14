@@ -4,6 +4,15 @@ Every released version of StockDock. Updates are delivered through Sparkle
 (auto-update) and Homebrew; each version is also a
 [GitHub release](https://github.com/simonsruggi/StockDock/releases).
 
+## 1.14.5 — 2026-12-14
+
+*Tidier, and the same everywhere*
+
+- **How many shares, at a glance.** In the menu bar's Portfolios tab, the list of your symbols across all portfolios now shows how many shares you hold of each
+- **Lined up.** In the window, every page's cards now line up with its title. In the menu bar, column headings and totals line up with the rows below them
+- **Same look in both places.** Percentages in the menu bar show their sign, the 52-week bar uses the app's green, and the window's settings use the same sections as the menu bar's
+- **Commissions from the watchlist too.** Adding a symbol to a portfolio from the menu bar's watchlist now asks for commissions, and names the currency of the average price
+
 ## 1.13.7 — 2026-11-30
 
 *How did your year in the market go? Now it fits in one picture*
