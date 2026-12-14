@@ -4,6 +4,7 @@ import Foundation
 /// portfolios counted in the total.
 struct GlobalPosition: Identifiable {
     let id: String            // symbol
+    let quantity: Double      // shares summed across portfolios (signed)
     let avgPrice: Double      // weighted avg buy price, in the price currency
     let currentPrice: Double  // latest quote price, same currency as avgPrice
     let priceSymbol: String
@@ -40,7 +41,7 @@ struct GlobalPosition: Identifiable {
             let priced = stocks.priceDisplay(for: quote.currency)
             let priceSymbol = StorageService.currencySymbol(for: priced.currency)
             let value = abs(price * q) * stocks.rate(from: quote.currency)
-            return GlobalPosition(id: symbol, avgPrice: avg * priced.rate, currentPrice: price * priced.rate,
+            return GlobalPosition(id: symbol, quantity: q, avgPrice: avg * priced.rate, currentPrice: price * priced.rate,
                                   priceSymbol: priceSymbol, pct: pct, value: value)
         }
         .sorted { $0.value > $1.value }
