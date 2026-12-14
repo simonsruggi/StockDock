@@ -6,25 +6,25 @@
         <description>StockDock update feed</description>
         <language>en</language>
         <item>
-            <title>Version 1.14.4</title>
-            <pubDate>Fri, 11 Dec 2026 11:30:45 +0100</pubDate>
-            <sparkle:version>67</sparkle:version>
-            <sparkle:shortVersionString>1.14.4</sparkle:shortVersionString>
+            <title>Version 1.14.5</title>
+            <pubDate>Mon, 14 Dec 2026 16:12:30 +0100</pubDate>
+            <sparkle:version>68</sparkle:version>
+            <sparkle:shortVersionString>1.14.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description><![CDATA[
-<h2>Commissions on every position</h2>
+<h2>Tidier, and the same everywhere</h2>
 <ul>
-    <li><strong>Add what you paid to buy.</strong> Each position now has a Commissions field, in the stock's currency. They are added to the cost, so profit and loss are net of them.</li>
-    <li><strong>Synced with your iPhone.</strong> Commissions travel over iCloud with the rest of the position.</li>
-    <li><strong>How much, not just how much percent.</strong> The price chart now shows the change over the selected period as an amount as well as a percentage.</li>
+    <li><strong>How many shares, at a glance.</strong> In the menu bar's Portfolios tab, the list of your symbols across all portfolios now shows how many shares you hold of each.</li>
+    <li><strong>Lined up.</strong> In the window, every page's cards now line up with its title. In the menu bar, column headings and totals line up with the rows below them.</li>
+    <li><strong>Same look in both places.</strong> Percentages in the menu bar show their sign, the 52-week bar uses the app's green, and the window's settings use the same sections as the menu bar's.</li>
+    <li><strong>Commissions from the watchlist too.</strong> Adding a symbol to a portfolio from the menu bar's watchlist now asks for commissions, and names the currency of the average price.</li>
 </ul>
-<p>Thanks to everyone who asked for commissions on GitHub. You can <a href="https://stockdockapp.com/beta">join the iPhone beta on TestFlight</a>.</p>
 <p>StockDock is free and has no tracking. If it's useful to you, <a href="https://github.com/simonsruggi/StockDock">a star on GitHub</a> helps other people find it.</p>
             ]]></description>
-            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.4/StockDock.zip"
+            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.5/StockDock.zip"
                        type="application/octet-stream"
-                       sparkle:edSignature="RNPfG1F/H/8rVoUytgbqZWCilJLyfNEhZ7G6+zv7wzxBzE8qdEAVcDaO2Q9frGDisbra/qc+cM1w9AEGYwkGAA=="
-                       length="12031804"/>
+                       sparkle:edSignature="Vf7ZIp4Npx8qIj7YJ4J0SH4U824b5YK/RYJLDtxJIiS1ngLPcz1mBELOV/wjusTffsyoHjSwASiK/F00QByNAg=="
+                       length="12098399"/>
         </item>
     </channel>
 </rss>
