@@ -79,7 +79,7 @@ struct SettingsWideView: View {
             }
                 .searchAnchor("language")
             SettingDivider()
-            SettingRow("Stock price currency", caption: "How individual quotes are shown") {
+            SettingRow("Stock price currency") {
                 DSPicker(options: [("", "Original")] + StorageService.supportedCurrencies.map { ($0, "\(StorageService.currencySymbol(for: $0)) \($0)") },
                          selection: $storageService.stockPriceCurrency, width: 200)
                     .onChange(of: storageService.stockPriceCurrency) {
@@ -89,7 +89,7 @@ struct SettingsWideView: View {
             }
                 .searchAnchor("priceCurrency")
             SettingDivider()
-            SettingRow("Portfolio currency", caption: "Totals and P&L are converted here") {
+            SettingRow("Portfolio currency") {
                 DSPicker(options: StorageService.supportedCurrencies.map { ($0, "\(StorageService.currencySymbol(for: $0)) \($0)") },
                          selection: $storageService.preferredCurrency, width: 200)
                     .onChange(of: storageService.preferredCurrency) {
@@ -102,9 +102,8 @@ struct SettingsWideView: View {
     }
 
     private var tradingCard: some View {
-        SettingsCard(title: "Trading") {
+        SettingsCard(title: "Positions & Market") {
             SettingToggle("Short positions & leverage",
-                          caption: "Unlocks negative quantity and a leverage field",
                           isOn: $storageService.advancedPositions)
                 .searchAnchor("advanced")
             SettingDivider()
@@ -113,14 +112,13 @@ struct SettingsWideView: View {
             }
                 .searchAnchor("tax")
             SettingDivider()
-            SettingRow("Weights based on", caption: "Allocation, Concentration and Positions weight") {
+            SettingRow("Weights based on") {
                 DSPicker(options: [("cost", "Cost basis"), ("value", "Market value")],
                          selection: $storageService.weightBasis, width: 200)
             }
                 .searchAnchor("weights")
             SettingDivider()
             SettingToggle("Extended hours (Pre/Post)",
-                          caption: "Show pre-market and after-hours prices",
                           isOn: $storageService.showExtendedHours)
                 .searchAnchor("extendedHours")
             if storageService.showExtendedHours {
@@ -135,7 +133,7 @@ struct SettingsWideView: View {
     }
 
     private var watchlistCard: some View {
-        SettingsCard(title: "Watchlist row details") {
+        SettingsCard(title: "Watchlist") {
             SettingToggle("Company name", isOn: $storageService.showCompanyName)
                 .searchAnchor("companyName")
             SettingDivider()
@@ -151,7 +149,7 @@ struct SettingsWideView: View {
     }
 
     private var menuBarCard: some View {
-        SettingsCard(title: "Menu bar") {
+        SettingsCard(title: "Menu Bar") {
             SettingRow("Display") {
                 DSPicker(options: [
                     ("pnl", "P&L (+321.09€)"),
@@ -170,26 +168,24 @@ struct SettingsWideView: View {
             }
                 .searchAnchor("menuBarDisplay")
             SettingDivider()
-            SettingRow("Percentage decimals", caption: "Digits after the decimal point (e.g. +2.34%)") {
+            SettingRow("Percentage decimals") {
                 DSPicker(options: [(0, "0"), (1, "1"), (2, "2"), (3, "3"), (4, "4")],
                          selection: $storageService.percentDecimals, width: 110)
             }
                 .searchAnchor("percentDecimals")
             SettingDivider()
-            SettingRow("Value decimals", caption: "Prices & amounts. Auto = extra precision for forex / sub-dollar") {
+            SettingRow("Value decimals") {
                 DSPicker(options: [(-1, "Auto"), (0, "0"), (1, "1"), (2, "2"), (3, "3"), (4, "4")],
                          selection: $storageService.valueDecimals, width: 110)
             }
                 .searchAnchor("valueDecimals")
             SettingDivider()
             SettingToggle("Hide percentage change",
-                          caption: "Show only price / value, no % in the menu bar",
                           isOn: $storageService.menuBarHidePercent)
                 .searchAnchor("hidePercent")
             if storageService.menuBarDisplay == "ticker" || storageService.menuBarDisplay == "tickerPortfolio" {
                 SettingDivider()
                 SettingToggle("Show name instead of symbol",
-                              caption: "\"S&P 500\" instead of \"^GSPC\"",
                               isOn: $storageService.tickerShowName)
                 .searchAnchor("tickerName")
                 SettingDivider()
@@ -203,7 +199,7 @@ struct SettingsWideView: View {
                     .searchAnchor("tickerFixedWidth")
             }
             SettingDivider()
-            SettingRow("Gain color", caption: "Applies across the whole app — menu bar, watchlist and portfolios") {
+            SettingRow("Gain color") {
                 DSColorWell(color: Binding(
                     get: { Color(nsColor: storageService.gainColor) },
                     set: { storageService.gainColorHex = $0.hexString }))
@@ -229,7 +225,6 @@ struct SettingsWideView: View {
             .padding(.vertical, 6)
             SettingDivider()
             SettingToggle("Use system color in the menu bar",
-                          caption: "Keeps menu bar text readable on any wallpaper; doesn't affect in-app colors",
                           isOn: $storageService.menuBarUseSystemColor)
                 .searchAnchor("systemColor")
         }
@@ -238,7 +233,6 @@ struct SettingsWideView: View {
     private var notificationsCard: some View {
         SettingsCard(title: "Notifications") {
             SettingToggle("Mirror to a Discord/Slack webhook",
-                          caption: "Price alerts and portfolio notifications are also sent there",
                           isOn: $storageService.discordEnabled)
                 .searchAnchor("webhook")
             if storageService.discordEnabled {
@@ -329,7 +323,7 @@ struct SettingsWideView: View {
             }
                 .searchAnchor("theme")
             SettingDivider()
-            SettingRow("Show News tab", caption: "The Home feed only fetches while open — no background use") {
+            SettingRow("Show News tab") {
                 DSToggle(isOn: $storageService.showNewsTab)
             }
                 .searchAnchor("newsTab")
@@ -357,7 +351,7 @@ struct SettingsWideView: View {
     }
 
     private var aboutCard: some View {
-        SettingsCard(title: "About") {
+        SettingsCard(title: "About & Data") {
             if StorageService.iCloudContainerIdentifier != nil {
                 ICloudSyncRow()
                 SettingDivider()
@@ -377,8 +371,7 @@ struct SettingsWideView: View {
             }
                 .searchAnchor("updates")
             SettingDivider()
-            SettingRow("StockDock is free and open source",
-                       caption: "If you'd like to support me, become a sponsor — or simply star the repo. Both help, and every feature stays free.") {
+            SettingRow("Support StockDock") {
                 HStack(spacing: 8) {
                     Button {
                         SponsorChoice.show()

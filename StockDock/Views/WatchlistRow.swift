@@ -103,7 +103,7 @@ struct WatchlistRow: View {
                         .fontWeight(.medium)
                         .foregroundColor(quote.isPositive ? DS.up : DS.down)
                 }
-                Text(String(format: "%.\(storageService.percentDecimals)f%%", quote.changePercent))
+                Text(String(format: "%+.\(storageService.percentDecimals)f%%", quote.changePercent))
                     .font(.inter(10, relativeTo: .caption).monospacedDigit())
                     .foregroundColor(quote.isPositive ? DS.up : DS.down)
 

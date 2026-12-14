@@ -12,7 +12,7 @@ struct RangeBar: View {
                     .fill(Color.secondary.opacity(0.22))
                     .frame(height: 3)
                 Circle()
-                    .fill(Color.accentColor)
+                    .fill(DS.brand)
                     .frame(width: 6, height: 6)
                     .offset(x: CGFloat(min(max(position, 0), 1)) * (geo.size.width - 6))
             }

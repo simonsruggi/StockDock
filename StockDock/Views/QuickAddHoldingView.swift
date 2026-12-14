@@ -13,6 +13,14 @@ struct QuickAddHoldingView: View {
     @State private var leverageText = ""
     @State private var isShort = false
     @State private var purchaseDate: Date?
+    @State private var feesText = ""
+
+    /// #24: the avg price is stored in the stock's own currency; naming it on
+    /// the field stops people converting the figure by hand.
+    private var stockCurrency: String? {
+        guard let c = stockService.quotes[symbol]?.currency, !c.isEmpty else { return nil }
+        return c
+    }
 
     var body: some View {
         VStack(spacing: 12) {
@@ -43,7 +51,7 @@ struct QuickAddHoldingView: View {
                         .textFieldStyle(.roundedBorder)
                 }
                 VStack(alignment: .leading) {
-                    Text("Avg price").font(.inter(10, relativeTo: .caption)).foregroundColor(.secondary)
+                    Text(stockCurrency.map { "Avg price (\($0))" } ?? "Avg price").font(.inter(10, relativeTo: .caption)).foregroundColor(.secondary)
                     TextField("0.00", text: $avgPriceText)
                         .textFieldStyle(.roundedBorder)
                 }
@@ -55,6 +63,13 @@ struct QuickAddHoldingView: View {
                             .frame(width: 56)
                     }
                 }
+            }
+
+            VStack(alignment: .leading) {
+                Text(HoldingFees.label(currency: stockCurrency, language: storageService.appLanguage))
+                    .font(.inter(10, relativeTo: .caption)).foregroundColor(.secondary)
+                TextField("0.00", text: $feesText)
+                    .textFieldStyle(.roundedBorder)
             }
 
             PurchaseDateField(date: $purchaseDate)
@@ -75,7 +90,7 @@ struct QuickAddHoldingView: View {
                     else { return nil }
                     return l
                 }()
-                storageService.addHolding(to: portfolioId, symbol: symbol, quantity: signedQty, avgPrice: price, purchaseDate: purchaseDate, leverage: leverage)
+                storageService.addHolding(to: portfolioId, symbol: symbol, quantity: signedQty, avgPrice: price, purchaseDate: purchaseDate, leverage: leverage, fees: HoldingFees.parse(feesText))
                 Task { await stockService.refreshAll(storageService: storageService) }
                 onDismiss()
             }

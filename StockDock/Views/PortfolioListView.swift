@@ -124,14 +124,14 @@ struct PortfolioListView: View {
                                 .foregroundColor(.secondary)
                             HStack(spacing: 2) {
                                 Text(StorageService.formatAmount(grandPnl, symbol: currSym, decimals: storageService.amountDecimals, signed: true))
-                                Text(String(format: "(%.\(storageService.percentDecimals)f%%)", grandPnlPct))
+                                Text(String(format: "(%+.\(storageService.percentDecimals)f%%)", grandPnlPct))
                             }
                             .font(.inter(13, relativeTo: .body).monospacedDigit())
                             .fontWeight(.bold)
                             .foregroundColor(grandPnl >= 0 ? DS.up : DS.down)
                         }
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, 8)
                     .padding(.vertical, 8)
 
                     // Per-symbol average buy price, aggregated across ALL portfolios,
@@ -174,7 +174,7 @@ struct PortfolioListView: View {
                                     }
                                 }
                             }
-                            .padding(.horizontal, 16)
+                            .padding(.horizontal, 8)
                             .padding(.vertical, 6)
                             // L'altezza vera del contenuto: con pochi titoli il riquadro
                             // si stringe su di essa, invece di lasciare un vuoto alto

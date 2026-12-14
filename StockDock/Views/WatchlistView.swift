@@ -98,7 +98,7 @@ struct WatchlistView: View {
             }
             .font(.inter(10, weight: .medium, relativeTo: .caption))
             .foregroundColor(.secondary)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 8)
             .padding(.vertical, 4)
 
             Divider()

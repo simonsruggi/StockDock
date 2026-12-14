@@ -55,7 +55,7 @@ struct PortfolioSection: View {
                         .foregroundColor(.secondary)
                     HStack(spacing: 2) {
                         Text(StorageService.formatAmount(totalPnl, symbol: currSymbol, decimals: storageService.amountDecimals, signed: true))
-                        Text(String(format: "(%.\(storageService.percentDecimals)f%%)", totalPnlPercent))
+                        Text(String(format: "(%+.\(storageService.percentDecimals)f%%)", totalPnlPercent))
                     }
                     .font(.inter(13, relativeTo: .body).monospacedDigit())
                     .fontWeight(.semibold)
