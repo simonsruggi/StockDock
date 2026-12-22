@@ -23,6 +23,9 @@ No account. No API keys. No subscription. No tracking. Just your watchlist and p
 
 <br>
 
+⭐️ **Before you download, would you give it a star?** The button is at the top right of this page.<br>
+StockDock is free and has no tracking, so stars are how I know it's useful, and how other people find it.
+
 ```bash
 brew install simonsruggi/tap/stockdock
 ```
@@ -33,7 +36,7 @@ brew install simonsruggi/tap/stockdock
 
 ---
 
-> ⭐️ **Using StockDock?** It's free and there's no tracking, so a GitHub star is the only way I know anyone's out there. If the app is useful to you, please [star the repo](https://github.com/simonsruggi/StockDock) — it takes a second and genuinely helps. And if you'd like to fuel development, you can [**❤️ sponsor me**](https://github.com/sponsors/simonsruggi) — every feature stays free for everyone.
+> ❤️ StockDock stays free for everyone. If you'd like to fuel development, you can [sponsor me](https://github.com/sponsors/simonsruggi).
 
 <div align="center">
 <img src="screenshots/demo.gif" alt="StockDock: the menu bar popover with watchlist and portfolios, ⌘K search and the desktop window" width="800">
