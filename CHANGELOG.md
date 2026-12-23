@@ -19,6 +19,47 @@ Every released version of StockDock. Updates are delivered through Sparkle
 - **Same look in both places.** Percentages in the menu bar show their sign, the 52-week bar uses the app's green, and the window's settings use the same sections as the menu bar's
 - **Commissions from the watchlist too.** Adding a symbol to a portfolio from the menu bar's watchlist now asks for commissions, and names the currency of the average price
 
+## 1.14.4 — 2026-12-11
+
+*Commissions on every position*
+
+- **Add what you paid to buy.** Each position now has a Commissions field, in the stock's currency. They are added to the cost, so profit and loss are net of them
+- **Synced with your iPhone.** Commissions travel over iCloud with the rest of the position
+- **How much, not just how much percent.** The price chart now shows the change over the selected period as an amount as well as a percentage
+
+## 1.14.3 — 2026-12-10
+
+*See what iCloud would change before you sync*
+
+- **Know what's coming in.** When another device sends changes, StockDock now lists them before asking: symbols added to or removed from the watchlist, new, renamed or removed portfolios, and positions that were added, changed or removed
+- **Settings too, with old and new value.** If the other device changed a setting, such as the currency, the appearance or the watchlist order, you see what it is now and what it would become
+- **In your language.** The iCloud question is now translated into every language StockDock speaks
+
+## 1.14.2 — 2026-12-09
+
+*Small touches*
+
+- **Sponsor, your way.** The Sponsor button now lets you choose between GitHub Sponsors and Buy Me a Coffee
+- **StockDock for iPhone.** A clearer row in Settings takes you straight to the iPhone beta
+
+## 1.14.1 — 2026-12-09
+
+*Safer iCloud sync, and updates that install on their own*
+
+- **You decide what comes in from iCloud.** When another device sends changes, StockDock asks whether to sync them. Say no and this Mac keeps its data and sends it to your other devices
+- **Your data is never cleared to make room.** If another device replaces the iCloud copy, StockDock asks first and keeps a backup of what was on this Mac
+- **Changes from your iPhone arrive within a minute**, even when StockDock has been open for days
+- **Updates install by themselves.** StockDock lives in the menu bar and rarely quits, so updates used to wait for a restart. Now they install as soon as you're not using the app
+
+## 1.14.0 — 2026-12-09
+
+*StockDock is now on iPhone too, and stays in sync with your Mac*
+
+- **StockDock for iPhone, in public beta.** Watchlist, portfolios with live P&L, price alerts and news, free and open source like the Mac app. [Join the beta on TestFlight](https://testflight.apple.com/join/VAgGY34F), or open it from Settings → About
+- **Sync with iCloud, if you want it.** Turn it on in Settings → About, on the Mac and on the iPhone: your watchlist, portfolios and settings stay the same on both. It's off unless you turn it on
+- **Nothing gets overwritten by surprise.** If iCloud and this Mac both already have data, StockDock asks which copy to keep
+- **Your data stays yours.** Sync uses your own private iCloud through Apple's CloudKit. It never passes through a server of ours, and price alerts stay on each device
+
 ## 1.13.7 — 2026-11-30
 
 *How did your year in the market go? Now it fits in one picture*
