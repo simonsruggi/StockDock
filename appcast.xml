@@ -6,25 +6,22 @@
         <description>StockDock update feed</description>
         <language>en</language>
         <item>
-            <title>Version 1.14.5</title>
-            <pubDate>Mon, 14 Dec 2026 16:12:30 +0100</pubDate>
-            <sparkle:version>68</sparkle:version>
-            <sparkle:shortVersionString>1.14.5</sparkle:shortVersionString>
+            <title>Version 1.14.6</title>
+            <pubDate>Wed, 23 Dec 2026 23:49:28 +0100</pubDate>
+            <sparkle:version>69</sparkle:version>
+            <sparkle:shortVersionString>1.14.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description><![CDATA[
-<h2>Tidier, and the same everywhere</h2>
+<h2>Is StockDock draining your battery? Not anymore</h2>
 <ul>
-    <li><strong>How many shares, at a glance.</strong> In the menu bar's Portfolios tab, the list of your symbols across all portfolios now shows how many shares you hold of each.</li>
-    <li><strong>Lined up.</strong> In the window, every page's cards now line up with its title. In the menu bar, column headings and totals line up with the rows below them.</li>
-    <li><strong>Same look in both places.</strong> Percentages in the menu bar show their sign, the 52-week bar uses the app's green, and the window's settings use the same sections as the menu bar's.</li>
-    <li><strong>Commissions from the watchlist too.</strong> Adding a symbol to a portfolio from the menu bar's watchlist now asks for commissions, and names the currency of the average price.</li>
+    <li><strong>Closed means closed.</strong> After you opened the Portfolio window and closed it, StockDock kept redrawing it in the background on every price update. Now it stops. In our test, CPU use with the window closed went from about 16% of one core to about 1%.</li>
 </ul>
 <p>StockDock is free and has no tracking. If it's useful to you, <a href="https://github.com/simonsruggi/StockDock">a star on GitHub</a> helps other people find it.</p>
             ]]></description>
-            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.5/StockDock.zip"
+            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.6/StockDock.zip"
                        type="application/octet-stream"
-                       sparkle:edSignature="Vf7ZIp4Npx8qIj7YJ4J0SH4U824b5YK/RYJLDtxJIiS1ngLPcz1mBELOV/wjusTffsyoHjSwASiK/F00QByNAg=="
-                       length="12098399"/>
+                       sparkle:edSignature="fWorMvBLlHd6ugmMA9JsAeUkagFbyO0EHUom3Rks1jIxeQIB3fPWZc4CgDVPJaeDc1xR8wtOtwsk6Dh6uow+DA=="
+                       length="12078505"/>
         </item>
     </channel>
 </rss>
