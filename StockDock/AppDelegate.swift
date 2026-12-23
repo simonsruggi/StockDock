@@ -279,9 +279,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 extension AppDelegate: NSWindowDelegate {
     func windowWillClose(_ notification: Notification) {
-        guard (notification.object as? NSWindow) === portfolioWindow else { return }
+        guard let window = notification.object as? NSWindow, window === portfolioWindow else { return }
+        portfolioWindow = nil
         // Back to menu-bar-only mode once the window and popover are both gone.
         Task { @MainActor in
+            // A closed window that keeps its content still lays out the whole
+            // view tree on every price tick.
+            window.contentViewController = nil
             let popoverShown = popover?.isShown ?? false
             if !popoverShown { NSApp.setActivationPolicy(.accessory) }
         }
