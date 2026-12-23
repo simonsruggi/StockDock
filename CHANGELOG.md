@@ -4,6 +4,12 @@ Every released version of StockDock. Updates are delivered through Sparkle
 (auto-update) and Homebrew; each version is also a
 [GitHub release](https://github.com/simonsruggi/StockDock/releases).
 
+## 1.14.6 — 2026-12-23
+
+*Is StockDock draining your battery? Not anymore*
+
+- **Closed means closed.** After you opened the Portfolio window and closed it, StockDock kept redrawing it in the background on every price update. Now it stops. In our test, CPU use with the window closed went from about 16% of one core to about 1%
+
 ## 1.14.5 — 2026-12-14
 
 *Tidier, and the same everywhere*
