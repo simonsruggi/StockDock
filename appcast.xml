@@ -6,22 +6,24 @@
         <description>StockDock update feed</description>
         <language>en</language>
         <item>
-            <title>Version 1.14.6</title>
-            <pubDate>Wed, 23 Dec 2026 23:49:28 +0100</pubDate>
-            <sparkle:version>69</sparkle:version>
-            <sparkle:shortVersionString>1.14.6</sparkle:shortVersionString>
+            <title>Version 1.14.7</title>
+            <pubDate>Thu, 24 Dec 2026 13:18:21 +0100</pubDate>
+            <sparkle:version>70</sparkle:version>
+            <sparkle:shortVersionString>1.14.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description><![CDATA[
-<h2>Is StockDock draining your battery? Not anymore</h2>
+<h2>Your portfolio, in your currency</h2>
 <ul>
-    <li><strong>Closed means closed.</strong> After you opened the Portfolio window and closed it, StockDock kept redrawing it in the background on every price update. Now it stops. In our test, CPU use with the window closed went from about 16% of one core to about 1%.</li>
+    <li><strong>21 more currencies.</strong> Portfolio totals and stock prices can now be shown in Indian rupees, Hong Kong and Singapore dollars, Swedish kronor, Polish zloty and 16 others: 28 in all. Pick yours in Settings.</li>
+    <li><strong>London, Johannesburg and Tel Aviv, at their real value.</strong> Many stocks there are quoted in pence, cents and agorot, and StockDock didn't take that into account: in portfolio totals they counted for 100 times their value or more. If you hold any of them, your total will drop to the right figure.</li>
+    <li><strong>More accurate exchange rates.</strong> Rates between less traded currencies, such as won to zloty, were missing or rounded too much. Now they are worked out through the US dollar.</li>
 </ul>
 <p>StockDock is free and has no tracking. If it's useful to you, <a href="https://github.com/simonsruggi/StockDock">a star on GitHub</a> helps other people find it.</p>
             ]]></description>
-            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.6/StockDock.zip"
+            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.7/StockDock.zip"
                        type="application/octet-stream"
-                       sparkle:edSignature="fWorMvBLlHd6ugmMA9JsAeUkagFbyO0EHUom3Rks1jIxeQIB3fPWZc4CgDVPJaeDc1xR8wtOtwsk6Dh6uow+DA=="
-                       length="12078505"/>
+                       sparkle:edSignature="lka1qmnGprRV5B5UV7KdXajp/QQf3nam7C0UDq4PArWsVAuMG3k+UPQbCRbNIM+ko9ml+CMLf7G3SQOZwDjXAw=="
+                       length="12055188"/>
         </item>
     </channel>
 </rss>
