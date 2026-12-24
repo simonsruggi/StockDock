@@ -292,7 +292,11 @@ class StorageService: ObservableObject {
         didSet { scheduleSave() }
     }
 
-    static let supportedCurrencies = ["EUR", "USD", "GBP", "CHF", "JPY", "CAD", "AUD"]
+    static let supportedCurrencies = [
+        "EUR", "USD", "GBP", "CHF", "JPY", "CAD", "AUD",
+        "BRL", "CNY", "CZK", "DKK", "HKD", "HUF", "IDR", "ILS", "INR", "KRW", "MXN", "MYR",
+        "NOK", "NZD", "PLN", "SEK", "SGD", "THB", "TRY", "TWD", "ZAR",
+    ]
 
     let fileURL: URL
     var isLoading = false

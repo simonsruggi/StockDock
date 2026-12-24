@@ -3,11 +3,13 @@ import Foundation
 extension StockService {
     /// Loads (or refreshes after ~6h) the daily closes of `from`→`to`.
     func ensureFXHistory(from: String, to: String) async {
-        guard from != to else { return }
+        let unit = CurrencyUnit(from)
+        guard unit.whole != to else { return }
         let pair = from + to
         if let at = fxHistoryAt[pair], Date().timeIntervalSince(at) < 21600, fxHistory[pair]?.isEmpty == false { return }
-        guard let points = await chartPoints(for: "\(pair)=X", query: "interval=1d&range=5y"), !points.isEmpty else { return }
-        fxHistory[pair] = points
+        let points = await pairHistory(from: unit.whole, to: to)
+        guard !points.isEmpty else { return }
+        fxHistory[pair] = points.map { PricePoint(date: $0.date, close: $0.close * unit.factor) }
         fxHistoryAt[pair] = Date()
     }
 

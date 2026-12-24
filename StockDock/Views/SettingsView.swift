@@ -75,7 +75,10 @@ struct SettingsView: View {
     }
 
     static func currencyOptions(withOriginal: Bool) -> [(value: String, label: String)] {
-        let codes = StorageService.supportedCurrencies.map { (value: $0, label: "\(StorageService.currencySymbol(for: $0)) \($0)") }
+        let codes = StorageService.supportedCurrencies.map { code in
+            let symbol = StorageService.currencySymbol(for: code)
+            return (value: code, label: symbol == code ? code : "\(symbol) \(code)")
+        }
         return withOriginal ? [(value: "", label: "Original")] + codes : codes
     }
 }

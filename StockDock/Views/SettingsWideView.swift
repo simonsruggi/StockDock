@@ -80,7 +80,7 @@ struct SettingsWideView: View {
                 .searchAnchor("language")
             SettingDivider()
             SettingRow("Stock price currency") {
-                DSPicker(options: [("", "Original")] + StorageService.supportedCurrencies.map { ($0, "\(StorageService.currencySymbol(for: $0)) \($0)") },
+                DSPicker(options: SettingsView.currencyOptions(withOriginal: true),
                          selection: $storageService.stockPriceCurrency, width: 200)
                     .onChange(of: storageService.stockPriceCurrency) {
                         stockService.exchangeRates.removeAll()
@@ -90,7 +90,7 @@ struct SettingsWideView: View {
                 .searchAnchor("priceCurrency")
             SettingDivider()
             SettingRow("Portfolio currency") {
-                DSPicker(options: StorageService.supportedCurrencies.map { ($0, "\(StorageService.currencySymbol(for: $0)) \($0)") },
+                DSPicker(options: SettingsView.currencyOptions(withOriginal: false),
                          selection: $storageService.preferredCurrency, width: 200)
                     .onChange(of: storageService.preferredCurrency) {
                         stockService.exchangeRates.removeAll()

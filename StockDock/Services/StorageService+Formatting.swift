@@ -138,6 +138,18 @@ extension StorageService {
         case "JPY": return "¥"
         case "CAD": return "C$"
         case "AUD": return "A$"
+        case "BRL": return "R$"
+        case "CNY": return "CN¥"
+        case "HKD": return "HK$"
+        case "ILS": return "₪"
+        case "INR": return "₹"
+        case "KRW": return "₩"
+        case "MXN": return "MX$"
+        case "NZD": return "NZ$"
+        case "SGD": return "S$"
+        case "THB": return "฿"
+        case "TRY": return "₺"
+        case "TWD": return "NT$"
         default: return code
         }
     }
