@@ -332,6 +332,7 @@ The people who have donated to StockDock — thank you:
 
 - [@berndinberlin](https://github.com/berndinberlin) (GitHub Sponsors)
 - Douglas P Thiel (Buy Me a Coffee)
+- Claude (Buy Me a Coffee)
 
 They're also on [stockdockapp.com](https://stockdockapp.com/#partners).
 
