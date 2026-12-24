@@ -4,6 +4,14 @@ Every released version of StockDock. Updates are delivered through Sparkle
 (auto-update) and Homebrew; each version is also a
 [GitHub release](https://github.com/simonsruggi/StockDock/releases).
 
+## 1.14.7 — 2026-12-24
+
+*Your portfolio, in your currency*
+
+- **21 more currencies.** Portfolio totals and stock prices can now be shown in Indian rupees, Hong Kong and Singapore dollars, Swedish kronor, Polish zloty and 16 others: 28 in all. Pick yours in Settings (#37)
+- **London, Johannesburg and Tel Aviv, at their real value.** Many stocks there are quoted in pence, cents and agorot, and StockDock didn't take that into account: in portfolio totals they counted for 100 times their value or more. If you hold any of them, your total will drop to the right figure
+- **More accurate exchange rates.** Rates between less traded currencies, such as won to zloty, were missing or rounded too much. Now they are worked out through the US dollar
+
 ## 1.14.6 — 2026-12-23
 
 *Is StockDock draining your battery? Not anymore*
