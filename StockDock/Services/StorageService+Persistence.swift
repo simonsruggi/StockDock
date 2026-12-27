@@ -55,6 +55,8 @@ extension StorageService {
     }
 
     func performSave() {
+        // The MCP server only reads: its copy may be older than the app's.
+        guard !MCPServer.requested else { return }
         let data = AppData(watchlist: watchlist, portfolios: portfolios, preferredCurrency: preferredCurrency, stockPriceCurrency: stockPriceCurrency, showExtendedHours: showExtendedHours, menuBarDisplay: menuBarDisplay, isinMap: isinMap, fontSizeLevel: fontSizeLevel, fontFamily: fontFamily, alerts: alerts, showCompanyName: showCompanyName, showDayRange: showDayRange, show52WeekBar: show52WeekBar, showAbsoluteChange: showAbsoluteChange, portfolioNotifications: portfolioNotifications, portfolioSnapshots: portfolioSnapshots, discordWebhookURL: discordWebhookURL, discordEnabled: discordEnabled, gainColorHex: gainColorHex, lossColorHex: lossColorHex, menuBarUseSystemColor: menuBarUseSystemColor, percentTwoDecimals: nil, percentDecimals: percentDecimals, valueDecimals: valueDecimals, menuBarHidePercent: menuBarHidePercent, tickerShowName: tickerShowName, tickerFixedWidth: tickerFixedWidth, watchlistSort: watchlistSort, symbolType: symbolType, symbolAlias: symbolAlias, appLanguage: appLanguage, advancedPositions: advancedPositions, appearanceRaw: appearanceRaw, showNewsTab: showNewsTab, lastSymbolChartRange: lastSymbolChartRange, lastPortfolioChartRange: lastPortfolioChartRange, taxRate: taxRate, showAllHoursPrices: showAllHoursPrices, weightBasis: weightBasis)
         do {
             let encoded = try JSONEncoder().encode(data)
@@ -67,7 +69,8 @@ extension StorageService {
     }
 
     func activateCloudIfConfigured() {
-        guard let containerID = Self.iCloudContainerIdentifier,
+        guard !MCPServer.requested,
+              let containerID = Self.iCloudContainerIdentifier,
               UserDefaults.standard.bool(forKey: Self.cloudSyncDefaultsKey) else { return }
         startCloudKit(containerID: containerID)
     }
@@ -98,6 +101,14 @@ extension StorageService {
         saveTask?.cancel()
         saveTask = nil
         performSave()
+    }
+
+    /// Reads the data file again, for the MCP server: it stays open for hours
+    /// while the app keeps saving.
+    func reload() {
+        isLoading = true
+        load()
+        isLoading = false
     }
 
     func load() {

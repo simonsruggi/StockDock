@@ -83,6 +83,8 @@ extension StorageService {
         return currentRecordSignatures()[settingsName] != remote
     }
 
+    var hasPendingRemoteChanges: Bool { !pendingRemoteSaved.isEmpty || !pendingRemoteDeleted.isEmpty }
+
     func refreshCloudPrompt() {
         let count = pendingRemoteSaved.count + pendingRemoteDeleted.count
         let next: CloudPrompt? = pendingZoneReplace ? .replaced : (count > 0 ? .changes(count) : nil)
@@ -92,6 +94,7 @@ extension StorageService {
     func clearPendingRemote() {
         pendingRemoteSaved = [:]
         pendingRemoteDeleted = []
+        waitingHoldings = []
         pendingZoneReplace = false
         pendingReplaceSummary = nil
         refreshCloudPrompt()

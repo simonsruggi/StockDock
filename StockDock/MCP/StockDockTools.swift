@@ -30,6 +30,7 @@ enum StockDockTools {
         inputSchema: ["type": "object", "properties": [String: Any]()],
         handler: { _ in
             try MCPServer.wait {
+                StorageService.shared.reload()
                 let symbols = StorageService.shared.watchlist
                 guard !symbols.isEmpty else { throw MCPToolError("The watchlist is empty.") }
                 return ["quotes": await quotes(for: symbols)]
@@ -85,6 +86,7 @@ enum StockDockTools {
     @MainActor
     private static func portfolios(named name: String?) async throws -> [String: Any] {
         let storage = StorageService.shared
+        storage.reload()
         let stocks = StockService.shared
         var selected = storage.portfolios
         if let name, !name.isEmpty {

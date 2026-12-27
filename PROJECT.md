@@ -178,7 +178,7 @@ The app doesn't appear in the Dock (`.accessory` policy): the icon shows up in t
 
 Launched with `--mcp`, the binary skips the UI and the Sparkle updater (`MCPServer.requested`) and runs a Model Context Protocol server over stdio: newline-delimited JSON-RPC, written by hand in `MCP/MCPServer.swift` with no dependencies. The file is identical in RamDock, MRRDock and StockDock: change it in one and copy it to the others. Requests are read on a background thread while `dispatchMain()` keeps the main queue free, so tools can await `@MainActor` services through `MCPServer.wait`.
 
-All tools are read-only and never save the app's data file. Tools in `MCP/StockDockTools.swift` reuse `StockService` for quotes and FX, and compute value and daily P&L the same way as the menu bar (`AppDelegate+MenuBar`).
+All tools are read-only: with `--mcp` the process never saves the app's data file and never starts iCloud sync, and it reads the file again on every call, so it follows what the app saves. Tools in `MCP/StockDockTools.swift` reuse `StockService` for quotes and FX, and compute value and daily P&L the same way as the menu bar (`AppDelegate+MenuBar`).
 Check with the official client: `npx @modelcontextprotocol/inspector --cli <binary> --mcp --method tools/list`.
 
 ## Important notes

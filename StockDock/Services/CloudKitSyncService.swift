@@ -21,6 +21,8 @@ protocol CloudKitSyncStore: AnyObject {
     /// A save failed: forget that the cloud has this record so the next local
     /// change (or launch) sends it again.
     func markUnsynced(_ id: CKRecord.ID)
+    /// Changes from other devices are waiting for the user's answer.
+    var hasPendingRemoteChanges: Bool { get }
 }
 
 /// Record-level iCloud sync via CKSyncEngine on the user's PRIVATE database.
@@ -137,8 +139,10 @@ final class CloudKitSyncService {
         pollToken = try? NSKeyedUnarchiver.unarchivedObject(ofClass: CKServerChangeToken.self, from: data)
     }
 
+    /// Changes waiting for an answer live in memory only, so the saved token
+    /// stays behind them: if the app quits first, they are read again.
     private func persistPollToken() {
-        guard !retired else { return }
+        guard !retired, store?.hasPendingRemoteChanges != true else { return }
         if let token = pollToken,
            let data = try? NSKeyedArchiver.archivedData(withRootObject: token, requiringSecureCoding: true) {
             try? data.write(to: pollTokenURL, options: .atomic)

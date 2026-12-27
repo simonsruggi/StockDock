@@ -103,6 +103,7 @@ extension StorageService {
         isLoading = true
         watchlist = []
         portfolios = []
+        waitingHoldings = []
         isLoading = false
         performSave()
         applyingRemote = false

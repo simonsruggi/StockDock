@@ -108,14 +108,14 @@ extension StorageService: CloudKitSyncStore {
         guard !saved.isEmpty || !deleted.isEmpty else { return }
         applyingRemote = true
         isLoading = true
-        for rec in saved { applyRecord(rec) }
+        let applied = applyRecords(saved)
         for id in deleted { removeRecord(named: id.recordName) }
         isLoading = false
 
         // The applied records now match the cloud → don't re-upload them; local
         // records the cloud hasn't seen keep their (differing) hash and still sync.
         let sigs = currentRecordSignatures()
-        for rec in saved {
+        for rec in saved + applied {
             let n = rec.recordID.recordName
             lastSyncedRecordHashes[n] = sigs[n]
         }
@@ -125,6 +125,27 @@ extension StorageService: CloudKitSyncStore {
         performSave()              // persist merged state locally (cloud push skipped)
         applyingRemote = false
         pushCloudDiff()            // flush any records the cloud still lacks
+    }
+
+    /// Records come in no particular order, and a holding can only go into a
+    /// portfolio that is already here: portfolios go first, and a holding whose
+    /// portfolio hasn't arrived yet waits for it. Returns what was applied.
+    private func applyRecords(_ records: [CKRecord]) -> [CKRecord] {
+        var applied: [CKRecord] = []
+        for rec in records where rec.recordType != RT.holding {
+            applyRecord(rec)
+            applied.append(rec)
+        }
+        let holdings = records.filter { $0.recordType == RT.holding }
+        let updated = Set(holdings.map(\.recordID))
+        waitingHoldings = (waitingHoldings.filter { !updated.contains($0.recordID) } + holdings).filter { rec in
+            guard let pid = (rec["portfolioID"] as? String).flatMap(UUID.init(uuidString:)),
+                  portfolios.contains(where: { $0.id == pid }) else { return true }
+            applyRecord(rec)
+            applied.append(rec)
+            return false
+        }
+        return applied
     }
 
     private func applyRecord(_ r: CKRecord) {
@@ -190,6 +211,7 @@ extension StorageService: CloudKitSyncStore {
     }
 
     private func removeRecord(named name: String) {
+        waitingHoldings.removeAll { $0.recordID.recordName == name }
         if name.hasPrefix("W:") {
             watchlist.removeAll { $0 == String(name.dropFirst(2)) }
         } else if name.hasPrefix("P:") {

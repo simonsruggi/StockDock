@@ -320,6 +320,8 @@ class StorageService: ObservableObject {
     /// Changes from other devices waiting for the user's yes or no.
     var pendingRemoteSaved: [String: CKRecord] = [:]
     var pendingRemoteDeleted: Set<String> = []
+    /// Holdings from iCloud whose portfolio hasn't arrived yet.
+    var waitingHoldings: [CKRecord] = []
     /// Another device replaced the iCloud copy; waiting for the user.
     var pendingZoneReplace = false
     /// The iCloud copy against this device, read when the copy was replaced.
@@ -328,7 +330,10 @@ class StorageService: ObservableObject {
     @Published var cloudPrompt: CloudPrompt?
 
     private init() {
-        guard let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
+        // Tests use this same object: they get a folder of their own, never the user's data.
+        let testDir = NSClassFromString("XCTestCase") == nil ? nil
+            : FileManager.default.temporaryDirectory.appendingPathComponent("StockDockTests-\(ProcessInfo.processInfo.processIdentifier)")
+        guard let appSupport = testDir ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
             let fallback = FileManager.default.temporaryDirectory
             self.fileURL = fallback.appendingPathComponent("StockDock_data.json")
             return
