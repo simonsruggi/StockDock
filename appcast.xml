@@ -6,24 +6,24 @@
         <description>StockDock update feed</description>
         <language>en</language>
         <item>
-            <title>Version 1.14.7</title>
-            <pubDate>Thu, 24 Dec 2026 13:18:21 +0100</pubDate>
-            <sparkle:version>70</sparkle:version>
-            <sparkle:shortVersionString>1.14.7</sparkle:shortVersionString>
+            <title>Version 1.14.8</title>
+            <pubDate>Sun, 27 Dec 2026 16:32:53 +0100</pubDate>
+            <sparkle:version>71</sparkle:version>
+            <sparkle:shortVersionString>1.14.8</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description><![CDATA[
-<h2>Your portfolio, in your currency</h2>
+<h2>Everything you sync now arrives</h2>
 <ul>
-    <li><strong>21 more currencies.</strong> Portfolio totals and stock prices can now be shown in Indian rupees, Hong Kong and Singapore dollars, Swedish kronor, Polish zloty and 16 others: 28 in all. Pick yours in Settings.</li>
-    <li><strong>London, Johannesburg and Tel Aviv, at their real value.</strong> Many stocks there are quoted in pence, cents and agorot, and StockDock didn't take that into account: in portfolio totals they counted for 100 times their value or more. If you hold any of them, your total will drop to the right figure.</li>
-    <li><strong>More accurate exchange rates.</strong> Rates between less traded currencies, such as won to zloty, were missing or rounded too much. Now they are worked out through the US dollar.</li>
+    <li><strong>No more missing positions.</strong> When a new portfolio came in from another device over iCloud, some of its positions might not show up on this one. They were still in iCloud, and now they all appear. If you're missing any, turn "Sync with iCloud" off and on again in Settings → About and choose the data in iCloud.</li>
+    <li><strong>StockDock asks again.</strong> If it quit before you answered "New data from iCloud", those changes were never offered again. Now they come back the next time it opens.</li>
+    <li><strong>For AI assistants, really read-only.</strong> When Claude or another MCP client starts StockDock, it no longer syncs with iCloud or saves anything, and every answer uses your latest portfolios and watchlist.</li>
 </ul>
 <p>StockDock is free and has no tracking. If it's useful to you, <a href="https://github.com/simonsruggi/StockDock">a star on GitHub</a> helps other people find it.</p>
             ]]></description>
-            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.7/StockDock.zip"
+            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.8/StockDock.zip"
                        type="application/octet-stream"
-                       sparkle:edSignature="lka1qmnGprRV5B5UV7KdXajp/QQf3nam7C0UDq4PArWsVAuMG3k+UPQbCRbNIM+ko9ml+CMLf7G3SQOZwDjXAw=="
-                       length="12055188"/>
+                       sparkle:edSignature="6ApWxWPwNA0S1OI977FogADvRC2bipyaOSh0gdbIvu4pewTZB0L+hETaDN4OUfEdqJE5VMt7OHG6yn6B8QlRDA=="
+                       length="12071702"/>
         </item>
     </channel>
 </rss>
