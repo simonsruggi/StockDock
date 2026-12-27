@@ -4,6 +4,14 @@ Every released version of StockDock. Updates are delivered through Sparkle
 (auto-update) and Homebrew; each version is also a
 [GitHub release](https://github.com/simonsruggi/StockDock/releases).
 
+## 1.14.8 — 2026-12-27
+
+*Everything you sync now arrives*
+
+- **No more missing positions.** When a new portfolio came in from another device over iCloud, some of its positions might not show up on this one. They were still in iCloud, and now they all appear. If you're missing any, turn "Sync with iCloud" off and on again in Settings → About and choose the data in iCloud
+- **StockDock asks again.** If it quit before you answered "New data from iCloud", those changes were never offered again. Now they come back the next time it opens
+- **For AI assistants, really read-only.** When Claude or another MCP client starts StockDock, it no longer syncs with iCloud or saves anything, and every answer uses your latest portfolios and watchlist
+
 ## 1.14.7 — 2026-12-24
 
 *Your portfolio, in your currency*
