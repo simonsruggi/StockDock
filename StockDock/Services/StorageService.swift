@@ -320,6 +320,8 @@ class StorageService: ObservableObject {
     /// Changes from other devices waiting for the user's yes or no.
     var pendingRemoteSaved: [String: CKRecord] = [:]
     var pendingRemoteDeleted: Set<String> = []
+    /// Symbol → its place in the last arrangement made on any device (StorageService+WatchlistOrder).
+    var watchlistOrder: [String: Int64] = [:]
     /// Holdings from iCloud whose portfolio hasn't arrived yet.
     var waitingHoldings: [CKRecord] = []
     /// Another device replaced the iCloud copy; waiting for the user.

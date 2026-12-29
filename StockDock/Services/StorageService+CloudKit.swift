@@ -43,7 +43,7 @@ extension StorageService: CloudKitSyncStore {
             guard let idx = watchlist.firstIndex(of: symbol) else { return nil }
             let r = base ?? CKRecord(recordType: RT.watchlist, recordID: id)
             r["symbol"] = symbol as CKRecordValue
-            r["order"] = Int64(idx) as CKRecordValue
+            r["order"] = (watchlistOrder[symbol] ?? Int64(idx)) as CKRecordValue
             if let t = symbolType[symbol] { r["assetType"] = t as CKRecordValue }
             return r
         }
@@ -110,6 +110,7 @@ extension StorageService: CloudKitSyncStore {
         isLoading = true
         let applied = applyRecords(saved)
         for id in deleted { removeRecord(named: id.recordName) }
+        takeWatchlistOrder(from: saved)
         isLoading = false
 
         // The applied records now match the cloud → don't re-upload them; local
@@ -117,7 +118,7 @@ extension StorageService: CloudKitSyncStore {
         let sigs = currentRecordSignatures()
         for rec in saved + applied {
             let n = rec.recordID.recordName
-            lastSyncedRecordHashes[n] = sigs[n]
+            lastSyncedRecordHashes[n] = hasNewerOrder(than: rec) ? nil : sigs[n]
         }
         for id in deleted { lastSyncedRecordHashes[id.recordName] = nil }
         saveSyncedSignatures()
@@ -132,7 +133,7 @@ extension StorageService: CloudKitSyncStore {
     /// portfolio hasn't arrived yet waits for it. Returns what was applied.
     private func applyRecords(_ records: [CKRecord]) -> [CKRecord] {
         var applied: [CKRecord] = []
-        for rec in records where rec.recordType != RT.holding {
+        for rec in Self.inCloudOrder(records.filter { $0.recordType != RT.holding }) {
             applyRecord(rec)
             applied.append(rec)
         }
@@ -244,7 +245,7 @@ extension StorageService: CloudKitSyncStore {
                               "\(showExtendedHours)\(showNewsTab)\(advancedPositions)\(showCompanyName)\(showDayRange)\(show52WeekBar)\(showAbsoluteChange)\(discordEnabled)",
                               "\(percentDecimals)\(valueDecimals)"].joined(separator: "|")
         for (i, s) in watchlist.enumerated() {
-            sigs[watchlistName(s)] = "\(s)|\(i)|\(symbolType[s] ?? "")"
+            sigs[watchlistName(s)] = "\(s)|\(watchlistOrder[s] ?? Int64(i))|\(symbolType[s] ?? "")"
         }
         for p in portfolios {
             sigs[portfolioName(p.id)] = p.name

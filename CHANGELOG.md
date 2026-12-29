@@ -4,6 +4,16 @@ Every released version of StockDock. Updates are delivered through Sparkle
 (auto-update) and Homebrew; each version is also a
 [GitHub release](https://github.com/simonsruggi/StockDock/releases).
 
+## 1.15.0 — 2026-12-29
+
+*What's moving your stocks?*
+
+- **The latest news, stock by stock.** Open a stock from your watchlist, or a position in a portfolio, and you'll find its latest stories at the bottom (#38)
+- **News about everything you follow.** With a long watchlist, Home only looked up the first six symbols. Now it goes through all of them, a few at each refresh, and it also finds stories about European stocks and crypto
+- **Take your watchlist with you.** Export it to a file and import it on another Mac or in StockDock for iPhone (beta). Importing adds the symbols you don't have yet and leaves the rest of your list alone
+- **Your order, on every device.** Your watchlist's order now syncs over iCloud too: move a symbol and it moves everywhere. Your other devices need this version, or StockDock for iPhone 1.15.0
+- **In your language, everywhere.** Some windows followed the Mac's language instead of the one chosen in StockDock, and a few watchlist labels were still in English
+
 ## 1.14.8 — 2026-12-27
 
 *Everything you sync now arrives*

@@ -102,6 +102,7 @@ extension StorageService {
         applyingRemote = true
         isLoading = true
         watchlist = []
+        watchlistOrder = [:]
         portfolios = []
         waitingHoldings = []
         isLoading = false

@@ -43,4 +43,26 @@ final class ImportExportTests: XCTestCase {
         let data = try XCTUnwrap(s.exportPortfolios([Portfolio(name: "X")]))
         XCTAssertNoThrow(try JSONSerialization.jsonObject(with: data))
     }
+
+    /// StockDock for iOS takes any file with a `watchlist` key for a full backup
+    /// and replaces everything with it.
+    func testWatchlistExportIsNeverMistakenForABackup() throws {
+        let s = StorageService.shared
+        s.watchlist = ["AAPL", "ENI.MI"]
+        let data = try XCTUnwrap(s.exportWatchlist())
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertNil(object["watchlist"])
+        XCTAssertNil(s.importPortfolios(from: data))
+    }
+
+    func testWatchlistImportOnlyAddsWhatIsMissing() throws {
+        let s = StorageService.shared
+        s.watchlist = ["KO", "AAPL", "ENI.MI"]
+        let data = try XCTUnwrap(s.exportWatchlist())
+        s.watchlist = ["MSFT", "AAPL"]
+        XCTAssertEqual(s.importWatchlist(from: data), 2)
+        XCTAssertEqual(s.watchlist, ["MSFT", "AAPL", "KO", "ENI.MI"])
+        XCTAssertEqual(s.importWatchlist(from: data), 0)
+        XCTAssertNil(s.importWatchlist(from: try XCTUnwrap(s.exportPortfolios([]))))
+    }
 }

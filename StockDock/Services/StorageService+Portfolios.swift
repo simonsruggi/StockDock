@@ -11,7 +11,9 @@ extension StorageService {
     }
 
     func moveWatchlistItem(from source: IndexSet, to destination: Int) {
+        let before = watchlist
         watchlist.move(fromOffsets: source, toOffset: destination)
+        if watchlist != before { arrangeWatchlist() }
     }
 
     /// Nudges a symbol one place up (`-1`) or down (`+1`) in the manual order.
@@ -22,6 +24,7 @@ extension StorageService {
         let j = i + delta
         guard j >= 0, j < watchlist.count else { return false }
         watchlist.swapAt(i, j)
+        arrangeWatchlist()
         return true
     }
 
