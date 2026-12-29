@@ -409,3 +409,31 @@
 
 "Commissions" = "Comissões";
 "Included in the cost, so P&L is net of them" = "Incluídas no custo: os ganhos e perdas são líquidos";
+
+/* Tooltips and the "+" menu */
+"Add to %@" = "Adicionar a %@";
+"Add a holding" = "Adicionar uma posição";
+"Add a holding — choose which portfolio" = "Adicionar uma posição e escolher a carteira";
+"Add a holding to this portfolio" = "Adicionar uma posição a esta carteira";
+"Add a symbol to your watchlist" = "Adicionar um símbolo à sua lista de observação";
+"Add this stock as a position in a portfolio" = "Adicionar esta ação a uma carteira";
+"Change over the selected range, to the live price" = "Variação no período escolhido, até ao preço em tempo real";
+"Current market value of this position" = "Valor de mercado atual desta posição";
+"Edit this holding" = "Editar esta posição";
+"Filter news by headline, ticker or publisher" = "Filtrar notícias por título, símbolo ou fonte";
+"Import or export your watchlist" = "Importar ou exportar a sua lista de observação";
+"New portfolio, add holding, import or export…" = "Nova carteira, adicionar posição, importar ou exportar…";
+"Not counted in the total" = "Não incluído no total";
+"Open the full StockDock window" = "Abrir a janela completa do StockDock";
+"Portfolio actions — add holding, rename, notifications, export, delete" = "Ações da carteira: adicionar posição, mudar o nome, notificações, exportar, eliminar";
+"Quit StockDock completely — closing the window keeps it in the menu bar" = "Sair totalmente do StockDock: ao fechar a janela, continua na barra de menus";
+"Reconstructed from price history × current positions. Real daily tracking replaces it over time." = "Reconstruído a partir do histórico de preços e das posições atuais. Com o tempo, é substituído pelos valores registados todos os dias.";
+"Refresh quotes" = "Atualizar cotações";
+"Set a price alert" = "Criar um alerta de preço";
+"Share of the portfolio" = "Peso na carteira";
+"Share of your invested capital in your largest position" = "Parte do capital investido na sua maior posição";
+"Shares you hold" = "Quantidade que possui";
+"Sort by the pre/post-market % move" = "Ordenar por variação % fora de horas";
+"Sort by today's % change" = "Ordenar por variação % de hoje";
+"Total amount invested (cost basis)" = "Total investido (preço de custo)";
+"Total profit/loss vs your cost basis" = "Lucro ou perda total face ao preço de custo";

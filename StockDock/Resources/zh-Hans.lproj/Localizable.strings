@@ -409,3 +409,31 @@
 
 "Commissions" = "佣金";
 "Included in the cost, so P&L is net of them" = "已计入成本，盈亏为扣除后的净额";
+
+/* Tooltips and the "+" menu */
+"Add to %@" = "添加到%@";
+"Add a holding" = "添加持仓";
+"Add a holding — choose which portfolio" = "添加持仓并选择投资组合";
+"Add a holding to this portfolio" = "向此投资组合添加持仓";
+"Add a symbol to your watchlist" = "将代码添加到自选股";
+"Add this stock as a position in a portfolio" = "将此股票作为持仓添加到投资组合";
+"Change over the selected range, to the live price" = "所选时段至实时价格的涨跌";
+"Current market value of this position" = "此持仓的当前市值";
+"Edit this holding" = "编辑此持仓";
+"Filter news by headline, ticker or publisher" = "按标题、代码或来源筛选新闻";
+"Import or export your watchlist" = "导入或导出自选股";
+"New portfolio, add holding, import or export…" = "新建投资组合、添加持仓、导入或导出…";
+"Not counted in the total" = "不计入总额";
+"Open the full StockDock window" = "打开完整的 StockDock 窗口";
+"Portfolio actions — add holding, rename, notifications, export, delete" = "投资组合操作：添加持仓、重命名、通知、导出、删除";
+"Quit StockDock completely — closing the window keeps it in the menu bar" = "完全退出 StockDock：关闭窗口后它仍会留在菜单栏";
+"Reconstructed from price history × current positions. Real daily tracking replaces it over time." = "根据历史价格和当前持仓推算，之后会逐步由每日实际记录取代。";
+"Refresh quotes" = "刷新报价";
+"Set a price alert" = "设置价格提醒";
+"Share of the portfolio" = "占投资组合的比例";
+"Share of your invested capital in your largest position" = "最大持仓占投入资金的比例";
+"Shares you hold" = "持有数量";
+"Sort by the pre/post-market % move" = "按盘前/盘后涨跌幅排序";
+"Sort by today's % change" = "按今日涨跌幅排序";
+"Total amount invested (cost basis)" = "投入总额（成本）";
+"Total profit/loss vs your cost basis" = "相对成本的总盈亏";

@@ -405,3 +405,31 @@
 
 "Commissions" = "Commissions";
 "Included in the cost, so P&L is net of them" = "Included in the cost, so P&L is net of them";
+
+/* Tooltips and the "+" menu */
+"Add to %@" = "Add to %@";
+"Add a holding" = "Add a holding";
+"Add a holding — choose which portfolio" = "Add a holding — choose which portfolio";
+"Add a holding to this portfolio" = "Add a holding to this portfolio";
+"Add a symbol to your watchlist" = "Add a symbol to your watchlist";
+"Add this stock as a position in a portfolio" = "Add this stock as a position in a portfolio";
+"Change over the selected range, to the live price" = "Change over the selected range, to the live price";
+"Current market value of this position" = "Current market value of this position";
+"Edit this holding" = "Edit this holding";
+"Filter news by headline, ticker or publisher" = "Filter news by headline, ticker or publisher";
+"Import or export your watchlist" = "Import or export your watchlist";
+"New portfolio, add holding, import or export…" = "New portfolio, add holding, import or export…";
+"Not counted in the total" = "Not counted in the total";
+"Open the full StockDock window" = "Open the full StockDock window";
+"Portfolio actions — add holding, rename, notifications, export, delete" = "Portfolio actions — add holding, rename, notifications, export, delete";
+"Quit StockDock completely — closing the window keeps it in the menu bar" = "Quit StockDock completely — closing the window keeps it in the menu bar";
+"Reconstructed from price history × current positions. Real daily tracking replaces it over time." = "Reconstructed from price history × current positions. Real daily tracking replaces it over time.";
+"Refresh quotes" = "Refresh quotes";
+"Set a price alert" = "Set a price alert";
+"Share of the portfolio" = "Share of the portfolio";
+"Share of your invested capital in your largest position" = "Share of your invested capital in your largest position";
+"Shares you hold" = "Shares you hold";
+"Sort by the pre/post-market % move" = "Sort by the pre/post-market % move";
+"Sort by today's % change" = "Sort by today's % change";
+"Total amount invested (cost basis)" = "Total amount invested (cost basis)";
+"Total profit/loss vs your cost basis" = "Total profit/loss vs your cost basis";

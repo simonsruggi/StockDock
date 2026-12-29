@@ -331,7 +331,7 @@ struct PortfolioWindowView: View {
         var s: [[DSMenuAction]] = [[ DSMenuAction(title: "New Portfolio…", icon: "folder.badge.plus") { showNewPortfolio = true } ]]
         if !storageService.portfolios.isEmpty {
             s.append(storageService.portfolios.map { p in
-                DSMenuAction(title: "Add to \(p.name)", icon: "plus") { addHoldingPortfolioId = p.id }
+                DSMenuAction(title: String(format: SearchIndex.localized("Add to %@", storageService.appLanguage), p.name), icon: "plus") { addHoldingPortfolioId = p.id }
             })
         }
         var io = [ DSMenuAction(title: "Import Portfolios…", icon: "square.and.arrow.down") { importFile() } ]
