@@ -164,6 +164,7 @@ struct WatchlistView: View {
                 }
                 .environmentObject(stockService)
                 .environmentObject(storageService)
+                .appLanguage(storageService)
                 .frame(width: 300, height: storageService.advancedPositions ? 290 : 220)
             }
             .sheet(item: Binding<AlertSheetItem?>(
@@ -172,7 +173,7 @@ struct WatchlistView: View {
             )) { item in
                 AlertEditView(symbol: item.symbol) { alertSymbol = nil }
                     .environmentObject(stockService)
-                    .environmentObject(storageService)
+                    .environmentObject(storageService).appLanguage(storageService)
                     .frame(width: 300, height: 260)
             }
             .sheet(item: Binding<AlertSheetItem?>(
@@ -183,7 +184,7 @@ struct WatchlistView: View {
                                   currentAlias: storageService.alias(for: item.symbol)) {
                     renameSymbol = nil
                 }
-                .environmentObject(storageService)
+                .environmentObject(storageService).appLanguage(storageService)
             }
         }
     }

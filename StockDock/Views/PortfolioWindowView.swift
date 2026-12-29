@@ -96,26 +96,26 @@ struct PortfolioWindowView: View {
             }))
         .sheet(isPresented: $showSearch) {
             WatchlistSearchSheet { showSearch = false }
-                .environmentObject(stockService).environmentObject(storageService)
+                .environmentObject(stockService).environmentObject(storageService).appLanguage(storageService)
         }
         .sheet(isPresented: Binding(get: { addHoldingPortfolioId != nil }, set: { if !$0 { addHoldingPortfolioId = nil } })) {
             if let id = addHoldingPortfolioId {
                 HoldingFormSheet(mode: .add(portfolioId: id)) { addHoldingPortfolioId = nil }
-                    .environmentObject(stockService).environmentObject(storageService)
+                    .environmentObject(stockService).environmentObject(storageService).appLanguage(storageService)
             }
         }
         .sheet(item: $editHolding) { target in
             HoldingFormSheet(mode: .edit(portfolioId: target.portfolioId, holding: target.holding)) { editHolding = nil }
-                .environmentObject(stockService).environmentObject(storageService)
+                .environmentObject(stockService).environmentObject(storageService).appLanguage(storageService)
         }
-        .sheet(isPresented: $showNewPortfolio) { newPortfolioSheet }
+        .sheet(isPresented: $showNewPortfolio) { newPortfolioSheet.appLanguage(storageService) }
         .sheet(item: $renameTarget) { t in
             RenamePortfolioSheet(portfolioId: t.id, currentName: t.name) { renameTarget = nil }
-                .environmentObject(storageService)
+                .environmentObject(storageService).appLanguage(storageService)
         }
         .sheet(item: $notifTarget) { t in
             PortfolioNotificationsSheet(portfolioId: t.id, portfolioName: t.name) { notifTarget = nil }
-                .environmentObject(storageService)
+                .environmentObject(storageService).appLanguage(storageService)
         }
         .sheet(item: $importCandidates) { c in
             ImportPortfoliosSheet(candidates: c.portfolios) { count in
@@ -125,7 +125,7 @@ struct PortfolioWindowView: View {
                 }
                 if let count { importAlert = PortfolioIO.importedMessage(count) }
             }
-            .environmentObject(storageService)
+            .environmentObject(storageService).appLanguage(storageService)
         }
         .dsAlert($confirmDeleteAll, title: "Delete all portfolios",
                  message: "Every portfolio, with its notifications and history, will be deleted. This cannot be undone.",

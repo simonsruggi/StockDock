@@ -73,7 +73,7 @@ struct HoldingDetailView: View {
         .navigationTitle(holding.symbol)
         .sheet(isPresented: $showAlert) {
             PriceAlertSheet(symbol: holding.symbol) { showAlert = false }
-                .environmentObject(stockService).environmentObject(storageService)
+                .environmentObject(stockService).environmentObject(storageService).appLanguage(storageService)
         }
     }
 

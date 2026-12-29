@@ -32,7 +32,7 @@ struct AlertGroupList: View {
         .sheet(item: $sheet) { t in
             PriceAlertSheet(symbol: t.alert.symbol,
                             mode: t.duplicate ? .duplicate(t.alert) : .edit(t.alert)) { sheet = nil }
-                .environmentObject(stockService).environmentObject(storageService)
+                .environmentObject(stockService).environmentObject(storageService).appLanguage(storageService)
         }
     }
 

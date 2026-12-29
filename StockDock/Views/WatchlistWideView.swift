@@ -89,16 +89,16 @@ struct WatchlistWideView: View {
         }
         .sheet(item: $addToPortfolio) { t in
             HoldingFormSheet(mode: .addSymbol(symbol: t.symbol, portfolioId: t.portfolioId)) { addToPortfolio = nil }
-                .environmentObject(stockService).environmentObject(storageService)
+                .environmentObject(stockService).environmentObject(storageService).appLanguage(storageService)
         }
         .sheet(item: $alertSymbol) { t in
             PriceAlertSheet(symbol: t.symbol) { alertSymbol = nil }
-                .environmentObject(stockService).environmentObject(storageService)
+                .environmentObject(stockService).environmentObject(storageService).appLanguage(storageService)
         }
         .sheet(item: $renameSymbol) { t in
             RenameSymbolSheet(symbol: t.symbol,
                               currentAlias: storageService.alias(for: t.symbol)) { renameSymbol = nil }
-                .environmentObject(storageService)
+                .environmentObject(storageService).appLanguage(storageService)
         }
         .sheet(item: $detailSymbol, onDismiss: syncTrendRange) { t in
             SymbolDetailSheet(symbol: t.symbol, onAddToPortfolio: { pid in
@@ -108,7 +108,7 @@ struct WatchlistWideView: View {
                     addToPortfolio = AddTarget(symbol: t.symbol, portfolioId: pid)
                 }
             }) { detailSymbol = nil }
-                .environmentObject(stockService).environmentObject(storageService)
+                .environmentObject(stockService).environmentObject(storageService).appLanguage(storageService)
         }
         .onAppear(perform: openSearchDetail)
         .onChange(of: router.detailSymbol) { _, _ in openSearchDetail() }

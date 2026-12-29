@@ -287,7 +287,7 @@ struct PortfolioListView: View {
                 importCandidates = nil
                 if let count { importAlert = PortfolioIO.importedMessage(count) }
             }
-            .environmentObject(storageService)
+            .environmentObject(storageService).appLanguage(storageService)
         }
         .alert("Delete all portfolios", isPresented: $confirmDeleteAll) {
             Button("Cancel", role: .cancel) {}
