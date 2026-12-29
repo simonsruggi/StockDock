@@ -49,6 +49,7 @@ StockDock/
 │   │   ├── StorageService+Alerts.swift   # Price alerts, portfolio notifications, snapshots
 │   │   ├── StorageService+Portfolios.swift # Watchlist, portfolios, holdings, countedPortfolios
 │   │   ├── StorageService+Backup.swift   # Portfolio export/import
+│   │   ├── StorageService+WatchlistExport.swift # Watchlist export/import (same file format as iOS)
 │   │   ├── StorageService+Persistence.swift # data.json (debounced save, load)
 │   │   ├── StorageService+Formatting.swift  # formatNumber/formatAmount, tickerOrder, isIndex…
 │   │   ├── PortfolioValuation+Quotes.swift  # Valuation inputs from live quotes + FX
@@ -63,13 +64,13 @@ StockDock/
 │   ├── Views/                  # One component per file; big views split in `View+Area.swift` extensions
 │   │   ├── ContentView.swift, Tab.swift, EnvironmentValues+Actions.swift # Popover tab container
 │   │   ├── HomeView.swift, NewsRow.swift, TickerChip.swift            # Popover Home (news)
-│   │   ├── WatchlistView(+Sorting).swift, WatchlistRow.swift, QuickAddHoldingView.swift, RangeBar.swift
+│   │   ├── WatchlistView(+Sorting).swift, WatchlistRow.swift, WatchlistFileButtons.swift, QuickAddHoldingView.swift, RangeBar.swift
 │   │   ├── PortfolioListView.swift, PortfolioSection.swift, HoldingRow.swift, GlobalPosition.swift
 │   │   ├── AddHoldingView.swift, EditHoldingView.swift, AlertEditView.swift, SearchView.swift
 │   │   ├── SettingsView.swift (+General/+Positions/+MenuBar/+Notifications/+About), SettingsGroup.swift, SettingSubheader.swift, SettingLinkButton.swift, AlertGroupList.swift, AlertRow.swift, PortfolioNotifRow.swift
 │   │   ├── PortfolioWindowView(+Totals).swift, SupportButton.swift, TotalFooter.swift # Desktop window
 │   │   ├── PortfolioOverviewView(+Data/+Hero/+Sections/+Positions/+Movers).swift, PositionRow.swift, ValuedHolding.swift
-│   │   ├── WatchlistWideView(+Rows).swift, WatchRowView.swift, WCol.swift
+│   │   ├── WatchlistWideView(+Rows).swift, WatchlistFileMenu.swift, WatchRowView.swift, WCol.swift
 │   │   ├── HomeWideView.swift, FeaturedNewsCard.swift, NewsCard.swift, NewsPlaceholder.swift
 │   │   ├── SettingsWideView.swift, SettingsCard.swift, SettingRow.swift, SettingToggle.swift
 │   │   ├── PriceChartCard(+Data).swift, Sparkline.swift, HoldingDetailView.swift, SymbolDetailSheet.swift
@@ -118,6 +119,7 @@ StockDock/
 - **Persistence**: data saved in `~/Library/Application Support/StockDock/data.json` (watchlist, portfolios, isinMap, aliases, alerts, portfolio notifications, webhook, preferences); nothing is sent to external servers
 - **Tests**: `StockDockTests` target (`Tests/`) with unit tests over the pure logic — `AlertEvaluator` (every condition plus edge cases), `PortfolioAlertEvaluator` (crossingStep/milestone/summary), `fiftyTwoWeekPosition`, number formatting, `TickerOrderingTests` (issue #8: `isIndex` + `tickerOrder`), `ShortLeverageTests` (issue #9: P&L/marketValue/pnlPercent/costBasis over shorts + leverage), `SymbolAliasTests` and `ExcludedPortfolioTests` (issues #12 and #14). Run with `swift test`
 - **Portfolio export/import**: export one or all portfolios to JSON via NSSavePanel; import via NSOpenPanel → `ImportPortfoliosSheet` (pick which portfolios, keep or replace the existing ones) with name dedup and regenerated UUIDs; "Delete All Portfolios…" with confirmation
+- **Watchlist export/import**: "⋯" menu in the window's Watchlist header, Import/Export buttons in the popover's Watchlist tab. JSON with symbols in the user's order, custom names and types; the iPhone app reads and writes the same file. Importing only adds missing symbols, after the existing ones. The key is `watchlistSymbols`, **never `watchlist`**: iOS takes a file with that key for a full backup, whose restore replaces everything. Every import button recognises the file kind on its own
 - **Reactive menu bar**: updates immediately on any portfolio change, settings change or popover close (on top of WebSocket ticks and REST polling)
 - **Debounced saves**: disk writes are debounced by 100ms so they never block the main thread; an immediate save on quit; no redundant save during the initial load
 - **Reactive subscriptions**: a Combine observer on `$portfolios` + `$watchlist` (500ms debounce) automatically updates the WebSocket subscriptions and triggers `refreshAll` after any mutation

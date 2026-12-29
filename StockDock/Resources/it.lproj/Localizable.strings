@@ -189,6 +189,14 @@
 "Extended hours (Pre/Post)" = "Orario esteso (Pre/Post)";
 "FEATURED" = "IN EVIDENZA";
 "Filter" = "Filtra";
+"%lld symbol" = "%lld titolo";
+"%lld symbols" = "%lld titoli";
+"After hrs" = "Fuori orario";
+"52-week" = "52 settimane";
+"Filter watchlist…" = "Filtra la watchlist…";
+"Filter portfolios…" = "Filtra i portafogli…";
+"Click again to return to your own order" = "Clicca ancora per tornare al tuo ordine";
+"Sort by this column" = "Ordina per questa colonna";
 "Funds" = "Fondi";
 "Futures" = "Futures";
 "General" = "Generali";
@@ -259,6 +267,13 @@
 "Your first trend appears tomorrow." = "Il tuo primo trend apparirà domani.";
 
 /* Import selection / delete all portfolios */
+"Import…" = "Importa…";
+"Export…" = "Esporta…";
+"Import Portfolios…" = "Importa portafogli…";
+"Export All…" = "Esporta tutto…";
+"Symbols added to your watchlist: %lld" = "Titoli aggiunti alla watchlist: %lld";
+"Every symbol in the file is already in your watchlist." = "Tutti i titoli del file sono già nella tua watchlist.";
+"This file contains portfolios. Import it from the Portfolios tab." = "Questo file contiene portafogli. Importalo dalla scheda Portafogli.";
 "Import Portfolios" = "Importa portafogli";
 "Portfolios in file" = "Portafogli nel file";
 "Select all" = "Seleziona tutti";

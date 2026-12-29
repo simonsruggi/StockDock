@@ -8,6 +8,7 @@ struct WatchlistView: View {
     @State private var addToPortfolio: (symbol: String, portfolioId: UUID)? = nil
     @State private var alertSymbol: String? = nil
     @State private var renameSymbol: String? = nil
+    @State private var importMessage: String?
     // #23: the list opens in the order the user arranged, like the wide window
     // does. Clicking a column header sorts by it; clicking it once more past the
     // reversed direction comes back here.
@@ -39,6 +40,11 @@ struct WatchlistView: View {
         listBody
             .onAppear(perform: applySearchFilter)
             .onChange(of: router.watchlistFilter) { _, _ in applySearchFilter() }
+            .alert("Import", isPresented: Binding(get: { importMessage != nil }, set: { if !$0 { importMessage = nil } })) {
+                Button("OK") { importMessage = nil }
+            } message: {
+                Text(importMessage ?? "")
+            }
     }
 
     /// A symbol picked in the search box shows up filtered here.
@@ -62,6 +68,7 @@ struct WatchlistView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.small)
+                WatchlistFileButtons(message: $importMessage)
                 Spacer()
             }
         } else {
@@ -140,14 +147,18 @@ struct WatchlistView: View {
 
             Divider()
 
-            Button(action: { showSearch = true }) {
-                HStack {
-                    Image(systemName: "plus.circle.fill")
-                    Text("Add stock")
+            HStack {
+                Button(action: { showSearch = true }) {
+                    HStack {
+                        Image(systemName: "plus.circle.fill")
+                        Text("Add stock")
+                    }
+                    .font(.inter(10, relativeTo: .caption))
                 }
-                .font(.inter(10, relativeTo: .caption))
+                .buttonStyle(.borderless)
+                Spacer()
+                WatchlistFileButtons(message: $importMessage)
             }
-            .buttonStyle(.borderless)
             .padding(8)
             }
             .sheet(item: Binding<AddToPortfolioItem?>(
@@ -203,12 +214,12 @@ struct WatchlistView: View {
     }
 
     private func sortHeader(_ title: String, column: SortColumn) -> some View {
-        let hint: String = sortColumn == column
+        let hint: LocalizedStringKey = sortColumn == column
             ? "Click again to return to your own order"
-            : "Sort by \(title.lowercased())"
+            : "Sort by this column"
         return Button(action: { cycleSort(column) }) {
             HStack(spacing: 2) {
-                Text(title)
+                Text(LocalizedStringKey(title))
                 if sortColumn == column {
                     Image(systemName: sortAscending ? "chevron.up" : "chevron.down")
                         .font(.inter(8, relativeTo: .caption2))

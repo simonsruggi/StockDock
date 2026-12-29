@@ -93,7 +93,7 @@ Stocks, ETFs, indices (S&P 500, NASDAQ…), crypto, and forex — anything with 
 - **52-Week Range** — A range bar in the watchlist showing where the price sits between its yearly low and high
 - **Portfolios** — Create multiple portfolios with holdings, average cost, purchase date, and P&L
 - **Long & Short + Leverage** — Track short positions and leveraged holdings with correct P&L math (optional, off by default)
-- **Export / Import** — Export single or all portfolios to JSON and import them back
+- **Export / Import** — Export single or all portfolios, or your watchlist, to JSON and import them back, on the Mac or on the iPhone app
 - **Extended Hours** — Pre-market and after-hours prices with PRE/POST badges
 - **Overnight & Weekends** — Optional Hyperliquid 24/7 prices when there's no Pre/Post session (overnight, weekends, holidays), so your portfolio keeps moving with the market (off by default, under Extended Hours)
 - **Currency Conversion** — Convert stock prices and portfolio values to your preferred currency
@@ -206,6 +206,8 @@ Each portfolio shows:
 Right-click a holding to edit or delete it. Right-click a portfolio header to configure its notifications.
 
 You can **Export** a single portfolio (or **Export All**) to a JSON file, and **Import** portfolios back — imports regenerate IDs and de-duplicate names so nothing is overwritten.
+
+The watchlist has its own **Import** and **Export**: in the **⋯** menu of the window's Watchlist page and at the bottom of the popover's Watchlist tab. Importing adds the symbols you don't have yet and leaves the rest of your list alone.
 
 ### Long / Short & Leverage
 

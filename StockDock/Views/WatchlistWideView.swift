@@ -8,6 +8,8 @@ struct WatchlistWideView: View {
     @EnvironmentObject var storageService: StorageService
     @ObservedObject var allHoursService = HyperliquidService.shared
     @Binding var showSearch: Bool
+    /// Opens the window's import panel, which also takes portfolio files.
+    var onImport: () -> Void = {}
 
     enum SortKey { case order, symbol, name, changePercent, extChangePercent, trend, range52 }
 
@@ -53,7 +55,7 @@ struct WatchlistWideView: View {
     }
 
     var body: some View {
-        PageScaffold("Watchlist", caption: "\(storageService.watchlist.count) symbols") {
+        PageScaffold("Watchlist", caption: symbolCount) {
             HStack(spacing: 12) {
                 // Narrow windows get a dropdown instead of nine segments.
                 ViewThatFits(in: .horizontal) {
@@ -68,6 +70,7 @@ struct WatchlistWideView: View {
                 }
                 filterField
                 addButton
+                WatchlistFileMenu(onImport: onImport)
             }
         } content: {
             if storageService.watchlist.isEmpty {
@@ -119,6 +122,11 @@ struct WatchlistWideView: View {
     }
 
     // MARK: - Header controls
+
+    private var symbolCount: String {
+        let count = storageService.watchlist.count
+        return String(format: SearchIndex.localized(count == 1 ? "%lld symbol" : "%lld symbols", storageService.appLanguage), count)
+    }
 
     private var filterField: some View {
         HStack(spacing: 6) {

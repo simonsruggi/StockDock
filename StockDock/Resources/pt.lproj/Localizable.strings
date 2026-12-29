@@ -189,6 +189,14 @@
 "Extended hours (Pre/Post)" = "Horário estendido (Pré/Pós)";
 "FEATURED" = "DESTAQUE";
 "Filter" = "Filtrar";
+"%lld symbol" = "%lld símbolo";
+"%lld symbols" = "%lld símbolos";
+"After hrs" = "Fora de horas";
+"52-week" = "52 semanas";
+"Filter watchlist…" = "Filtrar a lista…";
+"Filter portfolios…" = "Filtrar carteiras…";
+"Click again to return to your own order" = "Clique novamente para voltar à sua ordem";
+"Sort by this column" = "Ordenar por esta coluna";
 "Funds" = "Fundos";
 "Futures" = "Futuros";
 "General" = "Geral";
@@ -260,6 +268,13 @@
 "Your first trend appears tomorrow." = "Sua primeira tendência aparecerá amanhã.";
 
 /* Import selection / delete all portfolios */
+"Import…" = "Importar…";
+"Export…" = "Exportar…";
+"Import Portfolios…" = "Importar carteiras…";
+"Export All…" = "Exportar tudo…";
+"Symbols added to your watchlist: %lld" = "Símbolos adicionados à sua lista de observação: %lld";
+"Every symbol in the file is already in your watchlist." = "Todos os símbolos do ficheiro já estão na sua lista de observação.";
+"This file contains portfolios. Import it from the Portfolios tab." = "Este ficheiro contém carteiras. Importe-o no separador Carteiras.";
 "Import Portfolios" = "Importar carteiras";
 "Portfolios in file" = "Carteiras no ficheiro";
 "Select all" = "Selecionar tudo";

@@ -1,12 +1,23 @@
 import AppKit
 import UniformTypeIdentifiers
 
-/// Shared NSSavePanel/NSOpenPanel plumbing for portfolio export/import,
-/// used by both `PortfolioListView` (menu-bar popover) and `PortfolioWindowView`
-/// (full desktop window). The actual JSON encode/decode/merge logic lives in
-/// `StorageService`; this only owns the panel configuration and presentation.
+/// Shared NSSavePanel/NSOpenPanel plumbing for portfolio and watchlist
+/// export/import, used by both the menu-bar popover and the desktop window. The
+/// JSON encode/decode/merge logic lives in `StorageService`; this only owns the
+/// panel configuration and presentation.
 @MainActor
 enum PortfolioIO {
+
+    static func exportAll(_ portfolios: [Portfolio], storageService: StorageService, restoreActivationPolicy: Bool) {
+        guard let data = storageService.exportPortfolios(portfolios) else { return }
+        let name = portfolios.count == 1 ? portfolios[0].name : "StockDock Portfolios"
+        save(data, name: name, title: "Export Portfolios", restoreActivationPolicy: restoreActivationPolicy)
+    }
+
+    static func exportWatchlist(_ storageService: StorageService, restoreActivationPolicy: Bool) {
+        guard let data = storageService.exportWatchlist() else { return }
+        save(data, name: "StockDock Watchlist", title: "Export Watchlist", restoreActivationPolicy: restoreActivationPolicy)
+    }
 
     /// Presents an NSSavePanel and writes the exported JSON on confirm.
     ///
@@ -17,13 +28,11 @@ enum PortfolioIO {
     ///   `.regular` for its own lifetime (e.g. the desktop portfolio window),
     ///   so this helper doesn't prematurely drop the app back to accessory
     ///   while that window is still open.
-    static func exportAll(_ portfolios: [Portfolio], storageService: StorageService, restoreActivationPolicy: Bool) {
-        guard let data = storageService.exportPortfolios(portfolios) else { return }
+    private static func save(_ data: Data, name: String, title: String, restoreActivationPolicy: Bool) {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.json]
-        let name = portfolios.count == 1 ? portfolios[0].name : "StockDock Portfolios"
         panel.nameFieldStringValue = "\(name).json"
-        panel.title = "Export Portfolios"
+        panel.title = title
         if restoreActivationPolicy {
             NSApp.setActivationPolicy(.regular)
             NSApp.activate(ignoringOtherApps: true)
@@ -40,9 +49,10 @@ enum PortfolioIO {
         }
     }
 
-    /// Presents an NSOpenPanel and decodes the chosen file. The portfolios go to
-    /// `onLoaded`, where the caller lets the user pick which ones to import;
-    /// read/format errors go to `onAlert`.
+    /// Presents an NSOpenPanel and decodes the chosen file, whichever button
+    /// opened it. A watchlist is added right away and its result goes to
+    /// `onAlert`. Portfolios go to `onLoaded`, where the caller lets the user pick
+    /// which ones to import; read/format errors go to `onAlert`.
     ///
     /// - Parameter fromPopover: the menu-bar popover stays open (and the app
     ///   stays menu-bar only, no Dock icon) while the panel floats above it, so
@@ -53,7 +63,7 @@ enum PortfolioIO {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.json]
         panel.allowsMultipleSelection = false
-        panel.title = "Import Portfolios"
+        panel.title = "Import"
         let appDelegate = AppDelegate.shared
         if fromPopover {
             appDelegate?.holdPopoverOpen(true)
@@ -77,6 +87,10 @@ enum PortfolioIO {
                     onAlert("Could not read file.")
                     return
                 }
+                if let added = storageService.importWatchlist(from: data) {
+                    onAlert(watchlistMessage(added, language: storageService.appLanguage))
+                    return
+                }
                 guard let imported = storageService.importPortfolios(from: data) else {
                     onAlert("Invalid file format.")
                     return
@@ -89,6 +103,12 @@ enum PortfolioIO {
             }
         }
         if fromPopover { panel.orderFrontRegardless() }
+    }
+
+    private static func watchlistMessage(_ added: Int, language: String) -> String {
+        added == 0
+            ? SearchIndex.localized("Every symbol in the file is already in your watchlist.", language)
+            : String(format: SearchIndex.localized("Symbols added to your watchlist: %lld", language), added)
     }
 
     static func importedMessage(_ count: Int) -> String {

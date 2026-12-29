@@ -189,6 +189,14 @@
 "Extended hours (Pre/Post)" = "盘前/盘后";
 "FEATURED" = "精选";
 "Filter" = "筛选";
+"%lld symbol" = "%lld 个代码";
+"%lld symbols" = "%lld 个代码";
+"After hrs" = "盘后";
+"52-week" = "52 周";
+"Filter watchlist…" = "筛选自选股…";
+"Filter portfolios…" = "筛选投资组合…";
+"Click again to return to your own order" = "再次点击可恢复自定义顺序";
+"Sort by this column" = "按此列排序";
 "Funds" = "基金";
 "Futures" = "期货";
 "General" = "通用";
@@ -260,6 +268,13 @@
 "Your first trend appears tomorrow." = "你的第一张趋势图将于明天显示。";
 
 /* Import selection / delete all portfolios */
+"Import…" = "导入…";
+"Export…" = "导出…";
+"Import Portfolios…" = "导入投资组合…";
+"Export All…" = "全部导出…";
+"Symbols added to your watchlist: %lld" = "已添加到自选股的代码：%lld";
+"Every symbol in the file is already in your watchlist." = "文件中的所有代码都已在自选股中。";
+"This file contains portfolios. Import it from the Portfolios tab." = "此文件包含投资组合。请在“投资组合”标签页中导入。";
 "Import Portfolios" = "导入投资组合";
 "Portfolios in file" = "文件中的投资组合";
 "Select all" = "全选";

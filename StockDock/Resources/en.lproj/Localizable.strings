@@ -189,6 +189,14 @@
 "Extended hours (Pre/Post)" = "Extended hours (Pre/Post)";
 "FEATURED" = "FEATURED";
 "Filter" = "Filter";
+"%lld symbol" = "%lld symbol";
+"%lld symbols" = "%lld symbols";
+"After hrs" = "After hrs";
+"52-week" = "52-week";
+"Filter watchlist…" = "Filter watchlist…";
+"Filter portfolios…" = "Filter portfolios…";
+"Click again to return to your own order" = "Click again to return to your own order";
+"Sort by this column" = "Sort by this column";
 "Funds" = "Funds";
 "Futures" = "Futures";
 "General" = "General";
@@ -260,6 +268,13 @@
 "Your first trend appears tomorrow." = "Your first trend appears tomorrow.";
 
 /* Import selection / delete all portfolios */
+"Import…" = "Import…";
+"Export…" = "Export…";
+"Import Portfolios…" = "Import Portfolios…";
+"Export All…" = "Export All…";
+"Symbols added to your watchlist: %lld" = "Symbols added to your watchlist: %lld";
+"Every symbol in the file is already in your watchlist." = "Every symbol in the file is already in your watchlist.";
+"This file contains portfolios. Import it from the Portfolios tab." = "This file contains portfolios. Import it from the Portfolios tab.";
 "Import Portfolios" = "Import Portfolios";
 "Portfolios in file" = "Portfolios in file";
 "Select all" = "Select all";
