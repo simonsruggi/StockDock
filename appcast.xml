@@ -6,24 +6,26 @@
         <description>StockDock update feed</description>
         <language>en</language>
         <item>
-            <title>Version 1.14.8</title>
-            <pubDate>Sun, 27 Dec 2026 16:32:53 +0100</pubDate>
-            <sparkle:version>71</sparkle:version>
-            <sparkle:shortVersionString>1.14.8</sparkle:shortVersionString>
+            <title>Version 1.15.0</title>
+            <pubDate>Tue, 29 Dec 2026 02:14:37 +0100</pubDate>
+            <sparkle:version>72</sparkle:version>
+            <sparkle:shortVersionString>1.15.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description><![CDATA[
-<h2>Everything you sync now arrives</h2>
+<h2>What's moving your stocks?</h2>
 <ul>
-    <li><strong>No more missing positions.</strong> When a new portfolio came in from another device over iCloud, some of its positions might not show up on this one. They were still in iCloud, and now they all appear. If you're missing any, turn "Sync with iCloud" off and on again in Settings → About and choose the data in iCloud.</li>
-    <li><strong>StockDock asks again.</strong> If it quit before you answered "New data from iCloud", those changes were never offered again. Now they come back the next time it opens.</li>
-    <li><strong>For AI assistants, really read-only.</strong> When Claude or another MCP client starts StockDock, it no longer syncs with iCloud or saves anything, and every answer uses your latest portfolios and watchlist.</li>
+    <li><strong>The latest news, stock by stock.</strong> Open a stock from your watchlist, or a position in a portfolio, and you'll find its latest stories at the bottom.</li>
+    <li><strong>News about everything you follow.</strong> With a long watchlist, Home only looked up the first six symbols. Now it goes through all of them, a few at each refresh, and it also finds stories about European stocks and crypto.</li>
+    <li><strong>Take your watchlist with you.</strong> Export it to a file and import it on another Mac or in StockDock for iPhone (beta). Importing adds the symbols you don't have yet and leaves the rest of your list alone.</li>
+    <li><strong>Your order, on every device.</strong> Your watchlist's order now syncs over iCloud too: move a symbol and it moves everywhere. Your other devices need this version, or StockDock for iPhone 1.15.0.</li>
+    <li><strong>In your language, everywhere.</strong> Some windows followed the Mac's language instead of the one chosen in StockDock, and a few watchlist labels were still in English.</li>
 </ul>
 <p>StockDock is free and has no tracking. If it's useful to you, <a href="https://github.com/simonsruggi/StockDock">a star on GitHub</a> helps other people find it.</p>
             ]]></description>
-            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.14.8/StockDock.zip"
+            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.15.0/StockDock.zip"
                        type="application/octet-stream"
-                       sparkle:edSignature="6ApWxWPwNA0S1OI977FogADvRC2bipyaOSh0gdbIvu4pewTZB0L+hETaDN4OUfEdqJE5VMt7OHG6yn6B8QlRDA=="
-                       length="12071702"/>
+                       sparkle:edSignature="gq09b9KE6yk70EPXFPWpECNupx0nsx5yLLP8uKAy17CxaGbGu1ebXFyeh64R41Zw11UNLOVm4u5czd44IRQVDQ=="
+                       length="12221983"/>
         </item>
     </channel>
 </rss>
