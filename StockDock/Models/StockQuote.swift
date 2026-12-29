@@ -155,6 +155,14 @@ struct StockQuote: Identifiable, Codable {
     /// portfolio valued at the extended price and its "today" figure agree
     /// (otherwise the value reflects the after-hours pop while "today" only sees
     /// the regular session, giving opposite signs).
+    /// True when `effectiveChange` belongs to today. On weekends, on holidays and
+    /// before the opening it is still the last session's.
+    func hasTradedToday(extendedHours: Bool, now: Date = Date(), calendar: Calendar = .current) -> Bool {
+        guard let regularMarketTime else { return true }
+        if calendar.isDate(regularMarketTime, inSameDayAs: now) { return true }
+        return extendedHours && marketState == "PRE" && extendedChange != nil
+    }
+
     func effectiveChange(extendedHours: Bool) -> Double {
         guard extendedHours, isExtendedHours, let ext = extendedChange else { return change }
         // In pre-market `change` is the previous session's move: today's move is

@@ -22,6 +22,8 @@ final class PortfolioMonitor {
         var prevValue = 0.0          // total value at yesterday's close
         var holdings: [HoldingLine] = []  // per-symbol breakdown, sorted by day impact
         var hasData = false
+        /// False with every market closed: the day's change is the last session's.
+        var hasTradedToday = false
 
         var dayChangePercent: Double { prevValue > 0 ? (dayChange / prevValue) * 100 : 0 }
     }
@@ -43,10 +45,11 @@ final class PortfolioMonitor {
         for portfolio in storage.portfolios {
             let notifs = storage.notifications(for: portfolio.id)
             guard !notifs.isEmpty else { continue }
-            let metrics = computeMetrics(portfolio)
+            let metrics = computeMetrics(portfolio, now: now)
             guard metrics.hasData else { continue }
 
             for n in notifs where n.isEnabled {
+                if n.mode != .milestone, !metrics.hasTradedToday { continue }
                 switch n.mode {
                 case .dailyPercent:
                     evaluateDailyStep(n, portfolio: portfolio, today: today,
@@ -134,7 +137,7 @@ final class PortfolioMonitor {
 
     // MARK: - Metrics
 
-    private func computeMetrics(_ portfolio: Portfolio) -> Metrics {
+    private func computeMetrics(_ portfolio: Portfolio, now: Date) -> Metrics {
         var m = Metrics()
         // Aggregate by symbol so a portfolio holding the same stock in multiple lots
         // shows a single combined line.
@@ -149,9 +152,19 @@ final class PortfolioMonitor {
             // scaled by signed quantity and leverage so shorts and levered lots
             // contribute correctly.
             let exposure = holding.quantity * holding.effectiveLeverage
-            let change = HyperliquidService.shared.liveChange(for: quote, holding: holding,
+            let change: Double, changePercent: Double
+            if quote.hasTradedToday(extendedHours: storage.showExtendedHours, now: now) {
+                change = HyperliquidService.shared.liveChange(for: quote, holding: holding,
                                                               extendedHours: storage.showExtendedHours)
-            let changePercent = HyperliquidService.shared.liveChangePercent(for: quote, extendedHours: storage.showExtendedHours)
+                changePercent = HyperliquidService.shared.liveChangePercent(for: quote, extendedHours: storage.showExtendedHours)
+                m.hasTradedToday = true
+            } else {
+                // With the exchange closed only the 24/7 price can move today.
+                let allHours = HyperliquidService.shared.quote(for: quote)
+                change = allHours?.change ?? 0
+                changePercent = allHours?.changePercent ?? 0
+                if allHours != nil { m.hasTradedToday = true }
+            }
             let contribution = holding.dailyPnl(priceChange: change) * rate
             let prevClose = displayPrice - change
             m.totalValue += value
