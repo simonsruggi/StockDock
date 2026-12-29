@@ -42,20 +42,32 @@ struct SymbolDetailSheet: View {
                     .foregroundStyle(DS.inkSecondary)
                     .keyboardShortcut(.defaultAction)
             }
+            .padding(.horizontal, 24)
 
             if let quote {
-                PriceChartCard(symbol: symbol, quote: quote)
-                HStack(alignment: .top, spacing: DS.gap) {
-                    fiftyTwoWeekCard(quote).frame(maxWidth: .infinity)
-                    factsCard(quote).frame(maxWidth: .infinity)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: DS.gap) {
+                        PriceChartCard(symbol: symbol, quote: quote)
+                        HStack(alignment: .top, spacing: DS.gap) {
+                            fiftyTwoWeekCard(quote).frame(maxWidth: .infinity)
+                            factsCard(quote).frame(maxWidth: .infinity)
+                        }
+                        RelatedNewsCard(symbol: symbol)
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 24)
                 }
+                .frame(maxHeight: 620)
             } else {
                 ProgressView().frame(maxWidth: .infinity, minHeight: 200)
             }
         }
-        .padding(24)
+        .padding(.top, 24)
         .frame(width: 680)
         .background(DS.ground)
+        .task(id: quote?.name) {
+            if storageService.showNewsTab { await stockService.ensureNews(for: symbol, name: quote?.name) }
+        }
     }
 
     @ViewBuilder private func fiftyTwoWeekCard(_ quote: StockQuote) -> some View {

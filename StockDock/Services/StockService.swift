@@ -10,6 +10,8 @@ class StockService: ObservableObject {
     @Published var historicalRates: [String: Double] = [:]  // e.g. "USDEUR:1704067200" -> 0.9045 (rate at date)
     @Published var news: [NewsArticle] = []
     @Published var isLoadingNews = false
+    /// Latest stories per symbol, for its detail page (see `ensureNews`).
+    @Published var symbolNews: [String: [NewsArticle]] = [:]
     /// Daily close history per symbol (~2 years, full daily resolution) for the
     /// 7D/1M/1Y ranges. Cached ~1h.
     @Published var priceHistory: [String: [PricePoint]] = [:]
@@ -33,6 +35,9 @@ class StockService: ObservableObject {
     let session: URLSession
     var crumb: String?
     var lastNewsFetch: Date?
+    var symbolNewsAt: [String: Date] = [:]
+    /// How far the rotating news window has advanced across refreshes.
+    var newsRotation = 0
     var priceHistoryFetchedAt: [String: Date] = [:]
     var priceHistoryMaxAt: [String: Date] = [:]
     var priceHistory5yAt: [String: Date] = [:]

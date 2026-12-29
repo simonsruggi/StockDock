@@ -30,41 +30,35 @@ extension StockService {
         defer { isLoadingNews = false }
 
         let symbols = Self.collectSymbols(storageService: storageService).sorted()
-        // Each query is (search term, reference ticker). For tracked symbols the
-        // reference ticker is the symbol itself; the general-market fallback has none.
-        let queries: [(term: String, symbol: String?)] = symbols.isEmpty
-            ? [("stock market", nil)]
-            : symbols.prefix(6).map { ($0, $0) }
+        // Six symbols per refresh, moving on each time so a long watchlist gets
+        // news for all of them and not just the first six alphabetically.
+        let window = Self.newsWindow(symbols, offset: newsRotation, size: 6)
+        newsRotation &+= 6
 
-        var seen = Set<String>()
-        var collected: [NewsArticle] = []
-        await withTaskGroup(of: [NewsArticle].self) { group in
-            for query in queries {
-                group.addTask { [weak self] in
-                    await self?.fetchNewsChunk(query: query.term, sourceSymbol: query.symbol) ?? []
-                }
+        // Stories of the symbols still tracked stay, so the rotating window adds
+        // to the feed instead of replacing it; a forced refresh starts over.
+        var collected = force ? [] : news.filter { $0.sourceSymbol.map(symbols.contains) ?? symbols.isEmpty }
+        var seen = Set(collected.map(\.id))
+        var failed = false
+        await withTaskGroup(of: [NewsArticle]?.self) { group in
+            if symbols.isEmpty {
+                group.addTask { [weak self] in try? await self?.fetchNews(query: "stock market") }
+            }
+            for symbol in window {
+                let name = quotes[symbol]?.name
+                group.addTask { [weak self] in try? await self?.stories(about: symbol, name: name) }
             }
             for await chunk in group {
+                guard let chunk else { failed = true; continue }
                 for article in chunk where !article.link.isEmpty && seen.insert(article.id).inserted {
                     collected.append(article)
                 }
             }
         }
+        // Offline: keep the feed that is on screen.
+        if collected.isEmpty && failed { return }
         collected.sort { $0.publishTime > $1.publishTime }
         news = Array(collected.prefix(40))
         lastNewsFetch = Date()
-    }
-
-    private func fetchNewsChunk(query: String, sourceSymbol: String?) async -> [NewsArticle] {
-        let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? query
-        guard let url = URL(string: "https://query1.finance.yahoo.com/v1/finance/search?q=\(encoded)&quotesCount=0&newsCount=10") else { return [] }
-        do {
-            let (data, _) = try await session.data(from: url)
-            let articles = try JSONDecoder().decode(YahooNewsResponse.self, from: data).news ?? []
-            guard let sourceSymbol else { return articles }
-            return articles.map { var a = $0; a.sourceSymbol = sourceSymbol; return a }
-        } catch {
-            return []
-        }
     }
 }

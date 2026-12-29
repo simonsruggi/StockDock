@@ -8,11 +8,7 @@ struct FeaturedNewsCard: View {
     @Environment(\.locale) private var locale
     @State private var hovered = false
 
-    private var relativeTime: String {
-        guard article.publishTime > 0 else { return "" }
-        let f = RelativeDateTimeFormatter(); f.locale = locale; f.unitsStyle = .abbreviated
-        return f.localizedString(for: article.publishedAt, relativeTo: Date())
-    }
+    private var relativeTime: String { article.relativeTime(locale: locale) }
     private var referenceTicker: String? { article.sourceSymbol ?? article.relatedTickers.first }
 
     var body: some View {

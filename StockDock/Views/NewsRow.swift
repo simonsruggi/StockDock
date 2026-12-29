@@ -7,13 +7,7 @@ struct NewsRow: View {
     @Environment(\.locale) private var locale
     @State private var hovering = false
 
-    private var relativeTime: String {
-        guard article.publishTime > 0 else { return "" }
-        let f = RelativeDateTimeFormatter()
-        f.locale = locale
-        f.unitsStyle = .abbreviated
-        return f.localizedString(for: article.publishedAt, relativeTo: Date())
-    }
+    private var relativeTime: String { article.relativeTime(locale: locale) }
 
     /// The stock this story is about: the tracked symbol it was fetched for,
     /// falling back to the first related ticker (general-market news).

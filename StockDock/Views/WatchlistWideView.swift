@@ -110,7 +110,11 @@ struct WatchlistWideView: View {
             }) { detailSymbol = nil }
                 .environmentObject(stockService).environmentObject(storageService).appLanguage(storageService)
         }
-        .onAppear(perform: openSearchDetail)
+        .onAppear {
+            openSearchDetail()
+            // Dev affordance: SD_OPEN_DETAIL=<symbol> opens that symbol's detail (with SD_OPEN_TAB=watchlist).
+            if let symbol = ProcessInfo.processInfo.environment["SD_OPEN_DETAIL"] { detailSymbol = DetailTarget(symbol: symbol) }
+        }
         .onChange(of: router.detailSymbol) { _, _ in openSearchDetail() }
     }
 
