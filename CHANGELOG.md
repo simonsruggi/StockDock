@@ -4,6 +4,12 @@ Every released version of StockDock. Updates are delivered through Sparkle
 (auto-update) and Homebrew; each version is also a
 [GitHub release](https://github.com/simonsruggi/StockDock/releases).
 
+## 1.15.1 — 2026-12-31
+
+*Markets closed? No false alarms*
+
+- **No more "today" alerts on days off.** On weekends, on holidays and before the opening, portfolio alerts and the daily summary could report the last session's move as if it were today's. Now they wait until something you hold has traded that day. Crypto and stocks with a 24/7 price still count, and value milestones work as before
+
 ## 1.15.0 — 2026-12-29
 
 *What's moving your stocks?*
