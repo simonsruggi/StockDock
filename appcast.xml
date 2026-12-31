@@ -6,26 +6,22 @@
         <description>StockDock update feed</description>
         <language>en</language>
         <item>
-            <title>Version 1.15.0</title>
-            <pubDate>Tue, 29 Dec 2026 02:14:37 +0100</pubDate>
-            <sparkle:version>72</sparkle:version>
-            <sparkle:shortVersionString>1.15.0</sparkle:shortVersionString>
+            <title>Version 1.15.1</title>
+            <pubDate>Thu, 31 Dec 2026 17:40:25 +0100</pubDate>
+            <sparkle:version>73</sparkle:version>
+            <sparkle:shortVersionString>1.15.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <description><![CDATA[
-<h2>What's moving your stocks?</h2>
+<h2>Markets closed? No false alarms</h2>
 <ul>
-    <li><strong>The latest news, stock by stock.</strong> Open a stock from your watchlist, or a position in a portfolio, and you'll find its latest stories at the bottom.</li>
-    <li><strong>News about everything you follow.</strong> With a long watchlist, Home only looked up the first six symbols. Now it goes through all of them, a few at each refresh, and it also finds stories about European stocks and crypto.</li>
-    <li><strong>Take your watchlist with you.</strong> Export it to a file and import it on another Mac or in StockDock for iPhone (beta). Importing adds the symbols you don't have yet and leaves the rest of your list alone.</li>
-    <li><strong>Your order, on every device.</strong> Your watchlist's order now syncs over iCloud too: move a symbol and it moves everywhere. Your other devices need this version, or StockDock for iPhone 1.15.0.</li>
-    <li><strong>In your language, everywhere.</strong> Some windows followed the Mac's language instead of the one chosen in StockDock, and a few watchlist labels were still in English.</li>
+    <li><strong>No more "today" alerts on days off.</strong> On weekends, on holidays and before the opening, portfolio alerts and the daily summary could report the last session's move as if it were today's. Now they wait until something you hold has traded that day. Crypto and stocks with a 24/7 price still count, and value milestones work as before.</li>
 </ul>
 <p>StockDock is free and has no tracking. If it's useful to you, <a href="https://github.com/simonsruggi/StockDock">a star on GitHub</a> helps other people find it.</p>
             ]]></description>
-            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.15.0/StockDock.zip"
+            <enclosure url="https://github.com/simonsruggi/StockDock/releases/download/v1.15.1/StockDock.zip"
                        type="application/octet-stream"
-                       sparkle:edSignature="gq09b9KE6yk70EPXFPWpECNupx0nsx5yLLP8uKAy17CxaGbGu1ebXFyeh64R41Zw11UNLOVm4u5czd44IRQVDQ=="
-                       length="12221983"/>
+                       sparkle:edSignature="sEkHYbWHBJPMn9rEX+dZdPuLDvQxPCo2qvwlzbmxbFcfMhlFacNmTDimYGhohw06H+Vz+Jb7fkFScrgoX4U9CQ=="
+                       length="12223246"/>
         </item>
     </channel>
 </rss>
